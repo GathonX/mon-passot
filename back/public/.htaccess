@@ -13,6 +13,15 @@
     RewriteCond %{HTTP:x-xsrf-token} .
     RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
 
+    # Une seule adresse pour le site : https://montpassotnosybe.com (sans « www. », toujours en https).
+    # Sinon Google voit plusieurs sites identiques. Ne s'applique qu'à ce domaine (pas en local).
+    RewriteCond %{HTTP_HOST} ^www\.montpassotnosybe\.com$ [NC]
+    RewriteRule ^ https://montpassotnosybe.com%{REQUEST_URI} [R=301,L]
+    RewriteCond %{HTTP_HOST} ^montpassotnosybe\.com$ [NC]
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+    RewriteRule ^ https://montpassotnosybe.com%{REQUEST_URI} [R=301,L]
+
     # Redirect Trailing Slashes If Not A Folder...
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_URI} (.+)/$

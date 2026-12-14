@@ -54,7 +54,9 @@ dans l'admin, les images envoyées et le fichier `.env` du serveur ne sont jamai
 
 ## Mise en ligne sur Hostinger (une seule fois)
 
-Dans la suite, `DOMAINE` est le nom de domaine et `u123456789` l'identifiant SSH du compte Hostinger.
+Le domaine est `montpassotnosybe.com` ; `u123456789` est l'identifiant SSH du compte Hostinger.
+Le site n'a qu'une adresse : `https://montpassotnosybe.com` (la version `www.` et `http` y redirigent,
+voir `back/public/.htaccess`). Activer le certificat SSL gratuit dans hPanel › Sécurité › SSL avant la mise en ligne.
 
 **1. hPanel**
 - Avancé › Configuration PHP : PHP **8.5** pour le domaine.
@@ -72,7 +74,7 @@ Ajouter le contenu de `passot-deploy.pub` dans hPanel › Avancé › Accès SSH
 **3. Installer le site sur le serveur** (connecté en SSH)
 
 ```bash
-cd ~/domains/DOMAINE
+cd ~/domains/montpassotnosybe.com
 git clone -b develop https://github.com/GathonX/mon-passot.git passot
 cd passot/back
 cp .env.example .env
@@ -84,7 +86,7 @@ $PHP artisan key:generate
 $PHP artisan migrate --force
 $PHP artisan storage:link
 $PHP artisan admin:create adresse@exemple.com --name="Prénom Nom"
-cd ~/domains/DOMAINE
+cd ~/domains/montpassotnosybe.com
 mv public_html public_html.ancien          # l'ancien site est gardé de côté
 ln -s passot/back/public public_html
 ```
@@ -94,7 +96,7 @@ Valeurs à changer dans `back/.env` sur le serveur :
 ```ini
 APP_ENV=production
 APP_DEBUG=false
-APP_URL=https://DOMAINE
+APP_URL=https://montpassotnosybe.com
 LOG_LEVEL=error
 
 DB_CONNECTION=mysql
@@ -111,6 +113,6 @@ MAIL_TO_ADDRESS=l-adresse-qui-recoit-les-messages
 **4. GitHub** (dépôt › Settings › Secrets and variables › Actions)
 - Secret `HOSTINGER_SSH_KEY` : le contenu du fichier `passot-deploy` (la clé privée).
 - Variables : `HOSTINGER_HOST` (adresse IP), `HOSTINGER_PORT` (65002), `HOSTINGER_USER` (u123456789),
-  `HOSTINGER_PATH` (`/home/u123456789/domains/DOMAINE/passot`), `SITE_URL` (`https://DOMAINE`).
+  `HOSTINGER_PATH` (`/home/u123456789/domains/montpassotnosybe.com/passot`), `SITE_URL` (`https://montpassotnosybe.com`).
 
 Ensuite, chaque `./deploy.sh` met le site à jour tout seul (onglet « Actions » du dépôt pour suivre).
