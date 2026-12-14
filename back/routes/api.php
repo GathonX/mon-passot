@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\DraftController;
 use App\Http\Controllers\Admin\ListController;
+use App\Http\Controllers\Admin\MessageController;
 use App\Http\Controllers\Admin\PreviewController;
 use App\Http\Controllers\Admin\SectionController;
 use App\Http\Controllers\Api\ContactMessageController;
@@ -42,5 +43,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('/drafts/publish', [DraftController::class, 'publish'])->name('drafts.publish');
         Route::post('/drafts/discard', [DraftController::class, 'discard'])->name('drafts.discard');
         Route::get('/preview', [PreviewController::class, 'index'])->name('preview');
+
+        Route::get('/messages', [MessageController::class, 'index'])->name('messages.index');
+        Route::get('/messages/non-lus', [MessageController::class, 'unread'])->name('messages.unread');
+        Route::get('/messages/{id}', [MessageController::class, 'show'])->whereNumber('id')->name('messages.show');
+        Route::patch('/messages/{id}', [MessageController::class, 'update'])->whereNumber('id')->name('messages.update');
+        Route::delete('/messages/{id}', [MessageController::class, 'destroy'])->whereNumber('id')->name('messages.destroy');
     });
 });

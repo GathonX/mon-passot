@@ -25,4 +25,10 @@ class ContactMessageFactory extends Factory
             'lang' => fake()->randomElement(ContactMessage::LANGUAGES),
         ];
     }
+
+    /** Un message déjà lu dans la messagerie de l'admin. */
+    public function read(): static
+    {
+        return $this->state(fn (): array => ['read_at' => now()]);
+    }
 }

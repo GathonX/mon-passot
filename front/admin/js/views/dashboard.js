@@ -2,12 +2,12 @@
  * Tableau de bord : les écrans de modification du site, et ce qui attend la publication.
  */
 import { escapeHtml } from '../ui.js';
-import { refreshPending } from '../store.js';
+import { refreshPending, refreshUnread } from '../store.js';
 import { openPublish, openPreview } from '../components/publish.js';
 
 export async function render(container, params, { routes }) {
     const links = routes.filter((route) => route.path !== '/' && !route.hidden && !route.path.includes(':'));
-    const drafts = await refreshPending();
+    const [drafts, unread] = await Promise.all([refreshPending(), refreshUnread()]);
     const total = drafts?.total || 0;
 
     container.innerHTML = `
@@ -22,12 +22,12 @@ export async function render(container, params, { routes }) {
         <p class="intro">Choisissez ce que vous voulez modifier.</p>
         <div class="grid">
             ${links.map((route) => {
-                const pending = drafts?.sections.find((entry) => entry.section === route.key)?.count || 0;
+                const pending = route.badge === 'messages' ? unread || 0 : drafts?.sections.find((entry) => entry.section === route.key)?.count || 0;
                 return `
                 <a href="#${route.path}" class="card stat">
                     <i class="fas ${route.icon}"></i>
                     <div><b>${escapeHtml(route.title)}</b><span>${escapeHtml(route.description || '')}</span></div>
-                    ${pending ? `<span class="nav-badge" title="Modifications en attente">${pending}</span>` : ''}
+                    ${pending ? `<span class="nav-badge" title="${route.badge === 'messages' ? 'Messages non lus' : 'Modifications en attente'}">${pending}</span>` : ''}
                 </a>`;
             }).join('')}
         </div>`;

@@ -4,7 +4,7 @@
  */
 import { api, session, whenSessionExpires, ApiError } from './api.js';
 import { toast, withLoading, escapeHtml, confirmDialog } from './ui.js';
-import { events, refreshPending, hasUnsaved, clearUnsaved } from './store.js';
+import { events, refreshPending, refreshUnread, hasUnsaved, clearUnsaved } from './store.js';
 import { openPreview, openPublish } from './components/publish.js';
 
 /**
@@ -17,9 +17,13 @@ const ROUTES = [
     { path: '/s/:key/:tab', title: 'Modifier', view: 'section', hidden: true },
 ];
 const BASE_ROUTES = [...ROUTES];
+const INBOX_ROUTES = [
+    { section: 'Messagerie', path: '/messages', title: 'Messages', icon: 'fa-inbox', view: 'messages', badge: 'messages', description: 'Les messages du formulaire de contact' },
+    { path: '/messages/:id', title: 'Messages', view: 'messages', hidden: true },
+];
 
 const $ = (id) => document.getElementById(id);
-const state = { account: null, idleMinutes: 40, lastActivity: Date.now(), lastPing: Date.now(), cleanup: null };
+const state = { account: null, idleMinutes: 40, lastActivity: Date.now(), lastPing: Date.now(), lastUnread: Date.now(), cleanup: null };
 
 // ---------- Connexion ----------
 
@@ -45,6 +49,7 @@ async function showApp(account) {
     renderNav();
     await route();
     refreshPending();
+    refreshUnread();
 }
 
 /** Les écrans de modification du site, dans le menu sous « Le site ». */
@@ -61,7 +66,7 @@ async function loadSections() {
         key: section.key,
         page: section.page,
         pending: section.pending,
-    })));
+    })), ...INBOX_ROUTES);
 }
 
 $('loginForm').addEventListener('submit', async (event) => {
@@ -213,6 +218,8 @@ function currentPage() {
     return ROUTES.find((item) => item.key && item.key === key)?.page || null;
 }
 
+events.addEventListener('unread', ({ detail }) => setBadge('messages', detail));
+
 events.addEventListener('pending', ({ detail }) => {
     $('publishCount').textContent = detail.total;
     $('publishCount').hidden = !detail.total;
@@ -262,6 +269,11 @@ setInterval(async () => {
     } else if (state.lastActivity > state.lastPing && now - state.lastPing > 4 * 60000) {
         state.lastPing = now;
         api('/me').catch(() => {});
+    }
+    // Les nouveaux messages : vérifiés toutes les 2 minutes tant que l'admin est actif.
+    if (left > 120000 && state.lastActivity > state.lastUnread && now - state.lastUnread > 2 * 60000) {
+        state.lastUnread = now;
+        refreshUnread();
     }
 }, 1000);
 

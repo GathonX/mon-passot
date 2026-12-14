@@ -16,6 +16,17 @@ export async function refreshPending() {
     }
 }
 
+/** Recharge le nombre de messages non lus (pastille « Messages »). */
+export async function refreshUnread() {
+    try {
+        const { unread } = await api('/messages/non-lus');
+        events.dispatchEvent(new CustomEvent('unread', { detail: unread }));
+        return unread;
+    } catch {
+        return null;
+    }
+}
+
 /** Les écrans qui ont des modifications non enregistrées (pour prévenir avant de quitter). */
 const unsaved = new Set();
 

@@ -7,7 +7,12 @@ import { el, escapeHtml, toast, withLoading } from '../ui.js';
 import { LANGUAGES, showFieldErrors } from './form.js';
 import { refreshPending, setUnsaved } from '../store.js';
 
-const HIGHLIGHT_HINT = 'Les mots entre <span class="highlight"> et </span> sont mis en valeur sur le site : gardez ces balises.';
+/** Les balises HTML présentes dans certains textes, expliquées sous le champ. */
+const TAG_HINTS = [
+    ['class="highlight"', 'Les mots entre <span class="highlight"> et </span> sont mis en valeur (couleur dorée) : gardez ces balises.'],
+    ['<strong', 'Les mots entre <strong> et </strong> sont en gras : gardez ces balises.'],
+    ['<br', '<br> crée un retour à la ligne : gardez-le.'],
+];
 
 /**
  * @param {HTMLElement} container
@@ -109,7 +114,7 @@ export function renderTexts(container, section) {
     function textField(text) {
         const value = (code) => text.values[code] ?? '';
         const isLong = text.type === 'text' && (value('fr').length > 70 || value('fr').includes('\n'));
-        const hint = text.hint || (value('fr').includes('class="highlight"') ? HIGHLIGHT_HINT : '');
+        const hint = [text.hint, ...TAG_HINTS.filter(([tag]) => value('fr').includes(tag)).map(([, help]) => help)].filter(Boolean).join(' ');
         const field = el(`
             <div class="field text-field${text.translatable ? '' : ' fr-only'}" data-path="${escapeHtml(text.key)}" data-search="${escapeHtml((text.label || '') + ' ' + Object.values(text.values).join(' ')).toLowerCase()}">
                 ${text.label ? `<label>${escapeHtml(text.label)}</label>` : ''}
