@@ -1,0 +1,232 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Circuit;
+use App\Models\PageText;
+use App\Support\Translation\Translator;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Client\Request;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Testing\TestResponse;
+use Tests\Concerns\ActsAsAdmin;
+use Tests\TestCase;
+
+/**
+ * La traduction automatique depuis le français à l'enregistrement dans l'admin (service MyMemory simulé).
+ */
+class AutoTranslationTest extends TestCase
+{
+    use ActsAsAdmin, RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        Storage::fake('public');
+        config(['services.translation.provider' => 'mymemory']);
+        Http::preventStrayRequests();
+    }
+
+    public function test_changing_the_french_translates_the_languages_left_untouched(): void
+    {
+        $this->fakeTranslator();
+        $this->signIn();
+        $old = $this->contactLabel();
+
+        $this->putJson('/api/admin/sections/contact/texts', ['texts' => ['contact_label' => [
+            ...$old, 'fr' => 'Écrivez-nous vite', 'pl' => 'Napisz do nas szybko',
+        ]]])
+            ->assertOk()
+            ->assertJsonPath('message', 'Textes enregistrés et traduits automatiquement dans les autres langues.')
+            ->assertJsonPath('warning', null);
+
+        $row = PageText::query()->where(['page' => 'contact', 'key' => 'contact_label'])->firstOrFail()->withDraft();
+        $this->assertSame('[en] Écrivez-nous vite', $row->value_en);
+        $this->assertSame('Napisz do nas szybko', $row->value_pl);
+        $this->assertSame('[it] Écrivez-nous vite', $row->value_it);
+        $this->assertSame('[de] Écrivez-nous vite', $row->value_de);
+        Http::assertSentCount(3);
+    }
+
+    public function test_a_text_whose_french_has_not_changed_is_not_sent(): void
+    {
+        $this->fakeTranslator();
+        $this->signIn();
+
+        $this->putJson('/api/admin/sections/contact/texts', ['texts' => ['contact_label' => [...$this->contactLabel(), 'en' => 'Write to us!']]])
+            ->assertOk()
+            ->assertJsonPath('message', 'Textes enregistrés.');
+
+        $this->assertSame('Write to us!', PageText::query()->where(['page' => 'contact', 'key' => 'contact_label'])->firstOrFail()->withDraft()->value_en);
+        Http::assertNothingSent();
+    }
+
+    public function test_when_the_service_fails_the_languages_keep_their_text_and_the_admin_is_warned(): void
+    {
+        $this->fakeTranslator(fn (): ?string => null);
+        $this->signIn();
+        $old = $this->contactLabel();
+
+        $this->putJson('/api/admin/sections/contact/texts', ['texts' => ['contact_label' => [...$old, 'fr' => 'Écrivez-nous vite']]])
+            ->assertOk()
+            ->assertJsonPath('message', 'Textes enregistrés.')
+            ->assertJsonPath('warning', 'La traduction automatique n\'a pas répondu (EN, PL, IT, DE) : ces langues gardent leur texte précédent. Réessayez plus tard en enregistrant à nouveau, ou traduisez-les vous-même.');
+
+        $row = PageText::query()->where(['page' => 'contact', 'key' => 'contact_label'])->firstOrFail()->withDraft();
+        $this->assertSame('Écrivez-nous vite', $row->value);
+        $this->assertSame($old['en'], $row->value_en);
+    }
+
+    public function test_nothing_is_sent_when_automatic_translation_is_turned_off(): void
+    {
+        config(['services.translation.provider' => 'none']);
+        $this->fakeTranslator();
+        $this->signIn();
+
+        $this->putJson('/api/admin/sections/contact/texts', ['texts' => ['contact_label' => [...$this->contactLabel(), 'fr' => 'Écrivez-nous vite']]])->assertOk();
+
+        Http::assertNothingSent();
+    }
+
+    public function test_html_tags_and_placeholders_are_kept_and_entities_become_characters(): void
+    {
+        // Comme MyMemory : balises gardées (parfois réécrites), espaces insécables en entités.
+        $this->fakeTranslator(fn (string $text, string $lang): string => "[{$lang}]&nbsp;".str_replace('class="highlight"', 'class = "highlight"', $text));
+
+        $translations = Translator::fromConfig()->translate(['intro' => [
+            'text' => "Né en <span class=\"highlight\">1890</span> à Nancy.<br>\nÉcrivez à {email}.",
+            'languages' => ['pl'],
+        ]]);
+
+        $this->assertSame("[pl]\u{00A0}Né en <span class=\"highlight\">1890</span> à Nancy.<br>\n[pl]\u{00A0}Écrivez à {email}.", $translations['intro']['pl']);
+        Http::assertSentCount(2);
+    }
+
+    public function test_a_line_whose_tags_were_lost_is_translated_again_without_them(): void
+    {
+        $this->fakeTranslator(fn (string $text, string $lang): string => "[{$lang}] ".strip_tags($text));
+
+        $translations = Translator::fromConfig()->translate(['intro' => [
+            'text' => 'Né en <span class="highlight">1890</span> à Nancy.',
+            'languages' => ['de'],
+        ]]);
+
+        $this->assertSame('[de] Né en 1890 à Nancy.', $translations['intro']['de']);
+        Http::assertSentCount(2);
+    }
+
+    public function test_a_translation_that_loses_a_placeholder_is_refused(): void
+    {
+        $this->fakeTranslator(fn (string $text): string => str_replace('{email}', 'notre adresse', $text));
+
+        $translations = Translator::fromConfig()->translate(['error' => ['text' => 'Écrivez à {email}.', 'languages' => ['en']]]);
+
+        $this->assertNull($translations['error']['en']);
+    }
+
+    public function test_a_long_text_is_sent_in_pieces_under_the_service_limit(): void
+    {
+        $this->fakeTranslator();
+        $sentence = 'Le Mont Passot offre une vue exceptionnelle sur les lacs sacrés et les îles voisines de Nosy Be.';
+        $text = implode(' ', array_fill(0, 15, $sentence));
+
+        $translation = Translator::fromConfig()->translate(['long' => ['text' => $text, 'languages' => ['it']]])['long']['it'];
+
+        Http::assertSent(fn (Request $request): bool => strlen($this->queryOf($request)['q']) <= 450);
+        $this->assertGreaterThanOrEqual(4, count(Http::recorded()));
+        $this->assertSame(15, substr_count($translation, 'Le Mont Passot offre'));
+    }
+
+    public function test_a_new_circuit_is_translated_with_its_points_and_captions(): void
+    {
+        $this->fakeTranslator();
+        $this->signIn();
+        $french = fn (?string $text): array => ['fr' => $text, 'en' => null, 'pl' => null, 'it' => null, 'de' => null];
+
+        $item = $this->send('/api/admin/lists/circuits', [
+            'title' => ['fr' => 'Les cascades', 'en' => 'The waterfalls', 'pl' => null, 'it' => null, 'de' => null],
+            'icon' => 'fas fa-water',
+            'subtitle' => $french(null),
+            'description' => $french('Une balade fraîche.'),
+            'points' => [['icon' => 'fas fa-clock', 'text' => $french('Durée : 2 h')]],
+            'slides' => [['image_path' => null, 'original_image' => null, 'caption' => $french('La grande cascade')]],
+        ], ['slides' => [0 => ['image_path' => $this->jpeg()]]])
+            ->assertCreated()
+            ->assertJsonPath('message', 'Circuit ajouté : il apparaîtra sur le site à la publication. Textes traduits automatiquement.')
+            ->json('item');
+
+        $circuit = Circuit::query()->findOrFail($item['id']);
+        $this->assertSame('The waterfalls', $circuit->title['en']);
+        $this->assertSame('[pl] Les cascades', $circuit->title['pl']);
+        $this->assertNull($circuit->subtitle['de']);
+        $this->assertSame('[it] Une balade fraîche.', $circuit->description['it']);
+        $this->assertSame('[de] Durée : 2 h', $circuit->points[0]['text']['de']);
+        $this->assertSame('[en] La grande cascade', $circuit->slides[0]['caption']['en']);
+    }
+
+    public function test_reordering_the_points_of_a_circuit_keeps_their_translations(): void
+    {
+        $this->fakeTranslator();
+        $this->signIn();
+        $item = collect($this->getJson('/api/admin/lists/circuits')->json('items'))->firstWhere('title', 'Circuit Antsidihy');
+        $values = $item['values'];
+        $values['points'] = array_reverse($values['points']);
+        $values['points'][0]['text']['fr'] .= ' environ';
+
+        $this->send("/api/admin/lists/circuits/{$item['id']}", $values)->assertOk();
+
+        $points = Circuit::query()->findOrFail($item['id'])->withDraft()->points;
+        $this->assertSame(array_reverse($item['values']['points'])[1]['text'], $points[1]['text']);
+        $this->assertSame('[en] '.$values['points'][0]['text']['fr'], $points[0]['text']['en']);
+        Http::assertSentCount(4);
+    }
+
+    /**
+     * Simule MyMemory. Par défaut, la traduction est « [langue] texte » ; un traducteur qui renvoie null échoue.
+     *
+     * @param  (callable(string, string): ?string)|null  $translate
+     */
+    private function fakeTranslator(?callable $translate = null): void
+    {
+        $translate ??= fn (string $text, string $lang): string => "[{$lang}] {$text}";
+
+        Http::fake(['api.mymemory.translated.net/*' => function (Request $request) use ($translate) {
+            $query = $this->queryOf($request);
+            $text = $translate($query['q'], explode('|', $query['langpair'])[1]);
+
+            return $text === null
+                ? Http::response(['responseStatus' => 429, 'responseDetails' => 'MYMEMORY WARNING: YOU USED ALL AVAILABLE FREE TRANSLATIONS FOR TODAY', 'quotaFinished' => true], 429)
+                : Http::response(['responseStatus' => 200, 'responseData' => ['translatedText' => $text]]);
+        }]);
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    private function queryOf(Request $request): array
+    {
+        parse_str((string) parse_url($request->url(), PHP_URL_QUERY), $query);
+
+        return $query;
+    }
+
+    /**
+     * @return array<string, string|null>
+     */
+    private function contactLabel(): array
+    {
+        $row = PageText::query()->where(['page' => 'contact', 'key' => 'contact_label'])->firstOrFail();
+
+        return ['fr' => $row->value, 'en' => $row->value_en, 'pl' => $row->value_pl, 'it' => $row->value_it, 'de' => $row->value_de];
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     * @param  array<string, mixed>  $files
+     */
+    private function send(string $url, array $data, array $files = []): TestResponse
+    {
+        return $this->post($url, ['data' => json_encode($data), 'files' => $files], ['Accept' => 'application/json']);
+    }
+}

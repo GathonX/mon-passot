@@ -229,6 +229,8 @@ a.tab { display: inline-flex; align-items: center; gap: 8px; text-decoration: no
 .search { display: flex; align-items: center; gap: 8px; padding: 0 14px; min-width: 240px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--muted); }
 .search input { border: 0; outline: 0; padding: 9px 0; width: 100%; background: none; }
 .search:focus-within { border-color: var(--ocean); box-shadow: 0 0 0 3px rgba(31, 94, 74, .15); }
+.translate-note { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
+.translate-note i { color: var(--ocean); }
 .lang-note { margin: 0 0 16px; padding: 10px 14px; border-radius: 10px; background: var(--info-soft); color: #1d4f80; font-size: 14px; }
 .text-fields .field { margin-bottom: 14px; }
 .text-field textarea { min-height: 0; resize: vertical; overflow: hidden; }

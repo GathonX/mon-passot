@@ -26,6 +26,7 @@ export function renderTexts(container, section) {
                 </div>
                 <label class="search"><i class="fas fa-search"></i><input type="search" placeholder="Chercher un texte…" aria-label="Chercher un texte"></label>
             </div>
+            <p class="translate-note"><i class="fas fa-language"></i> Quand vous modifiez un texte français, les autres langues sont traduites automatiquement à l'enregistrement, sauf celles que vous modifiez vous-même. Vous pouvez ensuite corriger chaque traduction.</p>
             <p class="lang-note" hidden></p>
             <div class="groups"></div>
             <div class="card empty no-results" hidden><i class="fas fa-search"></i>Aucun texte ne contient ces mots.</div>
@@ -82,12 +83,13 @@ export function renderTexts(container, section) {
                 payload[text.key][input.dataset.lang] = input.value;
             });
             try {
-                const response = await withLoading(button, () => api(`/sections/${section.key}/texts`, { method: 'PUT', body: { texts: payload } }));
+                const response = await withLoading(button, () => api(`/sections/${section.key}/texts`, { method: 'PUT', body: { texts: payload }, timeout: 180000 }));
                 texts = response.texts;
                 section.texts = texts;
                 setUnsaved(groupId, false);
                 dirty.delete(groupId);
                 toast(response.message);
+                if (response.warning) toast(response.warning, 'error');
                 const fresh = groupCard(name, texts.filter((t) => t.group === name));
                 card.replaceWith(fresh);
                 applyLanguage();

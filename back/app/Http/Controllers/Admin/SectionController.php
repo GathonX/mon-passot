@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\PageImage;
 use App\Models\PageText;
 use App\Models\Setting;
+use App\Support\Admin\AutoTranslation;
 use App\Support\Admin\ContentSections;
 use App\Support\Admin\ListTypes;
 use App\Support\Admin\ValidationMessages;
@@ -84,18 +85,29 @@ class SectionController extends Controller
         }
         $validated = $request->validate($rules, ValidationMessages::FRENCH);
 
+        $submitted = [];
+        $translatable = [];
         foreach ($validated['texts'] as $key => $values) {
-            $row = $this->textRow($section, $key);
             $languages = PageTexts::isTranslatable($defaults[$key]) ? PageTexts::LANGUAGES : ['fr'];
-            $changes = [];
             foreach ($languages as $lang) {
                 $value = isset($values[$lang]) ? trim(str_replace("\r\n", "\n", (string) $values[$lang])) : null;
-                $changes[PageText::column($lang)] = $value === '' ? null : $value;
+                $submitted[$key][$lang] = $value === '' ? null : $value;
             }
-            $row->saveChanges($changes);
+            if (count($languages) > 1) {
+                $translatable[$key] = ['value' => $submitted[$key], 'previous' => [$this->currentValues($section, $key)]];
+            }
         }
 
-        return response()->json(['message' => 'Textes enregistrés.', 'texts' => $this->texts($section)]);
+        $translation = AutoTranslation::fill($translatable);
+        foreach ([...$submitted, ...$translation['values']] as $key => $values) {
+            $this->textRow($section, $key)->saveChanges(collect($values)->mapWithKeys(fn (?string $value, string $lang): array => [PageText::column($lang) => $value])->all());
+        }
+
+        return response()->json([
+            'message' => $translation['translated'] > 0 ? 'Textes enregistrés et traduits automatiquement dans les autres langues.' : 'Textes enregistrés.',
+            'warning' => AutoTranslation::warning($translation['failed']),
+            'texts' => $this->texts($section),
+        ]);
     }
 
     /**
@@ -221,6 +233,21 @@ class SectionController extends Controller
             'values' => $setting->withDraft()->only($setting->draftableAttributes()),
             'draft' => $setting->draft !== null,
         ];
+    }
+
+    /**
+     * Les valeurs actuelles d'un texte (brouillon appliqué), langue => texte.
+     *
+     * @return array<string, string|null>
+     */
+    private function currentValues(string $section, string $key): array
+    {
+        $row = PageText::query()->where('page', $section)->where('key', $key)->first()?->withDraft();
+        $default = PageTexts::defaults($section)[$key];
+
+        return collect(PageTexts::LANGUAGES)
+            ->mapWithKeys(fn (string $lang): array => [$lang => $row ? $row->{PageText::column($lang)} : ($default[$lang] ?? null)])
+            ->all();
     }
 
     private function textRow(string $section, string $key): PageText

@@ -122,7 +122,7 @@ export async function renderList(container, type) {
                     <h2><i class="fas ${item ? 'fa-pen' : 'fa-plus'}"></i> <span></span></h2>
                     <div class="modal-body"></div>
                     <div class="modal-actions">
-                        <span class="modal-note">Visible sur le site après « Publier ».</span>
+                        <span class="modal-note">Visible sur le site après « Publier ». Les autres langues sont traduites automatiquement depuis le français, sauf celles que vous modifiez.</span>
                         <button type="button" class="btn btn-ghost" data-close>Annuler</button>
                         <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> ${item ? 'Enregistrer' : 'Ajouter'}</button>
                     </div>
@@ -168,6 +168,7 @@ export async function renderList(container, type) {
                 else list.items.push(response.item);
                 await close(true);
                 toast(response.message);
+                if (response.warning) toast(response.warning, 'error');
                 draw();
                 refreshPending();
             } catch (e) {

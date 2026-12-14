@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Circuit;
+use App\Support\Admin\AutoTranslation;
 use App\Support\Admin\ListItemForm;
 use App\Support\Admin\ListTypes;
 use App\Support\Admin\ValidationMessages;
@@ -43,7 +44,8 @@ class ListController extends Controller
     public function store(Request $request, string $type): JsonResponse
     {
         $list = ListTypes::get($type);
-        $attributes = ListItemForm::attributes($list, $request, null);
+        $translation = AutoTranslation::forListItem($list, ListItemForm::attributes($list, $request, null), null);
+        $attributes = $translation['values'];
 
         $item = new $list['model'];
         $item->forceFill([
@@ -54,7 +56,8 @@ class ListController extends Controller
         ])->save();
 
         return response()->json([
-            'message' => ucfirst($list['item']).' ajouté : il apparaîtra sur le site à la publication.',
+            'message' => ucfirst($list['item']).' ajouté : il apparaîtra sur le site à la publication.'.($translation['translated'] > 0 ? ' Textes traduits automatiquement.' : ''),
+            'warning' => AutoTranslation::warning($translation['failed']),
             'item' => $this->item($type, $item),
         ], 201);
     }
@@ -67,9 +70,14 @@ class ListController extends Controller
         $list = ListTypes::get($type);
         $item = $list['model']::query()->findOrFail($id);
 
-        $item->saveChanges(ListItemForm::attributes($list, $request, $item));
+        $translation = AutoTranslation::forListItem($list, ListItemForm::attributes($list, $request, $item), $item);
+        $item->saveChanges($translation['values']);
 
-        return response()->json(['message' => 'Modifications enregistrées.', 'item' => $this->item($type, $item->fresh())]);
+        return response()->json([
+            'message' => 'Modifications enregistrées.'.($translation['translated'] > 0 ? ' Textes traduits automatiquement.' : ''),
+            'warning' => AutoTranslation::warning($translation['failed']),
+            'item' => $this->item($type, $item->fresh()),
+        ]);
     }
 
     public function destroy(string $type, int $id): JsonResponse

@@ -37,6 +37,11 @@ cd back
 php artisan admin:create adresse@exemple.com --name="Prénom Nom"
 ```
 
+Les modifications restent en brouillon jusqu'à « Publier » (bouton « Aperçu » pour les vérifier avant).
+Quand un texte français change, les autres langues sont traduites automatiquement (MyMemory, gratuit) ;
+réglage dans `back/.env` : `TRANSLATION_PROVIDER` (`mymemory`, `libretranslate` ou `none`) et
+`MYMEMORY_EMAIL` (facultatif, quota plus grand).
+
 ## Envoyer les changements
 
 ```bash
