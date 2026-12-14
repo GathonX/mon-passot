@@ -3,13 +3,21 @@
 namespace App\Support;
 
 /**
- * Les balises lues par Facebook, WhatsApp, LinkedIn ou X quand on partage une page : titre, description,
- * adresse et image d'aperçu. Le titre et la description sont repris de la page elle-même (<title> et
- * <meta name="description">) ; l'image est celle du haut de la page, y compris quand l'admin l'a changée.
- * Les balises sont ajoutées sous la ligne du <title> : rien ne change à l'affichage.
+ * Les balises ajoutées sous la ligne du <title> de chaque page (rien ne change à l'affichage) :
+ * - l'icône du site (favicon, logo Mont Passot) ;
+ * - celles lues par Facebook, WhatsApp, LinkedIn ou X quand on partage une page : titre, description,
+ *   adresse et image d'aperçu. Le titre et la description sont repris de la page elle-même (<title> et
+ *   <meta name="description">) ; l'image est celle du haut de la page, y compris quand l'admin l'a changée.
  */
-class ShareTags
+class HeadTags
 {
+    /**
+     * L'icône du site. Le « ?v= » change l'adresse : à augmenter quand le favicon change, sinon les navigateurs
+     * gardent l'ancien en mémoire (les icônes sont gardées un an, voir public/.htaccess).
+     */
+    public const string ICONS = '<link rel="icon" href="/favicon.ico?v=2" sizes="any">'."\n"
+        .'<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">'."\n";
+
     /**
      * L'image d'aperçu de chaque page : [page des images, clé de l'image], une grande photo (Facebook refuse les
      * images de moins de 200 px). Capitaine prend la vue du Mont Passot (son portrait est trop petit) ;
@@ -40,7 +48,7 @@ class ShareTags
             return $html;
         }
 
-        return substr_replace($html, self::tags($html, $pageUrl, $imageUrl), $lineEnd + 1, 0);
+        return substr_replace($html, self::ICONS.self::tags($html, $pageUrl, $imageUrl), $lineEnd + 1, 0);
     }
 
     /**

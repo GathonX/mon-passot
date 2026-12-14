@@ -149,9 +149,9 @@
                 <p data-i18n="intro_p2">{!! $t('intro_p2') !!}</p>
             </div>
             <div class="intro-history-visual reveal slide-right">
-                <div class="intro-img" data-cursor><img src="{{ $img('intro_1') }}" alt="{{ $alt('intro_1') }}"></div>
-                <div class="intro-img" data-cursor><img src="{{ $img('intro_2') }}" alt="{{ $alt('intro_2') }}"></div>
-                <div class="intro-img" data-cursor><img src="{{ $img('intro_3') }}" alt="{{ $alt('intro_3') }}"></div>
+                <div class="intro-img" data-cursor><img loading="lazy" src="{{ $img('intro_1') }}" alt="{{ $alt('intro_1') }}"></div>
+                <div class="intro-img" data-cursor><img loading="lazy" src="{{ $img('intro_2') }}" alt="{{ $alt('intro_2') }}"></div>
+                <div class="intro-img" data-cursor><img loading="lazy" src="{{ $img('intro_3') }}" alt="{{ $alt('intro_3') }}"></div>
             </div>
         </div>
     </div>
@@ -253,7 +253,7 @@
         <div class="footer-grid">
             <div>
                 <div class="footer-logo">
-                    <img src="{{ $img('logo') }}" alt="{{ $alt('logo') }}" class="footer-logo-img">
+                    <img loading="lazy" src="{{ $img('logo') }}" alt="{{ $alt('logo') }}" class="footer-logo-img">
                 </div>
                 <p class="footer-description" data-i18n="footer_desc">
                     {!! $t('footer_desc') !!}
@@ -293,7 +293,7 @@
             <h4 data-i18n="footer_partners">{!! $t('footer_partners') !!}</h4>
             <div class="footer-logos-grid">
 @foreach ($partners as $partner)
-                <img src="{{ $partner->logoUrl() }}" alt="{{ $partner->name }}">
+                <img loading="lazy" src="{{ $partner->logoUrl() }}" alt="{{ $partner->name }}">
 @endforeach
             </div>
         </div>

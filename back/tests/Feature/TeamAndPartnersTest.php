@@ -32,7 +32,7 @@ class TeamAndPartnersTest extends TestCase
             '            <div class="team-card reveal reveal-delay-2" data-cursor>',
             '                <div class="team-photo">',
             '                    <span class="team-num">11</span>',
-            '                    <img src="'.Storage::disk('public')->url($member->photo_path).'" alt="RAKOTO Jean">',
+            '                    <img loading="lazy" src="'.Storage::disk('public')->url($member->photo_path).'" alt="RAKOTO Jean">',
             '                    <div class="team-socials">',
             '                        <a href="https://www.facebook.com/rakoto" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>',
             '                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>',
@@ -74,9 +74,9 @@ class TeamAndPartnersTest extends TestCase
         foreach (['Accueil', 'Nous', 'Circuits', 'Produits', 'Capitaine', 'Contact'] as $page) {
             $this->get("/{$page}.html")
                 ->assertSeeInOrder([
-                    '<img src="Follio/Logo/Commune.jpg" alt="Logo partenaire 1">',
-                    '<img src="Follio/Logo/CLBA.jfif" alt="Logo partenaire 3">',
-                    '<img src="'.Storage::disk('public')->url($partner->logo_path).'" alt="Office du tourisme">',
+                    '<img loading="lazy" src="Follio/Logo/Commune.jpg" alt="Logo partenaire 1">',
+                    '<img loading="lazy" src="Follio/Logo/CLBA.jfif" alt="Logo partenaire 3">',
+                    '<img loading="lazy" src="'.Storage::disk('public')->url($partner->logo_path).'" alt="Office du tourisme">',
                 ], false)
                 ->assertDontSee('ORTNB.png', false);
         }

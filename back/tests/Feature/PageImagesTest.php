@@ -43,7 +43,7 @@ class PageImagesTest extends TestCase
 
         $html = $this->get('/Accueil.html')->getContent();
 
-        $this->assertSame(2, substr_count($html, '<img src="'.$this->url('sommet.jpg').'" alt="Le sommet">'));
+        $this->assertSame(2, substr_count($html, '<img loading="lazy" src="'.$this->url('sommet.jpg').'" alt="Le sommet">'));
     }
 
     public function test_an_uploaded_background_from_the_stylesheet_is_set_before_the_end_of_head(): void
@@ -65,7 +65,7 @@ class PageImagesTest extends TestCase
         foreach (self::PAGES as $page) {
             $html = $this->get("/{$page}.html")->getContent();
 
-            $this->assertSame(2, substr_count($html, '<img src="'.$this->url('logo.png').'" alt="Mont Passot"'), $page);
+            $this->assertSame(2, substr_count($html, 'src="'.$this->url('logo.png').'" alt="Mont Passot"'), $page);
             $this->assertStringContainsString('<style>:root{--img-logo:url("'.$this->url('logo.png').'");}</style></head>', $html, $page);
             $this->assertStringNotContainsString('MPassot.jfif', $html, $page);
         }

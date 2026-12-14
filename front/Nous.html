@@ -137,9 +137,9 @@
     <div class="container">
         <div class="mission-grid">
             <div class="mission-visual reveal slide-left">
-                <div class="mission-img" data-cursor><img src="{{ $img('mission_1') }}" alt="{{ $alt('mission_1') }}"></div>
-                <div class="mission-img" data-cursor><img src="{{ $img('mission_2') }}" alt="{{ $alt('mission_2') }}"></div>
-                <div class="mission-img" data-cursor><img src="{{ $img('mission_3') }}" alt="{{ $alt('mission_3') }}"></div>
+                <div class="mission-img" data-cursor><img loading="lazy" src="{{ $img('mission_1') }}" alt="{{ $alt('mission_1') }}"></div>
+                <div class="mission-img" data-cursor><img loading="lazy" src="{{ $img('mission_2') }}" alt="{{ $alt('mission_2') }}"></div>
+                <div class="mission-img" data-cursor><img loading="lazy" src="{{ $img('mission_3') }}" alt="{{ $alt('mission_3') }}"></div>
             </div>
             <div class="mission-text reveal slide-right">
                 <div class="section-label" data-i18n="mission_label">{!! $t('mission_label') !!}</div>
@@ -182,7 +182,7 @@
             <div class="about-card reveal reveal-delay-1" data-cursor>
                 <div class="about-card-img">
                     <span class="about-card-num">01</span>
-                    <img src="{{ $img('site_1') }}" alt="{{ $alt('site_1') }}">
+                    <img loading="lazy" src="{{ $img('site_1') }}" alt="{{ $alt('site_1') }}">
                 </div>
                 <div class="about-card-body">
                     <h3 data-i18n="site_card1_title">{!! $t('site_card1_title') !!}</h3>
@@ -192,7 +192,7 @@
             <div class="about-card reveal reveal-delay-2" data-cursor>
                 <div class="about-card-img">
                     <span class="about-card-num">02</span>
-                    <img src="{{ $img('site_2') }}" alt="{{ $alt('site_2') }}">
+                    <img loading="lazy" src="{{ $img('site_2') }}" alt="{{ $alt('site_2') }}">
                 </div>
                 <div class="about-card-body">
                     <h3 data-i18n="site_card2_title">{!! $t('site_card2_title') !!}</h3>
@@ -202,7 +202,7 @@
             <div class="about-card reveal reveal-delay-3" data-cursor>
                 <div class="about-card-img">
                     <span class="about-card-num">03</span>
-                    <img src="{{ $img('site_3') }}" alt="{{ $alt('site_3') }}">
+                    <img loading="lazy" src="{{ $img('site_3') }}" alt="{{ $alt('site_3') }}">
                 </div>
                 <div class="about-card-body">
                     <h3 data-i18n="site_card3_title">{!! $t('site_card3_title') !!}</h3>
@@ -233,7 +233,7 @@
             <div class="team-card reveal reveal-delay-{{ $member->revealDelay($loop->index) }}" data-cursor>
                 <div class="team-photo">
                     <span class="team-num">{{ sprintf('%02d', $loop->iteration) }}</span>
-                    <img src="{{ $member->photoUrl() }}" alt="{{ $member->name }}">
+                    <img loading="lazy" src="{{ $member->photoUrl() }}" alt="{{ $member->name }}">
                     <div class="team-socials">
                         <a href="{{ $member->facebook_url ?: '#' }}" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
                         <a href="{{ $member->linkedin_url ?: '#' }}" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
@@ -272,7 +272,7 @@
         <div class="footer-grid">
             <div>
                 <div class="footer-logo">
-                    <img src="{{ $img('logo') }}" alt="{{ $alt('logo') }}" class="footer-logo-img">
+                    <img loading="lazy" src="{{ $img('logo') }}" alt="{{ $alt('logo') }}" class="footer-logo-img">
                 </div>
                 <p class="footer-description" data-i18n="footer_desc">
                     {!! $t('footer_desc') !!}
@@ -312,7 +312,7 @@
             <h4 data-i18n="footer_partners">{!! $t('footer_partners') !!}</h4>
             <div class="footer-logos-grid">
 @foreach ($partners as $partner)
-                <img src="{{ $partner->logoUrl() }}" alt="{{ $partner->name }}">
+                <img loading="lazy" src="{{ $partner->logoUrl() }}" alt="{{ $partner->name }}">
 @endforeach
             </div>
         </div>

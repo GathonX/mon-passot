@@ -3,10 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Setting;
+use App\Support\HeadTags;
 use App\Support\PageImages;
 use App\Support\PageLists;
 use App\Support\PageTexts;
-use App\Support\ShareTags;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
@@ -70,9 +70,9 @@ class PageController extends Controller
             ...$lists->variables(),
         ])->render();
 
-        [$sharePage, $shareKey] = ShareTags::IMAGES[$page];
+        [$sharePage, $shareKey] = HeadTags::IMAGES[$page];
         $shareImages = $sharePage === $page ? $images : PageImages::forPage($sharePage, $preview);
-        $html = ShareTags::insert($html, $this->pageUrl($file), ShareTags::absoluteUrl($shareImages->src($shareKey)));
+        $html = HeadTags::insert($html, $this->pageUrl($file), HeadTags::absoluteUrl($shareImages->src($shareKey)));
 
         if (! $preview) {
             return response($html);

@@ -74,7 +74,7 @@ class PageListsTest extends TestCase
             '',
             '            <article class="art-card reveal reveal-delay-1" data-cursor>',
             '                <div class="art-img">',
-            '                    <img src="'.Storage::disk('public')->url($product->image_path).'" alt="Paniers tressés">',
+            '                    <img loading="lazy" src="'.Storage::disk('public')->url($product->image_path).'" alt="Paniers tressés">',
             '                </div>',
             '                <div class="art-body">',
             '                    <h4 data-i18n="art4_title">'.$product->title['fr'].'</h4>',
@@ -90,7 +90,7 @@ class PageListsTest extends TestCase
 
         $html = $this->get('/Produits.html')->getContent();
 
-        $this->assertMatchesRegularExpression('/<article class="art-card reveal reveal-delay-1" data-cursor>\s*<div class="art-img">\s*<img src="'.preg_quote($last->original_image, '/').'"/', $html);
+        $this->assertMatchesRegularExpression('/<article class="art-card reveal reveal-delay-1" data-cursor>\s*<div class="art-img">\s*<img loading="lazy" src="'.preg_quote($last->original_image, '/').'"/', $html);
         $this->assertStringContainsString('<h4 data-i18n="art1_title">'.$last->title['fr'].'</h4>', $html);
     }
 
@@ -102,7 +102,7 @@ class PageListsTest extends TestCase
         $html = $this->get('/Accueil.html')->getContent();
 
         $this->assertSame(6, substr_count($html, '<div class="gallery-item reveal" data-cursor>'));
-        $this->assertStringContainsString('<div class="gallery-item reveal" data-cursor><img src="'.Storage::disk('public')->url($image->image_path).'" alt="Baobab"></div>', $html);
+        $this->assertStringContainsString('<div class="gallery-item reveal" data-cursor><img loading="lazy" src="'.Storage::disk('public')->url($image->image_path).'" alt="Baobab"></div>', $html);
         $this->assertStringNotContainsString('alt="Nature"', $html);
     }
 

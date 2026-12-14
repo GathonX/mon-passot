@@ -110,10 +110,10 @@ class AdminContentTest extends TestCase
         $first = $this->postJson('/api/admin/sections/nous/images/mission_1', ['image' => $this->jpeg(), 'alt' => 'Nouvelle mission'])
             ->assertOk()->assertJsonPath('image.replaced', true)->assertJsonPath('image.draft', true)->json('image.url');
         $this->get('/Nous.html')->assertDontSee($first, false);
-        $this->assertStringContainsString('<img src="'.$first.'" alt="Nouvelle mission">', $this->preview('Nous'));
+        $this->assertStringContainsString('<img loading="lazy" src="'.$first.'" alt="Nouvelle mission">', $this->preview('Nous'));
 
         $this->postJson('/api/admin/drafts/publish')->assertOk();
-        $this->get('/Nous.html')->assertSee('<img src="'.$first.'" alt="Nouvelle mission">', false);
+        $this->get('/Nous.html')->assertSee('<img loading="lazy" src="'.$first.'" alt="Nouvelle mission">', false);
         $firstPath = PageImage::query()->where(['page' => 'nous', 'key' => 'mission_1'])->value('path');
         Storage::disk('public')->assertExists($firstPath);
 

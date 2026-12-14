@@ -6,6 +6,7 @@ use App\Http\Controllers\PageController;
 use App\Models\PageImage;
 use App\Models\PageText;
 use App\Models\Setting;
+use App\Support\HeadTags;
 use App\Support\PageTexts;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
@@ -101,7 +102,7 @@ class PagesTest extends TestCase
             $original = str_replace(self::INDEX_VIEWPORT, self::INDEX_VIEWPORT.self::INDEX_DESCRIPTION, $original);
         }
 
-        $rendered = $this->withoutShareTags($this->get($this->urlOf($file))->assertOk()->getContent());
+        $rendered = $this->withoutHeadTagsAndLazyLoading($this->get($this->urlOf($file))->assertOk()->getContent());
 
         $this->assertSame(
             $this->withSameEntities($this->withoutOriginalDictionary($original)),
@@ -288,6 +289,35 @@ class PagesTest extends TestCase
         $this->assertGreaterThanOrEqual(1200, getimagesize($path)[0], "{$file} : image d'aperçu trop petite pour Facebook");
     }
 
+    #[DataProvider('pages')]
+    public function test_photos_load_when_needed_except_those_visible_on_arrival(string $file): void
+    {
+        $html = $this->get($this->urlOf($file))->assertOk()->getContent();
+        preg_match_all('~<img (?!loading="lazy")(?:src="(?!data:)[^"]*"|id=)[^>]*>~', $html, $eager);
+
+        $expected = match ($file) {
+            'index' => [],
+            'Produits' => ['logo-img', 'hero_1', 'hero_2', 'hero_3'],
+            'Capitaine' => ['logo-img', 'hero_1'],
+            default => ['logo-img'],
+        };
+        $this->assertCount(count($expected), array_filter($eager[0], fn (string $tag): bool => ! str_contains($tag, 'currentFlagImg')), $file);
+        if ($file !== 'index') {
+            $this->assertStringContainsString('class="logo-img"', $eager[0][0], $file);
+            $this->assertGreaterThan(0, substr_count($html, '<img loading="lazy" src="'), $file);
+        }
+    }
+
+    public function test_every_page_points_to_the_site_icon_with_a_fresh_address(): void
+    {
+        foreach (PageController::PAGES as $file) {
+            $this->assertStringContainsString(HeadTags::ICONS, $this->get($this->urlOf($file))->assertOk()->getContent(), $file);
+        }
+
+        $this->assertGreaterThan(0, filesize(public_path('favicon.ico')), 'favicon.ico vide');
+        $this->assertSame([180, 180], array_slice(getimagesize(public_path('apple-touch-icon.png')), 0, 2));
+    }
+
     public function test_the_share_image_follows_the_image_sent_from_the_admin(): void
     {
         PageImage::query()->where(['page' => 'circuits', 'key' => 'hero'])->update(['path' => 'page-images/nouvelle.jpg']);
@@ -331,10 +361,16 @@ class PagesTest extends TestCase
         return '/'.array_search($file, PageController::PAGES, true).'.html';
     }
 
-    /** Les balises de partage ajoutées sous le <title> (voir ShareTags), absentes du HTML d'origine. */
-    private function withoutShareTags(string $html): string
+    /**
+     * Ajouts invisibles au HTML d'origine : l'icône et les balises de partage sous le <title> (voir HeadTags)
+     * et le chargement différé des photos (loading="lazy").
+     */
+    private function withoutHeadTagsAndLazyLoading(string $html): string
     {
-        return preg_replace('~<meta (?:property="og:|name="twitter:)[^>]*>\n~', '', $html) ?? '';
+        $html = str_replace(HeadTags::ICONS, '', $html);
+        $html = preg_replace('~<meta (?:property="og:|name="twitter:)[^>]*>\n~', '', $html) ?? '';
+
+        return str_replace('<img loading="lazy" ', '<img ', $html);
     }
 
     private function shareTag(string $html, string $property): string

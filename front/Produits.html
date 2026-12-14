@@ -173,7 +173,7 @@
     <div class="container">
         <article class="exp-card reveal">
             <div class="exp-visual" data-cursor>
-                <img src="{{ $img('view_1') }}" alt="{{ $alt('view_1') }}">
+                <img loading="lazy" src="{{ $img('view_1') }}" alt="{{ $alt('view_1') }}">
                 <div class="exp-num"><b>01</b> <span data-i18n="exp_num">{!! $t('exp_num') !!}</span></div>
                 <div class="exp-tag" data-i18n="exp_tag_view">{!! $t('exp_tag_view') !!}</div>
             </div>
@@ -202,7 +202,7 @@
     <div class="container">
         <article class="exp-card reverse reveal">
             <div class="exp-visual" data-cursor>
-                <img src="{{ $img('sunset_1') }}" alt="{{ $alt('sunset_1') }}">
+                <img loading="lazy" src="{{ $img('sunset_1') }}" alt="{{ $alt('sunset_1') }}">
                 <div class="exp-num"><b>02</b> <span data-i18n="exp_num">{!! $t('exp_num') !!}</span></div>
                 <div class="exp-tag" data-i18n="exp_tag_sunset">{!! $t('exp_tag_sunset') !!}</div>
             </div>
@@ -231,7 +231,7 @@
     <div class="container">
         <article class="exp-card reveal">
             <div class="exp-visual" data-cursor>
-                <img src="{{ $img('wildlife_1') }}" alt="{{ $alt('wildlife_1') }}">
+                <img loading="lazy" src="{{ $img('wildlife_1') }}" alt="{{ $alt('wildlife_1') }}">
                 <div class="exp-num"><b>03</b> <span data-i18n="exp_num">{!! $t('exp_num') !!}</span></div>
                 <div class="exp-tag" data-i18n="exp_tag_wildlife">{!! $t('exp_tag_wildlife') !!}</div>
             </div>
@@ -272,7 +272,7 @@
 @endif
             <article class="art-card reveal reveal-delay-{{ $loop->index % 3 + 1 }}" data-cursor>
                 <div class="art-img">
-                    <img src="{{ $product->imageUrl() }}" alt="{{ $product->alt }}">
+                    <img loading="lazy" src="{{ $product->imageUrl() }}" alt="{{ $product->alt }}">
                 </div>
                 <div class="art-body">
                     <h4 data-i18n="art{{ $n }}_title">{!! $t("art{$n}_title") !!}</h4>
@@ -299,7 +299,7 @@
         <div class="spot-grid">
             <!-- Carte visuelle -->
             <div class="spot-visual reveal">
-                <img src="{{ $img('spot_1') }}" alt="{{ $alt('spot_1') }}">
+                <img loading="lazy" src="{{ $img('spot_1') }}" alt="{{ $alt('spot_1') }}">
                 <div class="spot-badge">
                     <i class="fas fa-cocktail"></i>
                     <div>
@@ -375,7 +375,7 @@
         <div class="footer-grid">
             <div>
                 <div class="footer-logo">
-                    <img src="{{ $img('logo') }}" alt="{{ $alt('logo') }}" class="footer-logo-img">
+                    <img loading="lazy" src="{{ $img('logo') }}" alt="{{ $alt('logo') }}" class="footer-logo-img">
                 </div>
                 <p class="footer-description" data-i18n="footer_desc">
                     {!! $t('footer_desc') !!}
@@ -416,7 +416,7 @@
             <h4 data-i18n="footer_partners">{!! $t('footer_partners') !!}</h4>
             <div class="footer-logos-grid">
 @foreach ($partners as $partner)
-                <img src="{{ $partner->logoUrl() }}" alt="{{ $partner->name }}">
+                <img loading="lazy" src="{{ $partner->logoUrl() }}" alt="{{ $partner->name }}">
 @endforeach
             </div>
         </div>
