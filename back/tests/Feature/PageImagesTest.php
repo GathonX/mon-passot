@@ -20,21 +20,21 @@ class PageImagesTest extends TestCase
 
     public function test_an_uploaded_image_replaces_the_original_with_its_alternative_text(): void
     {
-        $this->upload('produits', 'crafts_2', 'bijoux.jpg', 'Bijoux "faits main" & perles');
+        $this->upload('produits', 'hero_2', 'soleil.jpg', 'Coucher de soleil "rouge" & or');
 
         $this->get('/Produits.html')
             ->assertOk()
-            ->assertSee('<img src="'.$this->url('bijoux.jpg').'" alt="Bijoux &quot;faits main&quot; &amp; perles">', false)
-            ->assertDontSee('Madagascarjpg.jpg', false);
+            ->assertSee('<img src="'.$this->url('soleil.jpg').'" alt="Coucher de soleil &quot;rouge&quot; &amp; or">', false)
+            ->assertDontSee('Produits/Pilonne.jpg', false);
     }
 
     public function test_an_uploaded_image_replaces_an_inline_background(): void
     {
-        $this->upload('circuits', 'antsidihy_1', 'pont.jpg');
+        $this->upload('accueil', 'hero_1', 'couchant.jpg');
 
-        $this->get('/Circuits.html')
-            ->assertSee('<div class="slide active" style="background-image: url(\''.$this->url('pont.jpg').'\');">', false)
-            ->assertDontSee('Vue\ Antsidihy.jpg', false);
+        $this->get('/Accueil.html')
+            ->assertSee('<div class="hero-slide active" style="background-image: url(\''.$this->url('couchant.jpg').'\');"></div>', false)
+            ->assertDontSee('Hero/Couche.jpg', false);
     }
 
     public function test_a_card_window_on_the_home_page_follows_its_card_image(): void

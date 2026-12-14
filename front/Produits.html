@@ -265,38 +265,22 @@
         </div>
 
         <div class="artisanat-grid">
-            <article class="art-card reveal reveal-delay-1" data-cursor>
-                <div class="art-img">
-                    <img src="{{ $img('crafts_1') }}" alt="{{ $alt('crafts_1') }}">
-                </div>
-                <div class="art-body">
-                    <h4 data-i18n="art1_title">{!! $t('art1_title') !!}</h4>
-                    <p data-i18n="art1_text">{!! $t('art1_text') !!}</p>
-                    <div class="art-origin"><i class="fas fa-map-marker-alt"></i> <span data-i18n="art_origin">{!! $t('art_origin') !!}</span></div>
-                </div>
-            </article>
+@foreach ($products as $product)
+@php($n = $loop->iteration)
+@if (! $loop->first)
 
-            <article class="art-card reveal reveal-delay-2" data-cursor>
+@endif
+            <article class="art-card reveal reveal-delay-{{ $loop->index % 3 + 1 }}" data-cursor>
                 <div class="art-img">
-                    <img src="{{ $img('crafts_2') }}" alt="{{ $alt('crafts_2') }}">
+                    <img src="{{ $product->imageUrl() }}" alt="{{ $product->alt }}">
                 </div>
                 <div class="art-body">
-                    <h4 data-i18n="art2_title">{!! $t('art2_title') !!}</h4>
-                    <p data-i18n="art2_text">{!! $t('art2_text') !!}</p>
+                    <h4 data-i18n="art{{ $n }}_title">{!! $t("art{$n}_title") !!}</h4>
+                    <p data-i18n="art{{ $n }}_text">{!! $t("art{$n}_text") !!}</p>
                     <div class="art-origin"><i class="fas fa-map-marker-alt"></i> <span data-i18n="art_origin">{!! $t('art_origin') !!}</span></div>
                 </div>
             </article>
-
-            <article class="art-card reveal reveal-delay-3" data-cursor>
-                <div class="art-img">
-                    <img src="{{ $img('crafts_3') }}" alt="{{ $alt('crafts_3') }}">
-                </div>
-                <div class="art-body">
-                    <h4 data-i18n="art3_title">{!! $t('art3_title') !!}</h4>
-                    <p data-i18n="art3_text">{!! $t('art3_text') !!}</p>
-                    <div class="art-origin"><i class="fas fa-map-marker-alt"></i> <span data-i18n="art_origin">{!! $t('art_origin') !!}</span></div>
-                </div>
-            </article>
+@endforeach
         </div>
     </div>
 </section>

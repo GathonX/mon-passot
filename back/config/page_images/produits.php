@@ -48,24 +48,6 @@ return [
             'src' => 'Follio/Img/Produits/Leotherodon.jpg',
             'alt' => 'Faune Mont Passot',
         ],
-        'crafts_1' => [
-            'group' => 'Artisanat',
-            'label' => 'Artisanat : image 1',
-            'src' => 'Follio/Img/Produits/Sculpture.jpg',
-            'alt' => 'Sculptures en bois',
-        ],
-        'crafts_2' => [
-            'group' => 'Artisanat',
-            'label' => 'Artisanat : image 2',
-            'src' => 'Follio/Img/Produits/Madagascarjpg.jpg',
-            'alt' => 'Bijoux faits main',
-        ],
-        'crafts_3' => [
-            'group' => 'Artisanat',
-            'label' => 'Artisanat : image 3',
-            'src' => 'Follio/Img/Produits/Savoir faire.jpg',
-            'alt' => 'Tissus traditionnels',
-        ],
         'spot_1' => [
             'group' => 'Le Spot',
             'label' => 'Le Spot : image 1',

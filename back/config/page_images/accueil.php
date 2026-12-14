@@ -162,42 +162,6 @@ return [
             'src' => 'Follio/Img/Accueil/Quad.jpg',
             'alt' => 'En excursion',
         ],
-        'gallery_1' => [
-            'group' => 'Galerie',
-            'label' => 'Galerie : image 1',
-            'src' => 'Follio/Img/Accueil/Panorama.jpg',
-            'alt' => 'Panorama',
-        ],
-        'gallery_2' => [
-            'group' => 'Galerie',
-            'label' => 'Galerie : image 2',
-            'src' => 'Follio/Img/Accueil/Lac volcanique.jpg',
-            'alt' => 'Lac',
-        ],
-        'gallery_3' => [
-            'group' => 'Galerie',
-            'label' => 'Galerie : image 3',
-            'src' => 'Follio/Img/Accueil/Couche.jpg',
-            'alt' => 'Coucher de soleil',
-        ],
-        'gallery_4' => [
-            'group' => 'Galerie',
-            'label' => 'Galerie : image 4',
-            'src' => 'Follio/Img/Accueil/Vue 360.JPG',
-            'alt' => 'Vue',
-        ],
-        'gallery_5' => [
-            'group' => 'Galerie',
-            'label' => 'Galerie : image 5',
-            'src' => 'Follio/Img/Accueil/Nature.jpg',
-            'alt' => 'Nature',
-        ],
-        'gallery_6' => [
-            'group' => 'Galerie',
-            'label' => 'Galerie : image 6',
-            'src' => 'Follio/Img/Accueil/Randonne.jpg',
-            'alt' => 'Sentier',
-        ],
         'cta' => [
             'group' => 'Appel à l\'action (fond)',
             'label' => 'Appel à l\'action (fond)',

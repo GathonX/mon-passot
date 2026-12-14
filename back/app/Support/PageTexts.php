@@ -75,6 +75,22 @@ final class PageTexts
         return new self($texts, $untranslatable, $placeholders);
     }
 
+    /**
+     * Ajoute des textes venus d'ailleurs (les éléments des listes : circuits, produits...), sous leur clé de la page.
+     *
+     * @param  array<string, array<string, string|null>>  $texts  clé => [langue => texte]
+     */
+    public function with(array $texts): self
+    {
+        $merged = $this->texts;
+
+        foreach ($texts as $key => $values) {
+            $merged[$key] = array_intersect_key($values, array_flip(self::LANGUAGES));
+        }
+
+        return new self($merged, $this->untranslatable, $this->placeholders);
+    }
+
     /** Le texte français d'une clé, tel qu'il est écrit dans le HTML de la page. */
     public function html(string $key): string
     {

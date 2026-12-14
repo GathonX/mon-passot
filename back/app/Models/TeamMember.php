@@ -2,11 +2,12 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasPosition;
+use App\Support\StoredImage;
 use Database\Factories\TeamMemberFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Storage;
 
 /**
  * Un membre de l'équipe (page « Nous »), dans l'ordre de `position`.
@@ -16,14 +17,14 @@ use Illuminate\Support\Facades\Storage;
 class TeamMember extends Model
 {
     /** @use HasFactory<TeamMemberFactory> */
-    use HasFactory;
+    use HasFactory, HasPosition;
 
     /** Le dossier des photos envoyées depuis l'admin, sur le disque « public ». */
     public const string DIRECTORY = 'team-members';
 
     public function photoUrl(): string
     {
-        return $this->photo_path ? Storage::disk('public')->url($this->photo_path) : (string) $this->original_photo;
+        return StoredImage::url($this->photo_path, $this->original_photo);
     }
 
     /**

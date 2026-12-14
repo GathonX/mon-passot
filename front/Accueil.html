@@ -520,12 +520,9 @@
             <h2 class="section-title" data-i18n="gallery_title">{!! $t('gallery_title') !!}</h2>
         </div>
         <div class="gallery-grid">
-            <div class="gallery-item reveal" data-cursor><img src="{{ $img('gallery_1') }}" alt="{{ $alt('gallery_1') }}"></div>
-            <div class="gallery-item reveal" data-cursor><img src="{{ $img('gallery_2') }}" alt="{{ $alt('gallery_2') }}"></div>
-            <div class="gallery-item reveal" data-cursor><img src="{{ $img('gallery_3') }}" alt="{{ $alt('gallery_3') }}"></div>
-            <div class="gallery-item reveal" data-cursor><img src="{{ $img('gallery_4') }}" alt="{{ $alt('gallery_4') }}"></div>
-            <div class="gallery-item reveal" data-cursor><img src="{{ $img('gallery_5') }}" alt="{{ $alt('gallery_5') }}"></div>
-            <div class="gallery-item reveal" data-cursor><img src="{{ $img('gallery_6') }}" alt="{{ $alt('gallery_6') }}"></div>
+@foreach ($gallery as $image)
+            <div class="gallery-item reveal" data-cursor><img src="{{ $image->imageUrl() }}" alt="{{ $image->alt }}"></div>
+@endforeach
         </div>
     </div>
 </section>

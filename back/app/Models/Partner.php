@@ -2,11 +2,12 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasPosition;
+use App\Support\StoredImage;
 use Database\Factories\PartnerFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Storage;
 
 /**
  * Un partenaire, affiché par son logo dans le pied de page de toutes les pages, dans l'ordre de `position`.
@@ -16,13 +17,13 @@ use Illuminate\Support\Facades\Storage;
 class Partner extends Model
 {
     /** @use HasFactory<PartnerFactory> */
-    use HasFactory;
+    use HasFactory, HasPosition;
 
     /** Le dossier des logos envoyés depuis l'admin, sur le disque « public ». */
     public const string DIRECTORY = 'partners';
 
     public function logoUrl(): string
     {
-        return $this->logo_path ? Storage::disk('public')->url($this->logo_path) : (string) $this->original_logo;
+        return StoredImage::url($this->logo_path, $this->original_logo);
     }
 }

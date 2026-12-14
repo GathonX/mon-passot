@@ -2,10 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Partner;
 use App\Models\Setting;
-use App\Models\TeamMember;
 use App\Support\PageImages;
+use App\Support\PageLists;
 use App\Support\PageTexts;
 use Illuminate\Contracts\View\View;
 
@@ -41,15 +40,16 @@ class PageController extends Controller
     /**
      * La page avec ses textes : $t('clé') pour le HTML, $translations pour son menu des langues ;
      * ses images : $img('clé') et $alt('clé'), $imageStyles pour les fonds définis dans sa feuille de style ;
-     * $site pour les coordonnées (téléphone, e-mail, réseaux sociaux) ; et les listes : $partners (pied de page),
-     * $team (page « Nous »).
+     * $site pour les coordonnées (téléphone, e-mail, réseaux sociaux) ; et ses listes (voir PageLists),
+     * dont les textes traduits rejoignent ceux de la page.
      * Les textes d'une page sont rangés sous le nom de son fichier en minuscules (config/page_texts/accueil.php...).
      */
     private function render(string $file): View
     {
         $page = strtolower($file);
         $site = Setting::current();
-        $texts = PageTexts::forPage($page, ['{email}' => (string) $site->email]);
+        $lists = PageLists::forPage($page);
+        $texts = PageTexts::forPage($page, ['{email}' => (string) $site->email])->with($lists->texts());
         $images = PageImages::forPage($page);
 
         return view($file, [
@@ -59,8 +59,7 @@ class PageController extends Controller
             'alt' => $images->alt(...),
             'imageStyles' => $images->styles(),
             'site' => $site,
-            'partners' => Partner::query()->orderBy('position')->orderBy('id')->get(),
-            'team' => $page === 'nous' ? TeamMember::query()->orderBy('position')->orderBy('id')->get() : collect(),
+            ...$lists->variables(),
         ]);
     }
 }

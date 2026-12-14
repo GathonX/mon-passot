@@ -105,13 +105,15 @@
 <section class="circuits-section">
     <div class="container">
         <div class="circuits-container">
+@foreach ($circuits as $circuit)
+@php($n = $loop->iteration)
 
-            <!-- Circuit Antsamanavaka -->
-            <div class="circuit-card reveal" id="antsamanavaka-card">
+            <!-- Circuit {{ $circuit->headline() }} -->
+            <div class="circuit-card reveal" id="{{ $circuit->slug }}-card">
                 <div class="circuit-header" data-cursor>
                     <div class="circuit-header-text">
-                        <h2><i class="fas fa-mountain"></i> <span data-i18n="circuit1_title">{!! $t('circuit1_title') !!}</span></h2>
-                        <p data-i18n="circuit1_sub">{!! $t('circuit1_sub') !!}</p>
+                        <h2><i class="{{ $circuit->icon }}"></i> <span data-i18n="circuit{{ $n }}_title">{!! $t("circuit{$n}_title") !!}</span></h2>
+                        <p data-i18n="circuit{{ $n }}_sub">{!! $t("circuit{$n}_sub") !!}</p>
                     </div>
                     <div class="circuit-toggle"><i class="fas fa-chevron-down"></i></div>
                 </div>
@@ -119,144 +121,35 @@
                     <div class="circuit-details-inner">
                         <div class="circuit-info">
                             <h3 data-i18n="circuit_details">{!! $t('circuit_details') !!}</h3>
-                            <p data-i18n="circuit1_desc">{!! $t('circuit1_desc') !!}</p>
+                            <p data-i18n="circuit{{ $n }}_desc">{!! $t("circuit{$n}_desc") !!}</p>
                             <ul>
-                                <li><i class="fas fa-ruler-combined"></i> <span data-i18n="circuit1_li1">{!! $t('circuit1_li1') !!}</span></li>
-                                <li><i class="fas fa-clock"></i> <span data-i18n="circuit1_li2">{!! $t('circuit1_li2') !!}</span></li>
-                                <li><i class="fas fa-binoculars"></i> <span data-i18n="circuit1_li3">{!! $t('circuit1_li3') !!}</span></li>
-                                <li><i class="fas fa-seedling"></i> <span data-i18n="circuit1_li4">{!! $t('circuit1_li4') !!}</span></li>
-                                <li><i class="fas fa-dove"></i> <span data-i18n="circuit1_li5">{!! $t('circuit1_li5') !!}</span></li>
-                                <li><i class="fas fa-ticket-alt"></i> <span data-i18n="circuit1_li6">{!! $t('circuit1_li6') !!}</span></li>
-                                <li><i class="fas fa-ticket-alt"></i> <span data-i18n="circuit1_li7">{!! $t('circuit1_li7') !!}</span></li>
+@foreach ($circuit->points as $point)
+                                <li><i class="{{ $point['icon'] }}"></i> <span data-i18n="circuit{{ $n }}_li{{ $loop->iteration }}">{!! $t("circuit{$n}_li{$loop->iteration}") !!}</span></li>
+@endforeach
                             </ul>
                         </div>
                         <div class="circuit-gallery">
                             <div class="slides-container">
-                                <div class="slide active" style="background-image: url('{{ $img('antsamanavaka_1') }}');">
-                                    <div class="slide-caption" data-i18n="circuit1_cap1">{!! $t('circuit1_cap1') !!}</div>
+@foreach ($circuit->slides as $slide)
+                                <div class="slide{{ $loop->first ? ' active' : '' }}" style="background-image: url('{{ $circuit->slideUrl($slide) }}');">
+                                    <div class="slide-caption" data-i18n="circuit{{ $n }}_cap{{ $loop->iteration }}">{!! $t("circuit{$n}_cap{$loop->iteration}") !!}</div>
                                 </div>
-                                <div class="slide" style="background-image: url('{{ $img('antsamanavaka_2') }}');">
-                                    <div class="slide-caption" data-i18n="circuit1_cap2">{!! $t('circuit1_cap2') !!}</div>
-                                </div>
-                                <div class="slide" style="background-image: url('{{ $img('antsamanavaka_3') }}');">
-                                    <div class="slide-caption" data-i18n="circuit1_cap3">{!! $t('circuit1_cap3') !!}</div>
-                                </div>
+@endforeach
                             </div>
                             <div class="carousel-controls">
                                 <button class="carousel-btn prev-btn" data-cursor><i class="fas fa-chevron-left"></i></button>
                                 <button class="carousel-btn next-btn" data-cursor><i class="fas fa-chevron-right"></i></button>
                             </div>
                             <div class="carousel-dots">
-                                <div class="dot active"></div>
-                                <div class="dot"></div>
-                                <div class="dot"></div>
+@foreach ($circuit->slides as $slide)
+                                <div class="dot{{ $loop->first ? ' active' : '' }}"></div>
+@endforeach
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-
-            <!-- Circuit Antsidihy -->
-            <div class="circuit-card reveal" id="antsidihy-card">
-                <div class="circuit-header" data-cursor>
-                    <div class="circuit-header-text">
-                        <h2><i class="fas fa-history"></i> <span data-i18n="circuit2_title">{!! $t('circuit2_title') !!}</span></h2>
-                        <p data-i18n="circuit2_sub">{!! $t('circuit2_sub') !!}</p>
-                    </div>
-                    <div class="circuit-toggle"><i class="fas fa-chevron-down"></i></div>
-                </div>
-                <div class="circuit-details">
-                    <div class="circuit-details-inner">
-                        <div class="circuit-info">
-                            <h3 data-i18n="circuit_details">{!! $t('circuit_details') !!}</h3>
-                            <p data-i18n="circuit2_desc">{!! $t('circuit2_desc') !!}</p>
-                            <ul>
-                                <li><i class="fas fa-ruler-combined"></i> <span data-i18n="circuit2_li1">{!! $t('circuit2_li1') !!}</span></li>
-                                <li><i class="fas fa-clock"></i> <span data-i18n="circuit2_li2">{!! $t('circuit2_li2') !!}</span></li>
-                                <li><i class="fas fa-water"></i> <span data-i18n="circuit2_li3">{!! $t('circuit2_li3') !!}</span></li>
-                                <li><i class="fas fa-dove"></i> <span data-i18n="circuit2_li4">{!! $t('circuit2_li4') !!}</span></li>
-                                <li><i class="fas fa-waterfall"></i> <span data-i18n="circuit2_li5">{!! $t('circuit2_li5') !!}</span></li>
-                                <li><i class="fas fa-archway"></i> <span data-i18n="circuit2_li6">{!! $t('circuit2_li6') !!}</span></li>
-                                <li><i class="fas fa-ticket-alt"></i> <span data-i18n="circuit2_li7">{!! $t('circuit2_li7') !!}</span></li>
-                                <li><i class="fas fa-ticket-alt"></i> <span data-i18n="circuit2_li8">{!! $t('circuit2_li8') !!}</span></li>
-                            </ul>
-                        </div>
-                        <div class="circuit-gallery">
-                            <div class="slides-container">
-                                <div class="slide active" style="background-image: url('{{ $img('antsidihy_1') }}');">
-                                    <div class="slide-caption" data-i18n="circuit2_cap1">{!! $t('circuit2_cap1') !!}</div>
-                                </div>
-                                <div class="slide" style="background-image: url('{{ $img('antsidihy_2') }}');">
-                                    <div class="slide-caption" data-i18n="circuit2_cap2">{!! $t('circuit2_cap2') !!}</div>
-                                </div>
-                                <div class="slide" style="background-image: url('{{ $img('antsidihy_3') }}');">
-                                    <div class="slide-caption" data-i18n="circuit2_cap3">{!! $t('circuit2_cap3') !!}</div>
-                                </div>
-                            </div>
-                            <div class="carousel-controls">
-                                <button class="carousel-btn prev-btn" data-cursor><i class="fas fa-chevron-left"></i></button>
-                                <button class="carousel-btn next-btn" data-cursor><i class="fas fa-chevron-right"></i></button>
-                            </div>
-                            <div class="carousel-dots">
-                                <div class="dot active"></div>
-                                <div class="dot"></div>
-                                <div class="dot"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Circuit Amparihibe -->
-            <div class="circuit-card reveal" id="amparihibe-card">
-                <div class="circuit-header" data-cursor>
-                    <div class="circuit-header-text">
-                        <h2><i class="fas fa-tree"></i> <span data-i18n="circuit3_title">{!! $t('circuit3_title') !!}</span></h2>
-                        <p data-i18n="circuit3_sub">{!! $t('circuit3_sub') !!}</p>
-                    </div>
-                    <div class="circuit-toggle"><i class="fas fa-chevron-down"></i></div>
-                </div>
-                <div class="circuit-details">
-                    <div class="circuit-details-inner">
-                        <div class="circuit-info">
-                            <h3 data-i18n="circuit_details">{!! $t('circuit_details') !!}</h3>
-                            <p data-i18n="circuit3_desc">{!! $t('circuit3_desc') !!}</p>
-                            <ul>
-                                <li><i class="fas fa-ruler-combined"></i> <span data-i18n="circuit3_li1">{!! $t('circuit3_li1') !!}</span></li>
-                                <li><i class="fas fa-clock"></i> <span data-i18n="circuit3_li2">{!! $t('circuit3_li2') !!}</span></li>
-                                <li><i class="fas fa-tree"></i> <span data-i18n="circuit3_li3">{!! $t('circuit3_li3') !!}</span></li>
-                                <li><i class="fas fa-leaf"></i> <span data-i18n="circuit3_li4">{!! $t('circuit3_li4') !!}</span></li>
-                                <li><i class="fas fa-water"></i> <span data-i18n="circuit3_li5">{!! $t('circuit3_li5') !!}</span></li>
-                                <li><i class="fas fa-home"></i> <span data-i18n="circuit3_li6">{!! $t('circuit3_li6') !!}</span></li>
-                                <li><i class="fas fa-ticket-alt"></i> <span data-i18n="circuit3_li7">{!! $t('circuit3_li7') !!}</span></li>
-                                <li><i class="fas fa-ticket-alt"></i> <span data-i18n="circuit3_li8">{!! $t('circuit3_li8') !!}</span></li>
-                            </ul>
-                        </div>
-                        <div class="circuit-gallery">
-                            <div class="slides-container">
-                                <div class="slide active" style="background-image: url('{{ $img('amparihibe_1') }}');">
-                                    <div class="slide-caption" data-i18n="circuit3_cap1">{!! $t('circuit3_cap1') !!}</div>
-                                </div>
-                                <div class="slide" style="background-image: url('{{ $img('amparihibe_2') }}');">
-                                    <div class="slide-caption" data-i18n="circuit3_cap2">{!! $t('circuit3_cap2') !!}</div>
-                                </div>
-                                <div class="slide" style="background-image: url('{{ $img('amparihibe_3') }}');">
-                                    <div class="slide-caption" data-i18n="circuit3_cap3">{!! $t('circuit3_cap3') !!}</div>
-                                </div>
-                            </div>
-                            <div class="carousel-controls">
-                                <button class="carousel-btn prev-btn" data-cursor><i class="fas fa-chevron-left"></i></button>
-                                <button class="carousel-btn next-btn" data-cursor><i class="fas fa-chevron-right"></i></button>
-                            </div>
-                            <div class="carousel-dots">
-                                <div class="dot active"></div>
-                                <div class="dot"></div>
-                                <div class="dot"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+@endforeach
 
         </div>
     </div>
@@ -292,9 +185,9 @@
             <div>
                 <h4 data-i18n="footer_see">{!! $t('footer_see') !!}</h4>
                 <ul>
-                    <li><a href="#antsamanavaka-card" data-cursor data-i18n="circuit1_title">{!! $t('circuit1_title') !!}</a></li>
-                    <li><a href="#antsidihy-card" data-cursor data-i18n="circuit2_title">{!! $t('circuit2_title') !!}</a></li>
-                    <li><a href="#amparihibe-card" data-cursor data-i18n="circuit3_title">{!! $t('circuit3_title') !!}</a></li>
+@foreach ($circuits as $circuit)
+                    <li><a href="#{{ $circuit->slug }}-card" data-cursor data-i18n="circuit{{ $loop->iteration }}_title">{!! $t("circuit{$loop->iteration}_title") !!}</a></li>
+@endforeach
                 </ul>
             </div>
             <div>
