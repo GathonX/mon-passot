@@ -43,12 +43,12 @@
             <img src="Follio/Logo/MPassot.jfif" alt="Logo Mont Passot" class="logo-img">
         </a>
         <ul class="nav-links">
-            <li><a href="Accueil.html" data-i18n="nav_home">Accueil</a></li>
-            <li><a href="Nous.html" data-i18n="nav_about">Qui sommes-nous</a></li>
-            <li><a href="Circuits.html" data-i18n="nav_circuits">Circuits</a></li>
-            <li><a href="Produits.html" class="active" data-i18n="nav_products">Produits</a></li>
-            <li><a href="Capitaine.html" data-i18n="nav_history">Histoire</a></li>
-            <li><a href="Contact.html" data-i18n="nav_contact">Contact</a></li>
+            <li><a href="Accueil.html" data-i18n="nav_home">{!! $t('nav_home') !!}</a></li>
+            <li><a href="Nous.html" data-i18n="nav_about">{!! $t('nav_about') !!}</a></li>
+            <li><a href="Circuits.html" data-i18n="nav_circuits">{!! $t('nav_circuits') !!}</a></li>
+            <li><a href="Produits.html" class="active" data-i18n="nav_products">{!! $t('nav_products') !!}</a></li>
+            <li><a href="Capitaine.html" data-i18n="nav_history">{!! $t('nav_history') !!}</a></li>
+            <li><a href="Contact.html" data-i18n="nav_contact">{!! $t('nav_contact') !!}</a></li>
         </ul>
         
         <!-- SÉLECTEUR DE LANGUE (MENU DÉROULANT) -->
@@ -110,8 +110,8 @@
 
     <!-- Contenu superposé -->
     <div class="hero-carousel-content">
-        <div class="section-label" data-i18n="prod_hero_label">Produits & Expériences</div>
-        <p data-i18n="prod_hero_text">Des vues panoramiques époustouflantes à l'artisanat local authentique, découvrez tout ce que le Mont Passot a à offrir.</p>
+        <div class="section-label" data-i18n="prod_hero_label">{!! $t('prod_hero_label') !!}</div>
+        <p data-i18n="prod_hero_text">{!! $t('prod_hero_text') !!}</p>
         </a>
     </div>
 
@@ -120,7 +120,7 @@
         <div class="hero-badge-icon"><i class="fas fa-mountain"></i></div>
         <div class="hero-badge-text">
             <b>329 m</b>
-            <span data-i18n="prod_hero_badge">Point culminant</span>
+            <span data-i18n="prod_hero_badge">{!! $t('prod_hero_badge') !!}</span>
         </div>
     </div>
 
@@ -151,17 +151,17 @@
 <section class="intro-products" id="experiences">
     <div class="container">
         <div class="intro-head reveal">
-            <div class="section-label" style="justify-content:center;" data-i18n="prod_intro_label">Quatre expériences</div>
-            <h2 class="section-title" data-i18n="prod_intro_title">Vivez le Mont Passot</h2>
-            <p data-i18n="prod_intro_text">Panorama, coucher de soleil, faune et artisanat : chaque facette du Mont Passot est une invitation au voyage. Naviguez entre les expériences.</p>
+            <div class="section-label" style="justify-content:center;" data-i18n="prod_intro_label">{!! $t('prod_intro_label') !!}</div>
+            <h2 class="section-title" data-i18n="prod_intro_title">{!! $t('prod_intro_title') !!}</h2>
+            <p data-i18n="prod_intro_text">{!! $t('prod_intro_text') !!}</p>
         </div>
 
         <div class="exp-tabs reveal">
-            <button class="exp-tab active" data-target="vue" data-cursor><i class="fas fa-binoculars"></i> <span data-i18n="tab_vue">Panorama</span></button>
-            <button class="exp-tab" data-target="coucher" data-cursor><i class="fas fa-sun"></i> <span data-i18n="tab_coucher">Coucher de soleil</span></button>
-            <button class="exp-tab" data-target="faune" data-cursor><i class="fas fa-dove"></i> <span data-i18n="tab_faune">Faune</span></button>
-            <button class="exp-tab" data-target="artisanat" data-cursor><i class="fas fa-hands"></i> <span data-i18n="tab_artisanat">Artisanat</span></button>
-            <button class="exp-tab" data-target="spot" data-cursor><i class="fas fa-cocktail"></i> <span data-i18n="spot_label">Bar-terrasse</span></button>
+            <button class="exp-tab active" data-target="vue" data-cursor><i class="fas fa-binoculars"></i> <span data-i18n="tab_vue">{!! $t('tab_vue') !!}</span></button>
+            <button class="exp-tab" data-target="coucher" data-cursor><i class="fas fa-sun"></i> <span data-i18n="tab_coucher">{!! $t('tab_coucher') !!}</span></button>
+            <button class="exp-tab" data-target="faune" data-cursor><i class="fas fa-dove"></i> <span data-i18n="tab_faune">{!! $t('tab_faune') !!}</span></button>
+            <button class="exp-tab" data-target="artisanat" data-cursor><i class="fas fa-hands"></i> <span data-i18n="tab_artisanat">{!! $t('tab_artisanat') !!}</span></button>
+            <button class="exp-tab" data-target="spot" data-cursor><i class="fas fa-cocktail"></i> <span data-i18n="spot_label">{!! $t('spot_label') !!}</span></button>
         </div>
     </div>
 </section>
@@ -174,21 +174,21 @@
         <article class="exp-card reveal">
             <div class="exp-visual" data-cursor>
                 <img src="Follio/Img/Produits/Vue de loin.jpg" alt="Vue Panoramique Mont Passot">
-                <div class="exp-num"><b>01</b> <span data-i18n="exp_num">EXPÉRIENCE</span></div>
-                <div class="exp-tag" data-i18n="exp_tag_view">Panorama</div>
+                <div class="exp-num"><b>01</b> <span data-i18n="exp_num">{!! $t('exp_num') !!}</span></div>
+                <div class="exp-tag" data-i18n="exp_tag_view">{!! $t('exp_tag_view') !!}</div>
             </div>
             <div class="exp-content">
-                <div class="exp-kicker" data-i18n="exp_kicker_view">Vue panoramique</div>
-                <h2 class="exp-title"><span data-i18n="exp_view_title1">Un regard</span> <span class="italic" data-i18n="exp_view_title2">à 360°</span> <span data-i18n="exp_view_title3">sur Nosy Be.</span></h2>
-                <p class="exp-lead" data-i18n="exp_view_lead">Le Mont Passot offre une vue imprenable sur Nosy Be et les îles environnantes : Nosy Komba, Nosy Sakatia et bien d'autres.</p>
-                <p class="exp-body" data-i18n="exp_view_body">À 329 mètres d'altitude, le point culminant de Nosy Be offre une perspective unique sur les huit lacs sacrés qui parsèment le paysage. Chaque lac possède sa propre légende dans la culture sakalava, ajoutant une dimension spirituelle à cette expérience visuelle.</p>
+                <div class="exp-kicker" data-i18n="exp_kicker_view">{!! $t('exp_kicker_view') !!}</div>
+                <h2 class="exp-title"><span data-i18n="exp_view_title1">{!! $t('exp_view_title1') !!}</span> <span class="italic" data-i18n="exp_view_title2">{!! $t('exp_view_title2') !!}</span> <span data-i18n="exp_view_title3">{!! $t('exp_view_title3') !!}</span></h2>
+                <p class="exp-lead" data-i18n="exp_view_lead">{!! $t('exp_view_lead') !!}</p>
+                <p class="exp-body" data-i18n="exp_view_body">{!! $t('exp_view_body') !!}</p>
                 <div class="exp-chips">
-                    <span class="exp-chip"><i class="fas fa-mountain"></i> <span data-i18n="chip_altitude">329 m d'altitude</span></span>
-                    <span class="exp-chip"><i class="fas fa-water"></i> <span data-i18n="chip_lakes">8 lacs sacrés</span></span>
-                    <span class="exp-chip"><i class="fas fa-camera"></i> <span data-i18n="chip_photo">Spot photo</span></span>
+                    <span class="exp-chip"><i class="fas fa-mountain"></i> <span data-i18n="chip_altitude">{!! $t('chip_altitude') !!}</span></span>
+                    <span class="exp-chip"><i class="fas fa-water"></i> <span data-i18n="chip_lakes">{!! $t('chip_lakes') !!}</span></span>
+                    <span class="exp-chip"><i class="fas fa-camera"></i> <span data-i18n="chip_photo">{!! $t('chip_photo') !!}</span></span>
                 </div>
                 <a href="Circuits.html" class="btn btn-primary" data-cursor data-magnetic>
-                    <span data-i18n="exp_btn">Découvrir les circuits</span> <span class="arrow">→</span>
+                    <span data-i18n="exp_btn">{!! $t('exp_btn') !!}</span> <span class="arrow">→</span>
                 </a>
             </div>
         </article>
@@ -203,21 +203,21 @@
         <article class="exp-card reverse reveal">
             <div class="exp-visual" data-cursor>
                 <img src="Follio/Img/Produits/Produits.jpg" alt="Coucher de Soleil Mont Passot">
-                <div class="exp-num"><b>02</b> <span data-i18n="exp_num">EXPÉRIENCE</span></div>
-                <div class="exp-tag" data-i18n="exp_tag_sunset">Coucher de soleil</div>
+                <div class="exp-num"><b>02</b> <span data-i18n="exp_num">{!! $t('exp_num') !!}</span></div>
+                <div class="exp-tag" data-i18n="exp_tag_sunset">{!! $t('exp_tag_sunset') !!}</div>
             </div>
             <div class="exp-content">
-                <div class="exp-kicker" data-i18n="exp_kicker_sunset">Coucher de soleil</div>
-                <h2 class="exp-title"><span data-i18n="exp_sunset_title1">Le plus beau</span> <span class="italic" data-i18n="exp_sunset_title2">spectacle</span> <span data-i18n="exp_sunset_title3">de Nosy Be.</span></h2>
-                <p class="exp-lead" data-i18n="exp_sunset_lead">Le Mont Passot est célèbre pour ses couchers de soleil époustouflants, offrant une transition magique entre le jour et la nuit.</p>
-                <p class="exp-body" data-i18n="exp_sunset_body">Chaque soir, des visiteurs du monde entier se rassemblent pour assister à ce spectacle naturel. Les nuances d'orange, de rose et de violet se reflétant sur les lacs créent un tableau vivant qui reste gravé dans la mémoire longtemps après le voyage.</p>
+                <div class="exp-kicker" data-i18n="exp_kicker_sunset">{!! $t('exp_kicker_sunset') !!}</div>
+                <h2 class="exp-title"><span data-i18n="exp_sunset_title1">{!! $t('exp_sunset_title1') !!}</span> <span class="italic" data-i18n="exp_sunset_title2">{!! $t('exp_sunset_title2') !!}</span> <span data-i18n="exp_sunset_title3">{!! $t('exp_sunset_title3') !!}</span></h2>
+                <p class="exp-lead" data-i18n="exp_sunset_lead">{!! $t('exp_sunset_lead') !!}</p>
+                <p class="exp-body" data-i18n="exp_sunset_body">{!! $t('exp_sunset_body') !!}</p>
                 <div class="exp-chips">
-                    <span class="exp-chip"><i class="fas fa-sun"></i> <span data-i18n="chip_sunset">Tous les soirs</span></span>
-                    <span class="exp-chip"><i class="fas fa-palette"></i> <span data-i18n="chip_colors">Orange · Rose · Violet</span></span>
-                    <span class="exp-chip"><i class="fas fa-camera"></i> <span data-i18n="chip_photo">Spot photo</span></span>
+                    <span class="exp-chip"><i class="fas fa-sun"></i> <span data-i18n="chip_sunset">{!! $t('chip_sunset') !!}</span></span>
+                    <span class="exp-chip"><i class="fas fa-palette"></i> <span data-i18n="chip_colors">{!! $t('chip_colors') !!}</span></span>
+                    <span class="exp-chip"><i class="fas fa-camera"></i> <span data-i18n="chip_photo">{!! $t('chip_photo') !!}</span></span>
                 </div>
                 <a href="Accueil.html#gallery" class="btn btn-primary" data-cursor data-magnetic>
-                    <span data-i18n="exp_btn_gallery">Voir la galerie</span> <span class="arrow">→</span>
+                    <span data-i18n="exp_btn_gallery">{!! $t('exp_btn_gallery') !!}</span> <span class="arrow">→</span>
                 </a>
             </div>
         </article>
@@ -232,21 +232,21 @@
         <article class="exp-card reveal">
             <div class="exp-visual" data-cursor>
                 <img src="Follio/Img/Produits/Leotherodon.jpg" alt="Faune Mont Passot">
-                <div class="exp-num"><b>03</b> <span data-i18n="exp_num">EXPÉRIENCE</span></div>
-                <div class="exp-tag" data-i18n="exp_tag_wildlife">Faune</div>
+                <div class="exp-num"><b>03</b> <span data-i18n="exp_num">{!! $t('exp_num') !!}</span></div>
+                <div class="exp-tag" data-i18n="exp_tag_wildlife">{!! $t('exp_tag_wildlife') !!}</div>
             </div>
             <div class="exp-content">
-                <div class="exp-kicker" data-i18n="exp_kicker_wildlife">Observation de la faune</div>
-                <h2 class="exp-title"><span data-i18n="exp_wildlife_title1">À la rencontre</span> <span class="italic" data-i18n="exp_wildlife_title2">du vivant</span><span data-i18n="exp_wildlife_title3">.</span></h2>
-                <p class="exp-lead" data-i18n="exp_wildlife_lead">Le Mont Passot est un excellent endroit pour observer la faune locale : oiseaux tropicaux, lézards, crocodiles et espèces endémiques de Madagascar.</p>
-                <p class="exp-body" data-i18n="exp_wildlife_body">Parmi les espèces observables : le martin-pêcheur malgache, le foudi rouge, le bulbul de Madagascar et plusieurs espèces de caméléons. Les guides locaux partageront leurs connaissances sur ces animaux et leur importance dans l'écosystème.</p>
+                <div class="exp-kicker" data-i18n="exp_kicker_wildlife">{!! $t('exp_kicker_wildlife') !!}</div>
+                <h2 class="exp-title"><span data-i18n="exp_wildlife_title1">{!! $t('exp_wildlife_title1') !!}</span> <span class="italic" data-i18n="exp_wildlife_title2">{!! $t('exp_wildlife_title2') !!}</span><span data-i18n="exp_wildlife_title3">{!! $t('exp_wildlife_title3') !!}</span></h2>
+                <p class="exp-lead" data-i18n="exp_wildlife_lead">{!! $t('exp_wildlife_lead') !!}</p>
+                <p class="exp-body" data-i18n="exp_wildlife_body">{!! $t('exp_wildlife_body') !!}</p>
                 <div class="exp-chips">
-                    <span class="exp-chip"><i class="fas fa-dove"></i> <span data-i18n="chip_birds">Oiseaux tropicaux</span></span>
-                    <span class="exp-chip"><i class="fas fa-leaf"></i> <span data-i18n="chip_endemic">Espèces endémiques</span></span>
-                    <span class="exp-chip"><i class="fas fa-user-tie"></i> <span data-i18n="chip_guide">Guides locaux</span></span>
+                    <span class="exp-chip"><i class="fas fa-dove"></i> <span data-i18n="chip_birds">{!! $t('chip_birds') !!}</span></span>
+                    <span class="exp-chip"><i class="fas fa-leaf"></i> <span data-i18n="chip_endemic">{!! $t('chip_endemic') !!}</span></span>
+                    <span class="exp-chip"><i class="fas fa-user-tie"></i> <span data-i18n="chip_guide">{!! $t('chip_guide') !!}</span></span>
                 </div>
                 <a href="Circuits.html" class="btn btn-primary" data-cursor data-magnetic>
-                    <span data-i18n="exp_btn">Découvrir les circuits</span> <span class="arrow">→</span>
+                    <span data-i18n="exp_btn">{!! $t('exp_btn') !!}</span> <span class="arrow">→</span>
                 </a>
             </div>
         </article>
@@ -259,9 +259,9 @@
 <section class="artisanat" id="artisanat">
     <div class="container">
         <div class="artisanat-head reveal">
-            <div class="section-label" data-i18n="artisanat_label">Artisanat local</div>
-            <h2 class="section-title" data-i18n="artisanat_title">Ramenez un morceau de Nosy Be</h2>
-            <p data-i18n="artisanat_text">Soutenez les artisans locaux : bois sculpté, bijoux faits main et tissus traditionnels. Chaque pièce raconte une histoire et représente un lien tangible avec la culture de Nosy Be.</p>
+            <div class="section-label" data-i18n="artisanat_label">{!! $t('artisanat_label') !!}</div>
+            <h2 class="section-title" data-i18n="artisanat_title">{!! $t('artisanat_title') !!}</h2>
+            <p data-i18n="artisanat_text">{!! $t('artisanat_text') !!}</p>
         </div>
 
         <div class="artisanat-grid">
@@ -270,9 +270,9 @@
                     <img src="Follio/Img/Produits/Sculpture.jpg" alt="Sculptures en bois">
                 </div>
                 <div class="art-body">
-                    <h4 data-i18n="art1_title">Sculptures en bois</h4>
-                    <p data-i18n="art1_text">Objets en palissandre sculptés à la main, transmis de génération en génération.</p>
-                    <div class="art-origin"><i class="fas fa-map-marker-alt"></i> <span data-i18n="art_origin">Nosy Be · Madagascar</span></div>
+                    <h4 data-i18n="art1_title">{!! $t('art1_title') !!}</h4>
+                    <p data-i18n="art1_text">{!! $t('art1_text') !!}</p>
+                    <div class="art-origin"><i class="fas fa-map-marker-alt"></i> <span data-i18n="art_origin">{!! $t('art_origin') !!}</span></div>
                 </div>
             </article>
 
@@ -281,9 +281,9 @@
                     <img src="Follio/Img/Produits/Madagascarjpg.jpg" alt="Bijoux faits main">
                 </div>
                 <div class="art-body">
-                    <h4 data-i18n="art2_title">Bijoux faits main</h4>
-                    <p data-i18n="art2_text">Bijoux en graines naturelles et raphia, créés par les artisans de la région.</p>
-                    <div class="art-origin"><i class="fas fa-map-marker-alt"></i> <span data-i18n="art_origin">Nosy Be · Madagascar</span></div>
+                    <h4 data-i18n="art2_title">{!! $t('art2_title') !!}</h4>
+                    <p data-i18n="art2_text">{!! $t('art2_text') !!}</p>
+                    <div class="art-origin"><i class="fas fa-map-marker-alt"></i> <span data-i18n="art_origin">{!! $t('art_origin') !!}</span></div>
                 </div>
             </article>
 
@@ -292,9 +292,9 @@
                     <img src="Follio/Img/Produits/Savoir faire.jpg" alt="Tissus traditionnels">
                 </div>
                 <div class="art-body">
-                    <h4 data-i18n="art3_title">Tissus traditionnels</h4>
-                    <p data-i18n="art3_text">Tissus en raphia et coton, témoins du savoir-faire textile malgache.</p>
-                    <div class="art-origin"><i class="fas fa-map-marker-alt"></i> <span data-i18n="art_origin">Nosy Be · Madagascar</span></div>
+                    <h4 data-i18n="art3_title">{!! $t('art3_title') !!}</h4>
+                    <p data-i18n="art3_text">{!! $t('art3_text') !!}</p>
+                    <div class="art-origin"><i class="fas fa-map-marker-alt"></i> <span data-i18n="art_origin">{!! $t('art_origin') !!}</span></div>
                 </div>
             </article>
         </div>
@@ -307,9 +307,9 @@
 <section class="spot" id="spot">
     <div class="container">
         <div class="spot-head reveal">
-            <div class="section-label" data-i18n="spot_label">Bar-terrasse</div>
-            <h2 class="section-title" data-i18n="spot_title">Le Spot</h2>
-            <p data-i18n="spot_intro">Au sommet du Mont Passot, à Nosy Be, Le Spot vous accueille sur sa terrasse qui surplombe les lacs sacrés. Installez-vous pour une collation pendant votre visite ou prolongez la pause jusqu'au coucher du soleil, un verre à la main.</p>
+            <div class="section-label" data-i18n="spot_label">{!! $t('spot_label') !!}</div>
+            <h2 class="section-title" data-i18n="spot_title">{!! $t('spot_title') !!}</h2>
+            <p data-i18n="spot_intro">{!! $t('spot_intro') !!}</p>
         </div>
 
         <div class="spot-grid">
@@ -320,49 +320,49 @@
                     <i class="fas fa-cocktail"></i>
                     <div>
                         <b>32</b>
-                        <span data-i18n="spot_badge">places assises</span>
+                        <span data-i18n="spot_badge">{!! $t('spot_badge') !!}</span>
                     </div>
                 </div>
-                <div class="spot-tag" data-i18n="spot_tag">Vue sur les lacs</div>
+                <div class="spot-tag" data-i18n="spot_tag">{!! $t('spot_tag') !!}</div>
             </div>
 
             <!-- Contenu -->
             <div class="spot-content reveal">
-                <div class="spot-kicker" data-i18n="spot_kicker">Jus frais & cocktails</div>
+                <div class="spot-kicker" data-i18n="spot_kicker">{!! $t('spot_kicker') !!}</div>
                 <h3 class="spot-title">
-                    <span data-i18n="spot_title1">Une pause</span>
-                    <span class="italic" data-i18n="spot_title2">face aux lacs</span>
-                    <span data-i18n="spot_title3">sacrés.</span>
+                    <span data-i18n="spot_title1">{!! $t('spot_title1') !!}</span>
+                    <span class="italic" data-i18n="spot_title2">{!! $t('spot_title2') !!}</span>
+                    <span data-i18n="spot_title3">{!! $t('spot_title3') !!}</span>
                 </h3>
-                <p class="spot-lead" data-i18n="spot_lead">Notre spécialité, ce sont les jus de fruits ultra frais, préparés sur place à l'extracteur ou pressés à la main. Au fil des saisons, retrouvez l'ananas, la mangue et les agrumes, ou goûtez à nos mélanges de fruits et légumes relevés d'une touche de gingembre ou de menthe. Tous nos glaçons sont faits à partir d'eau minérale.</p>
-                <p class="spot-body" data-i18n="spot_body">À la carte, vous trouverez aussi des mojitos et des planteurs au rhum de Nosy Be, des rhums arrangés maison, des bières malgaches et des cocktails sans alcool. Pour le goûter, laissez-vous tenter par une glace artisanale de Nosy Be à l'ylang-ylang, à la vanille ou à la noix de coco.</p>
+                <p class="spot-lead" data-i18n="spot_lead">{!! $t('spot_lead') !!}</p>
+                <p class="spot-body" data-i18n="spot_body">{!! $t('spot_body') !!}</p>
 
                 <div class="spot-chips">
-                    <span class="spot-chip"><i class="fas fa-glass-whiskey"></i> <span data-i18n="spot_chip1">Jus pressés à la main</span></span>
-                    <span class="spot-chip"><i class="fas fa-ice-cream"></i> <span data-i18n="spot_chip2">Glaces artisanales</span></span>
-                    <span class="spot-chip"><i class="fas fa-wine-bottle"></i> <span data-i18n="spot_chip3">Rhum de Nosy Be</span></span>
-                    <span class="spot-chip"><i class="fas fa-leaf"></i> <span data-i18n="spot_chip4">Glaçons eau minérale</span></span>
+                    <span class="spot-chip"><i class="fas fa-glass-whiskey"></i> <span data-i18n="spot_chip1">{!! $t('spot_chip1') !!}</span></span>
+                    <span class="spot-chip"><i class="fas fa-ice-cream"></i> <span data-i18n="spot_chip2">{!! $t('spot_chip2') !!}</span></span>
+                    <span class="spot-chip"><i class="fas fa-wine-bottle"></i> <span data-i18n="spot_chip3">{!! $t('spot_chip3') !!}</span></span>
+                    <span class="spot-chip"><i class="fas fa-leaf"></i> <span data-i18n="spot_chip4">{!! $t('spot_chip4') !!}</span></span>
                 </div>
 
                 <div class="spot-info">
                     <div class="spot-info-item">
                         <i class="fas fa-users"></i>
                         <div>
-                            <b data-i18n="spot_info1_title">32 places assises</b>
-                            <span data-i18n="spot_info1_text">Terrasse panoramique</span>
+                            <b data-i18n="spot_info1_title">{!! $t('spot_info1_title') !!}</b>
+                            <span data-i18n="spot_info1_text">{!! $t('spot_info1_text') !!}</span>
                         </div>
                     </div>
                     <div class="spot-info-item">
                         <i class="fas fa-champagne-glasses"></i>
                         <div>
-                            <b data-i18n="spot_info2_title">Privatisation jusqu'à 40 personnes</b>
-                            <span data-i18n="spot_info2_text">Anniversaires · Apéritifs · Réceptions</span>
+                            <b data-i18n="spot_info2_title">{!! $t('spot_info2_title') !!}</b>
+                            <span data-i18n="spot_info2_text">{!! $t('spot_info2_text') !!}</span>
                         </div>
                     </div>
                 </div>
 
                 <a href="Contact.html" class="btn btn-primary" data-cursor data-magnetic>
-                    <span data-i18n="spot_btn">Réserver une table</span> <span class="arrow">→</span>
+                    <span data-i18n="spot_btn">{!! $t('spot_btn') !!}</span> <span class="arrow">→</span>
                 </a>
             </div>
         </div>
@@ -374,11 +374,11 @@
 ============================================================ -->
 <section class="cta-products">
     <div class="cta-products-content reveal">
-        <div class="section-label" data-i18n="cta_label">Vivez l'expérience</div>
-        <h2><span data-i18n="cta_title1">Le Mont Passot</span><br><span class="italic" data-i18n="cta_title2">vous attend.</span></h2>
-        <p data-i18n="cta_text">Que vous soyez photographe, randonneur ou amateur d'artisanat, le Mont Passot vous offre une expérience inoubliable à Nosy Be.</p>
+        <div class="section-label" data-i18n="cta_label">{!! $t('cta_label') !!}</div>
+        <h2><span data-i18n="cta_title1">{!! $t('cta_title1') !!}</span><br><span class="italic" data-i18n="cta_title2">{!! $t('cta_title2') !!}</span></h2>
+        <p data-i18n="cta_text">{!! $t('cta_text') !!}</p>
         <a href="mailto:contact@montpassot.mg" class="btn btn-primary" data-cursor data-magnetic>
-            <span data-i18n="cta_btn">Nous contacter</span> <span class="arrow">→</span>
+            <span data-i18n="cta_btn">{!! $t('cta_btn') !!}</span> <span class="arrow">→</span>
         </a>
     </div>
 </section>
@@ -394,7 +394,7 @@
                     <img src="Follio/Logo/MPassot.jfif" alt="Logo Mont Passot" class="footer-logo-img">
                 </div>
                 <p class="footer-description" data-i18n="footer_desc">
-                    Mont Passot — Site naturel et panoramique de Nosy Be, Madagascar. Panorama exceptionnel sur l'océan Indien et les lacs volcaniques.
+                    {!! $t('footer_desc') !!}
                 </p>
                 <div class="footer-social">
                     <a href="https://web.facebook.com/profile.php?id=100090406984299" target="_blank" data-cursor aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
@@ -402,34 +402,34 @@
                 </div>
             </div>
             <div>
-                <h4 data-i18n="footer_nav">Navigation</h4>
+                <h4 data-i18n="footer_nav">{!! $t('footer_nav') !!}</h4>
                 <ul>
-                    <li><a href="index.html" data-cursor data-i18n="footer_nav1">Découvrir</a></li>
-                    <li><a href="Circuits.html" data-cursor data-i18n="footer_nav2">Circuits</a></li>
-                    <li><a href="Produits.html" data-cursor data-i18n="footer_nav3">Produits</a></li>
-                    <li><a href="Accueil.html#history" data-cursor data-i18n="footer_nav4">Histoire</a></li>
-                    <li><a href="Circuits.html" data-cursor data-i18n="footer_nav5">Activités</a></li>
+                    <li><a href="index.html" data-cursor data-i18n="footer_nav1">{!! $t('footer_nav1') !!}</a></li>
+                    <li><a href="Circuits.html" data-cursor data-i18n="footer_nav2">{!! $t('footer_nav2') !!}</a></li>
+                    <li><a href="Produits.html" data-cursor data-i18n="footer_nav3">{!! $t('footer_nav3') !!}</a></li>
+                    <li><a href="Accueil.html#history" data-cursor data-i18n="footer_nav4">{!! $t('footer_nav4') !!}</a></li>
+                    <li><a href="Circuits.html" data-cursor data-i18n="footer_nav5">{!! $t('footer_nav5') !!}</a></li>
                 </ul>
             </div>
             <div>
-                <h4 data-i18n="footer_exp">Expériences</h4>
+                <h4 data-i18n="footer_exp">{!! $t('footer_exp') !!}</h4>
                 <ul>
-                    <li><a href="#vue" data-cursor data-i18n="tab_vue">Panorama</a></li>
-                    <li><a href="#coucher" data-cursor data-i18n="tab_coucher">Coucher de soleil</a></li>
-                    <li><a href="#faune" data-cursor data-i18n="tab_faune">Faune</a></li>
-                    <li><a href="#artisanat" data-cursor data-i18n="tab_artisanat">Artisanat</a></li>
-                    <li><a href="#spot" data-cursor data-i18n="spot_label">Bar-terrasse</a></li>
+                    <li><a href="#vue" data-cursor data-i18n="tab_vue">{!! $t('tab_vue') !!}</a></li>
+                    <li><a href="#coucher" data-cursor data-i18n="tab_coucher">{!! $t('tab_coucher') !!}</a></li>
+                    <li><a href="#faune" data-cursor data-i18n="tab_faune">{!! $t('tab_faune') !!}</a></li>
+                    <li><a href="#artisanat" data-cursor data-i18n="tab_artisanat">{!! $t('tab_artisanat') !!}</a></li>
+                    <li><a href="#spot" data-cursor data-i18n="spot_label">{!! $t('spot_label') !!}</a></li>
                 </ul>
             </div>
             <div>
-                <h4 data-i18n="footer_contact">Contact</h4>
-                <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i> <span data-i18n="footer_contact_loc">Nosy Be, Madagascar</span></div>
+                <h4 data-i18n="footer_contact">{!! $t('footer_contact') !!}</h4>
+                <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i> <span data-i18n="footer_contact_loc">{!! $t('footer_contact_loc') !!}</span></div>
                 <div class="footer-contact-item"><i class="fas fa-phone"></i> <a href="tel:+261 32 03 316 56">+261 32 03 316 56</a></div>
                 <div class="footer-contact-item"><i class="fas fa-envelope"></i> <a href="mailto:montpassot@gmail.com">montpassot@gmail.com</a></div>
             </div>
         </div>
         <div class="footer-logos">
-            <h4 data-i18n="footer_partners">Nos partenaires</h4>
+            <h4 data-i18n="footer_partners">{!! $t('footer_partners') !!}</h4>
             <div class="footer-logos-grid">
                 <img src="Follio/Logo/Commune.jpg" alt="Logo partenaire 1">
                 <img src="Follio/Logo/ORTNB.png" alt="Logo partenaire 2">
@@ -447,288 +447,7 @@
 /* =========================================================
    TRADUCTION MULTILINGUE
 ========================================================= */
-const translations = {
-    fr: {
-        nav_home: "Accueil", nav_about: "Qui sommes-nous", nav_circuits: "Circuits", nav_products: "Produits", nav_history: "Histoire", nav_contact: "Contact",
-        prod_hero_label: "Produits & Expériences",
-        prod_hero_title1: "L'ESSENCE", prod_hero_title2: "DU MONT", prod_hero_title3: "PASSOT.",
-        prod_hero_text: "Des vues panoramiques époustouflantes à l'artisanat local authentique, découvrez tout ce que le Mont Passot a à offrir.",
-        prod_hero_btn: "Explorer les expériences",
-        prod_hero_badge: "Point culminant",
-        prod_intro_label: "Quatre expériences",
-        prod_intro_title: "Vivez le Mont Passot",
-        prod_intro_text: "Panorama, coucher de soleil, faune et artisanat : chaque facette du Mont Passot est une invitation au voyage. Naviguez entre les expériences.",
-        tab_vue: "Panorama", tab_coucher: "Coucher de soleil", tab_faune: "Faune", tab_artisanat: "Artisanat",
-        exp_num: "EXPÉRIENCE",
-        exp_tag_view: "Panorama", exp_tag_sunset: "Coucher de soleil", exp_tag_wildlife: "Faune",
-        exp_kicker_view: "Vue panoramique",
-        exp_view_title1: "Un regard", exp_view_title2: "à 360°", exp_view_title3: "sur Nosy Be.",
-        exp_view_lead: "Le Mont Passot offre une vue imprenable sur Nosy Be et les îles environnantes : Nosy Komba, Nosy Sakatia et bien d'autres.",
-        exp_view_body: "À 329 mètres d'altitude, le point culminant de Nosy Be offre une perspective unique sur les huit lacs sacrés qui parsèment le paysage. Chaque lac possède sa propre légende dans la culture sakalava, ajoutant une dimension spirituelle à cette expérience visuelle.",
-        chip_altitude: "329 m d'altitude", chip_lakes: "8 lacs sacrés", chip_photo: "Spot photo",
-        exp_kicker_sunset: "Coucher de soleil",
-        exp_sunset_title1: "Le plus beau", exp_sunset_title2: "spectacle", exp_sunset_title3: "de Nosy Be.",
-        exp_sunset_lead: "Le Mont Passot est célèbre pour ses couchers de soleil époustouflants, offrant une transition magique entre le jour et la nuit.",
-        exp_sunset_body: "Chaque soir, des visiteurs du monde entier se rassemblent pour assister à ce spectacle naturel. Les nuances d'orange, de rose et de violet se reflétant sur les lacs créent un tableau vivant qui reste gravé dans la mémoire longtemps après le voyage.",
-        chip_sunset: "Tous les soirs", chip_colors: "Orange · Rose · Violet",
-        exp_kicker_wildlife: "Observation de la faune",
-        exp_wildlife_title1: "À la rencontre", exp_wildlife_title2: "du vivant", exp_wildlife_title3: ".",
-        exp_wildlife_lead: "Le Mont Passot est un excellent endroit pour observer la faune locale : oiseaux tropicaux, lézards, crocodiles et espèces endémiques de Madagascar.",
-        exp_wildlife_body: "Parmi les espèces observables : le martin-pêcheur malgache, le foudi rouge, le bulbul de Madagascar et plusieurs espèces de caméléons. Les guides locaux partageront leurs connaissances sur ces animaux et leur importance dans l'écosystème.",
-        chip_birds: "Oiseaux tropicaux", chip_endemic: "Espèces endémiques", chip_guide: "Guides locaux",
-        exp_btn: "Découvrir les circuits", exp_btn_gallery: "Voir la galerie",
-        artisanat_label: "Artisanat local",
-        artisanat_title: "Ramenez un morceau de Nosy Be",
-        artisanat_text: "Soutenez les artisans locaux : bois sculpté, bijoux faits main et tissus traditionnels. Chaque pièce raconte une histoire et représente un lien tangible avec la culture de Nosy Be.",
-        art1_title: "Sculptures en bois", art1_text: "Objets en palissandre sculptés à la main, transmis de génération en génération.",
-        art2_title: "Bijoux faits main", art2_text: "Bijoux en graines naturelles et raphia, créés par les artisans de la région.",
-        art3_title: "Tissus traditionnels", art3_text: "Tissus en raphia et coton, témoins du savoir-faire textile malgache.",
-        art_origin: "Nosy Be · Madagascar",
-        spot_label: "Bar-terrasse",
-        spot_title: "Le Spot",
-        spot_intro: "Au sommet du Mont Passot, à Nosy Be, Le Spot vous accueille sur sa terrasse qui surplombe les lacs sacrés. Installez-vous pour une collation pendant votre visite ou prolongez la pause jusqu'au coucher du soleil, un verre à la main.",
-        spot_badge: "places assises",
-        spot_tag: "Vue sur les lacs",
-        spot_kicker: "Jus frais & cocktails",
-        spot_title1: "Une pause", spot_title2: "face aux lacs", spot_title3: "sacrés.",
-        spot_lead: "Notre spécialité, ce sont les jus de fruits ultra frais, préparés sur place à l'extracteur ou pressés à la main. Au fil des saisons, retrouvez l'ananas, la mangue et les agrumes, ou goûtez à nos mélanges de fruits et légumes relevés d'une touche de gingembre ou de menthe. Tous nos glaçons sont faits à partir d'eau minérale.",
-        spot_body: "À la carte, vous trouverez aussi des mojitos et des planteurs au rhum de Nosy Be, des rhums arrangés maison, des bières malgaches et des cocktails sans alcool. Pour le goûter, laissez-vous tenter par une glace artisanale de Nosy Be à l'ylang-ylang, à la vanille ou à la noix de coco.",
-        spot_chip1: "Jus pressés à la main", spot_chip2: "Glaces artisanales", spot_chip3: "Rhum de Nosy Be", spot_chip4: "Glaçons eau minérale",
-        spot_info1_title: "32 places assises", spot_info1_text: "Terrasse panoramique",
-        spot_info2_title: "Privatisation jusqu'à 40 personnes", spot_info2_text: "Anniversaires · Apéritifs · Réceptions",
-        spot_btn: "Réserver une table",
-        cta_label: "Vivez l'expérience", cta_title1: "Le Mont Passot", cta_title2: "vous attend.",
-        cta_text: "Que vous soyez photographe, randonneur ou amateur d'artisanat, le Mont Passot vous offre une expérience inoubliable à Nosy Be.",
-        cta_btn: "Nous contacter",
-        footer_desc: "Mont Passot — Site naturel et panoramique de Nosy Be, Madagascar. Panorama exceptionnel sur l'océan Indien et les lacs volcaniques.",
-        footer_nav: "Navigation", footer_nav1: "Découvrir", footer_nav2: "Circuits", footer_nav3: "Produits", footer_nav4: "Histoire", footer_nav5: "Activités",
-        footer_exp: "Expériences", footer_contact: "Contact", footer_contact_loc: "Nosy Be, Madagascar", footer_partners: "Nos partenaires"
-    },
-    en: {
-        nav_home: "Home", nav_about: "About us", nav_circuits: "Tours", nav_products: "Products", nav_history: "History", nav_contact: "Contact",
-        prod_hero_label: "Products & Experiences",
-        prod_hero_title1: "THE ESSENCE", prod_hero_title2: "OF MOUNT", prod_hero_title3: "PASSOT.",
-        prod_hero_text: "From breathtaking panoramic views to authentic local crafts, discover everything Mount Passot has to offer.",
-        prod_hero_btn: "Explore experiences",
-        prod_hero_badge: "Highest point",
-        prod_intro_label: "Four experiences",
-        prod_intro_title: "Experience Mount Passot",
-        prod_intro_text: "Panorama, sunset, wildlife and crafts: each facet of Mount Passot is an invitation to travel. Browse the experiences.",
-        tab_vue: "Panorama", tab_coucher: "Sunset", tab_faune: "Wildlife", tab_artisanat: "Crafts",
-        exp_num: "EXPERIENCE",
-        exp_tag_view: "Panorama", exp_tag_sunset: "Sunset", exp_tag_wildlife: "Wildlife",
-        exp_kicker_view: "Panoramic view",
-        exp_view_title1: "A 360°", exp_view_title2: "view", exp_view_title3: "over Nosy Be.",
-        exp_view_lead: "Mount Passot offers breathtaking views over Nosy Be and the surrounding islands: Nosy Komba, Nosy Sakatia and many more.",
-        exp_view_body: "At 329 meters altitude, the highest point of Nosy Be offers a unique perspective on the eight sacred lakes dotted across the landscape. Each lake has its own legend in Sakalava culture, adding a spiritual dimension to this visual experience.",
-        chip_altitude: "329 m altitude", chip_lakes: "8 sacred lakes", chip_photo: "Photo spot",
-        exp_kicker_sunset: "Sunset",
-        exp_sunset_title1: "The most beautiful", exp_sunset_title2: "show", exp_sunset_title3: "in Nosy Be.",
-        exp_sunset_lead: "Mount Passot is famous for its breathtaking sunsets, offering a magical transition between day and night.",
-        exp_sunset_body: "Every evening, visitors from around the world gather to witness this natural spectacle. The shades of orange, pink and purple reflecting on the lakes create a living picture that stays engraved in memory long after the trip.",
-        chip_sunset: "Every evening", chip_colors: "Orange · Pink · Purple",
-        exp_kicker_wildlife: "Wildlife watching",
-        exp_wildlife_title1: "Meet", exp_wildlife_title2: "the living", exp_wildlife_title3: ".",
-        exp_wildlife_lead: "Mount Passot is an excellent place to observe local wildlife: tropical birds, lizards, crocodiles and endemic species of Madagascar.",
-        exp_wildlife_body: "Among the species observable: the Malagasy kingfisher, the red fody, the Madagascar bulbul and several species of chameleons. Local guides will share their knowledge about these animals and their importance in the ecosystem.",
-        chip_birds: "Tropical birds", chip_endemic: "Endemic species", chip_guide: "Local guides",
-        exp_btn: "Discover the tours", exp_btn_gallery: "View gallery",
-        artisanat_label: "Local crafts",
-        artisanat_title: "Bring back a piece of Nosy Be",
-        artisanat_text: "Support local artisans: carved wood, handmade jewelry and traditional fabrics. Each piece tells a story and represents a tangible link with the culture of Nosy Be.",
-        art1_title: "Wood carvings", art1_text: "Hand-carved rosewood objects, passed down from generation to generation.",
-        art2_title: "Handmade jewelry", art2_text: "Jewelry made from natural seeds and raffia, created by local artisans.",
-        art3_title: "Traditional fabrics", art3_text: "Raffia and cotton fabrics, witnesses of Malagasy textile craftsmanship.",
-        art_origin: "Nosy Be · Madagascar",
-        spot_label: "Bar & terrace",
-        spot_title: "Le Spot",
-        spot_intro: "At the summit of Mount Passot, in Nosy Be, Le Spot welcomes you on its terrace overlooking the sacred lakes. Sit down for a snack during your visit or extend the break until sunset, drink in hand.",
-        spot_badge: "seats",
-        spot_tag: "Lake view",
-        spot_kicker: "Fresh juices & cocktails",
-        spot_title1: "A break", spot_title2: "facing the sacred", spot_title3: "lakes.",
-        spot_lead: "Our specialty is ultra-fresh fruit juices, prepared on site with a juicer or pressed by hand. Throughout the seasons, enjoy pineapple, mango and citrus fruits, or try our fruit and vegetable blends with a touch of ginger or mint. All our ice cubes are made from mineral water.",
-        spot_body: "On the menu, you will also find mojitos and planters with Nosy Be rum, homemade spiced rums, Malagasy beers and non-alcoholic cocktails. For a snack, treat yourself to artisanal Nosy Be ice cream with ylang-ylang, vanilla or coconut.",
-        spot_chip1: "Hand-pressed juices", spot_chip2: "Artisanal ice cream", spot_chip3: "Nosy Be rum", spot_chip4: "Mineral water ice",
-        spot_info1_title: "32 seats", spot_info1_text: "Panoramic terrace",
-        spot_info2_title: "Privatization up to 40 people", spot_info2_text: "Birthdays · Aperitifs · Receptions",
-        spot_btn: "Book a table",
-        cta_label: "Live the experience", cta_title1: "Mount Passot", cta_title2: "awaits you.",
-        cta_text: "Whether you are a photographer, hiker or craft lover, Mount Passot offers you an unforgettable experience in Nosy Be.",
-        cta_btn: "Contact us",
-        footer_desc: "Mount Passot — Natural and panoramic site of Nosy Be, Madagascar. Exceptional panorama over the Indian Ocean and volcanic lakes.",
-        footer_nav: "Navigation", footer_nav1: "Discover", footer_nav2: "Tours", footer_nav3: "Products", footer_nav4: "History", footer_nav5: "Activities",
-        footer_exp: "Experiences", footer_contact: "Contact", footer_contact_loc: "Nosy Be, Madagascar", footer_partners: "Our partners"
-    },
-    pl: {
-        nav_home: "Strona główna", nav_about: "O nas", nav_circuits: "Wycieczki", nav_products: "Produkty", nav_history: "Historia", nav_contact: "Kontakt",
-        prod_hero_label: "Produkty i doświadczenia",
-        prod_hero_title1: "ESENCJA", prod_hero_title2: "MONT", prod_hero_title3: "PASSOT.",
-        prod_hero_text: "Od zapierających dech panoramicznych widoków po autentyczne lokalne rękodzieło — odkryj wszystko, co oferuje Mont Passot.",
-        prod_hero_btn: "Odkryj doświadczenia",
-        prod_hero_badge: "Najwyższy punkt",
-        prod_intro_label: "Cztery doświadczenia",
-        prod_intro_title: "Przeżyj Mont Passot",
-        prod_intro_text: "Panorama, zachód słońca, fauna i rękodzieło: każda twarz Mont Passot to zaproszenie do podróży. Przeglądaj doświadczenia.",
-        tab_vue: "Panorama", tab_coucher: "Zachód słońca", tab_faune: "Fauna", tab_artisanat: "Rękodzieło",
-        exp_num: "DOŚWIADCZENIE",
-        exp_tag_view: "Panorama", exp_tag_sunset: "Zachód słońca", exp_tag_wildlife: "Fauna",
-        exp_kicker_view: "Widok panoramiczny",
-        exp_view_title1: "Widok", exp_view_title2: "360°", exp_view_title3: "na Nosy Be.",
-        exp_view_lead: "Mont Passot oferuje zapierający dech widok na Nosy Be i okoliczne wyspy: Nosy Komba, Nosy Sakatia i wiele innych.",
-        exp_view_body: "Na wysokości 329 metrów najwyższy punkt Nosy Be oferuje wyjątkową perspektywę na osiem świętych jezior rozsianych w krajobrazie. Każde jezioro ma własną legendę w kulturze Sakalava, dodając duchowy wymiar temu wizualnemu doświadczeniu.",
-        chip_altitude: "329 m wysokości", chip_lakes: "8 świętych jezior", chip_photo: "Miejsce na zdjęcia",
-        exp_kicker_sunset: "Zachód słońca",
-        exp_sunset_title1: "Najpiękniejszy", exp_sunset_title2: "spektakl", exp_sunset_title3: "na Nosy Be.",
-        exp_sunset_lead: "Mont Passot słynie z zapierających dech zachodów słońca, oferujących magiczne przejście między dniem a nocą.",
-        exp_sunset_body: "Każdego wieczoru odwiedzający z całego świata gromadzą się, by podziwiać to naturalne widowisko. Odcienie pomarańczu, różu i fioletu odbijające się w jeziorach tworzą żywy obraz, który pozostaje w pamięci długo po podróży.",
-        chip_sunset: "Każdego wieczoru", chip_colors: "Pomarańcz · Róż · Fiolet",
-        exp_kicker_wildlife: "Obserwacja fauny",
-        exp_wildlife_title1: "Spotkaj", exp_wildlife_title2: "życie", exp_wildlife_title3: ".",
-        exp_wildlife_lead: "Mont Passot to doskonałe miejsce do obserwacji lokalnej fauny: tropikalne ptaki, jaszczurki, krokodyle i endemiczne gatunki Madagaskaru.",
-        exp_wildlife_body: "Wśród obserwowalnych gatunków: zimorodek malgaski, foudi czerwony, bilbil madagaskarski i kilka gatunków kameleonów. Lokalni przewodnicy podzielą się wiedzą o tych zwierzętach i ich znaczeniu w ekosystemie.",
-        chip_birds: "Tropikalne ptaki", chip_endemic: "Gatunki endemiczne", chip_guide: "Lokalni przewodnicy",
-        exp_btn: "Odkryj trasy", exp_btn_gallery: "Zobacz galerię",
-        artisanat_label: "Lokalne rękodzieło",
-        artisanat_title: "Zabierz kawałek Nosy Be",
-        artisanat_text: "Wspieraj lokalnych rzemieślników: rzeźbione drewno, ręcznie robiona biżuteria i tradycyjne tkaniny. Każdy element opowiada historię i stanowi namacalne połączenie z kulturą Nosy Be.",
-        art1_title: "Rzeźby w drewnie", art1_text: "Ręcznie rzeźbione przedmioty z palisandru, przekazywane z pokolenia na pokolenie.",
-        art2_title: "Ręcznie robiona biżuteria", art2_text: "Biżuteria z naturalnych nasion i rafii, tworzona przez lokalnych rzemieślników.",
-        art3_title: "Tradycyjne tkaniny", art3_text: "Tkaniny z rafii i bawełny, świadkowie malgaskiego rzemiosła tekstylnego.",
-        art_origin: "Nosy Be · Madagaskar",
-        spot_label: "Bar i taras",
-        spot_title: "Le Spot",
-        spot_intro: "Na szczycie Mont Passot na Nosy Be Le Spot wita na tarasie z widokiem na święte jeziora. Usiądź na przekąskę podczas zwiedzania lub przedłuż przerwę do zachodu słońca z kieliszkiem w dłoni.",
-        spot_badge: "miejsc",
-        spot_tag: "Widok na jeziora",
-        spot_kicker: "Świeże soki i koktajle",
-        spot_title1: "Przerwa", spot_title2: "nad świętymi", spot_title3: "jeziorami.",
-        spot_lead: "Naszą specjalnością są ultra świeże soki owocowe, przygotowywane na miejscu w sokowirówce lub wyciskane ręcznie. W zależności od sezonu znajdziesz ananasa, mango i cytrusy lub spróbujesz naszych mieszanek owoców i warzyw z nutą imbiru lub mięty. Wszystkie nasze kostki lodu są zrobione z wody mineralnej.",
-        spot_body: "W karcie znajdziesz także mojito i planters z rumem z Nosy Be, domowe rumy przyprawowe, malgaskie piwa i koktajle bezalkoholowe. Na deser skosztuj rzemieślniczych lodów z Nosy Be o smaku ylang-ylang, wanilii lub kokosa.",
-        spot_chip1: "Soki wyciskane ręcznie", spot_chip2: "Lody rzemieślnicze", spot_chip3: "Rum z Nosy Be", spot_chip4: "Lód z wody mineralnej",
-        spot_info1_title: "32 miejsca", spot_info1_text: "Taras panoramiczny",
-        spot_info2_title: "Prywatyzacja do 40 osób", spot_info2_text: "Urodziny · Aperitify · Przyjęcia",
-        spot_btn: "Zarezerwuj stolik",
-        cta_label: "Przeżyj doświadczenie", cta_title1: "Mont Passot", cta_title2: "czeka na Ciebie.",
-        cta_text: "Niezależnie od tego, czy jesteś fotografem, wędrowcem czy miłośnikiem rękodzieła, Mont Passot oferuje niezapomniane doświadczenie na Nosy Be.",
-        cta_btn: "Skontaktuj się z nami",
-        footer_desc: "Mont Passot — Naturalne i panoramiczne miejsce Nosy Be, Madagaskar. Wyjątkowa panorama Oceanu Indyjskiego i jezior wulkanicznych.",
-        footer_nav: "Nawigacja", footer_nav1: "Odkryj", footer_nav2: "Wycieczki", footer_nav3: "Produkty", footer_nav4: "Historia", footer_nav5: "Atrakcje",
-        footer_exp: "Doświadczenia", footer_contact: "Kontakt", footer_contact_loc: "Nosy Be, Madagaskar", footer_partners: "Nasi partnerzy"
-    },
-    it: {
-        nav_home: "Home", nav_about: "Chi siamo", nav_circuits: "Circuiti", nav_products: "Prodotti", nav_history: "Storia", nav_contact: "Contatti",
-        prod_hero_label: "Prodotti & Esperienze",
-        prod_hero_title1: "L'ESSENZA", prod_hero_title2: "DEL MONTE", prod_hero_title3: "PASSOT.",
-        prod_hero_text: "Da viste panoramiche mozzafiato all'autentico artigianato locale, scopri tutto ciò che il Monte Passot ha da offrire.",
-        prod_hero_btn: "Esplora le esperienze",
-        prod_hero_badge: "Punto più alto",
-        prod_intro_label: "Quattro esperienze",
-        prod_intro_title: "Vivi il Monte Passot",
-        prod_intro_text: "Panorama, tramonto, fauna e artigianato: ogni sfaccettatura del Monte Passot è un invito al viaggio. Naviga tra le esperienze.",
-        tab_vue: "Panorama", tab_coucher: "Tramonto", tab_faune: "Fauna", tab_artisanat: "Artigianato",
-        exp_num: "ESPERIENZA",
-        exp_tag_view: "Panorama", exp_tag_sunset: "Tramonto", exp_tag_wildlife: "Fauna",
-        exp_kicker_view: "Vista panoramica",
-        exp_view_title1: "Uno sguardo", exp_view_title2: "a 360°", exp_view_title3: "su Nosy Be.",
-        exp_view_lead: "Il Monte Passot offre una vista mozzafiato su Nosy Be e sulle isole circostanti: Nosy Komba, Nosy Sakatia e molte altre.",
-        exp_view_body: "A 329 metri di altitudine, il punto più alto di Nosy Be offre una prospettiva unica sugli otto laghi sacri disseminati nel paesaggio. Ogni lago ha la propria leggenda nella cultura Sakalava, aggiungendo una dimensione spirituale a questa esperienza visiva.",
-        chip_altitude: "329 m di altitudine", chip_lakes: "8 laghi sacri", chip_photo: "Spot fotografico",
-        exp_kicker_sunset: "Tramonto",
-        exp_sunset_title1: "Il più bel", exp_sunset_title2: "spettacolo", exp_sunset_title3: "di Nosy Be.",
-        exp_sunset_lead: "Il Monte Passot è famoso per i suoi tramonti mozzafiato, che offrono una transizione magica tra giorno e notte.",
-        exp_sunset_body: "Ogni sera, visitatori da tutto il mondo si riuniscono per assistere a questo spettacolo naturale. Le sfumature di arancione, rosa e viola che si riflettono sui laghi creano un quadro vivente che rimane impresso nella memoria molto tempo dopo il viaggio.",
-        chip_sunset: "Ogni sera", chip_colors: "Arancione · Rosa · Viola",
-        exp_kicker_wildlife: "Osservazione della fauna",
-        exp_wildlife_title1: "Incontra", exp_wildlife_title2: "il vivente", exp_wildlife_title3: ".",
-        exp_wildlife_lead: "Il Monte Passot è un luogo eccellente per osservare la fauna locale: uccelli tropicali, lucertole, coccodrilli e specie endemiche del Madagascar.",
-        exp_wildlife_body: "Tra le specie osservabili: il martin pescatore malgascio, il foudy rosso, il bulbul del Madagascar e diverse specie di camaleonti. Le guide locali condivideranno le loro conoscenze su questi animali e sulla loro importanza nell'ecosistema.",
-        chip_birds: "Uccelli tropicali", chip_endemic: "Specie endemiche", chip_guide: "Guide locali",
-        exp_btn: "Scopri i circuiti", exp_btn_gallery: "Vedi la galleria",
-        artisanat_label: "Artigianato locale",
-        artisanat_title: "Porta a casa un pezzo di Nosy Be",
-        artisanat_text: "Sostieni gli artigiani locali: legno intagliato, gioielli fatti a mano e tessuti tradizionali. Ogni pezzo racconta una storia e rappresenta un legame tangibile con la cultura di Nosy Be.",
-        art1_title: "Sculture in legno", art1_text: "Oggetti in palissandro intagliati a mano, tramandati di generazione in generazione.",
-        art2_title: "Gioielli fatti a mano", art2_text: "Gioielli in semi naturali e rafia, creati dagli artigiani della regione.",
-        art3_title: "Tessuti tradizionali", art3_text: "Tessuti in rafia e cotone, testimoni dell'artigianato tessile malgascio.",
-        art_origin: "Nosy Be · Madagascar",
-        spot_label: "Bar e terrazza",
-        spot_title: "Le Spot",
-        spot_intro: "In cima al Monte Passot, a Nosy Be, Le Spot ti accoglie sulla sua terrazza che domina i laghi sacri. Siediti per uno spuntino durante la visita o prolunga la pausa fino al tramonto, drink in mano.",
-        spot_badge: "posti a sedere",
-        spot_tag: "Vista sui laghi",
-        spot_kicker: "Succhi freschi e cocktail",
-        spot_title1: "Una pausa", spot_title2: "davanti ai laghi", spot_title3: "sacri.",
-        spot_lead: "La nostra specialità sono i succhi di frutta ultra freschi, preparati sul posto con l'estrattore o spremuti a mano. Nel corso delle stagioni, trova ananas, mango e agrumi, o assaggia le nostre miscele di frutta e verdura con un tocco di zenzero o menta. Tutti i nostri cubetti di ghiaccio sono fatti con acqua minerale.",
-        spot_body: "Alla carta troverai anche mojito e planter con rum di Nosy Be, rum aromatizzati fatti in casa, birre malgasce e cocktail analcolici. Per la merenda, lasciati tentare da un gelato artigianale di Nosy Be all'ylang-ylang, alla vaniglia o al cocco.",
-        spot_chip1: "Succhi spremuti a mano", spot_chip2: "Gelati artigianali", spot_chip3: "Rum di Nosy Be", spot_chip4: "Ghiaccio acqua minerale",
-        spot_info1_title: "32 posti a sedere", spot_info1_text: "Terrazza panoramica",
-        spot_info2_title: "Privatizzazione fino a 40 persone", spot_info2_text: "Compleanni · Aperitivi · Ricevimenti",
-        spot_btn: "Prenota un tavolo",
-        cta_label: "Vivi l'esperienza", cta_title1: "Il Monte Passot", cta_title2: "ti aspetta.",
-        cta_text: "Che tu sia fotografo, escursionista o amante dell'artigianato, il Monte Passot ti offre un'esperienza indimenticabile a Nosy Be.",
-        cta_btn: "Contattaci",
-        footer_desc: "Monte Passot — Sito naturale e panoramico di Nosy Be, Madagascar. Panorama eccezionale sull'Oceano Indiano e sui laghi vulcanici.",
-        footer_nav: "Navigazione", footer_nav1: "Scopri", footer_nav2: "Circuiti", footer_nav3: "Prodotti", footer_nav4: "Storia", footer_nav5: "Attività",
-        footer_exp: "Esperienze", footer_contact: "Contatti", footer_contact_loc: "Nosy Be, Madagascar", footer_partners: "I nostri partner"
-    },
-    de: {
-        nav_home: "Startseite", nav_about: "Über uns", nav_circuits: "Touren", nav_products: "Produkte", nav_history: "Geschichte", nav_contact: "Kontakt",
-        prod_hero_label: "Produkte & Erlebnisse",
-        prod_hero_title1: "DIE ESSENZ", prod_hero_title2: "DES MONT", prod_hero_title3: "PASSOT.",
-        prod_hero_text: "Von atemberaubenden Panoramablicken bis zu authentischem lokalem Kunsthandwerk – entdecken Sie alles, was der Mont Passot zu bieten hat.",
-        prod_hero_btn: "Erlebnisse entdecken",
-        prod_hero_badge: "Höchster Punkt",
-        prod_intro_label: "Vier Erlebnisse",
-        prod_intro_title: "Erleben Sie den Mont Passot",
-        prod_intro_text: "Panorama, Sonnenuntergang, Tierwelt und Kunsthandwerk: Jede Facette des Mont Passot ist eine Einladung zur Reise. Navigieren Sie durch die Erlebnisse.",
-        tab_vue: "Panorama", tab_coucher: "Sonnenuntergang", tab_faune: "Tierwelt", tab_artisanat: "Kunsthandwerk",
-        exp_num: "ERLEBNIS",
-        exp_tag_view: "Panorama", exp_tag_sunset: "Sonnenuntergang", exp_tag_wildlife: "Tierwelt",
-        exp_kicker_view: "Panoramablick",
-        exp_view_title1: "Ein Blick", exp_view_title2: "360°", exp_view_title3: "über Nosy Be.",
-        exp_view_lead: "Der Mont Passot bietet einen atemberaubenden Blick auf Nosy Be und die umliegenden Inseln: Nosy Komba, Nosy Sakatia und viele mehr.",
-        exp_view_body: "Auf 329 Metern Höhe bietet der höchste Punkt von Nosy Be eine einzigartige Perspektive auf die acht heiligen Seen, die die Landschaft durchziehen. Jeder See hat seine eigene Legende in der Sakalava-Kultur, was diesem visuellen Erlebnis eine spirituelle Dimension verleiht.",
-        chip_altitude: "329 m Höhe", chip_lakes: "8 heilige Seen", chip_photo: "Fotospot",
-        exp_kicker_sunset: "Sonnenuntergang",
-        exp_sunset_title1: "Die schönste", exp_sunset_title2: "Show", exp_sunset_title3: "von Nosy Be.",
-        exp_sunset_lead: "Der Mont Passot ist berühmt für seine atemberaubenden Sonnenuntergänge, die einen magischen Übergang zwischen Tag und Nacht bieten.",
-        exp_sunset_body: "Jeden Abend versammeln sich Besucher aus aller Welt, um dieses Naturschauspiel zu erleben. Die Orange-, Rosa- und Violetttöne, die sich auf den Seen spiegeln, schaffen ein lebendiges Bild, das noch lange nach der Reise in Erinnerung bleibt.",
-        chip_sunset: "Jeden Abend", chip_colors: "Orange · Rosa · Violett",
-        exp_kicker_wildlife: "Tierbeobachtung",
-        exp_wildlife_title1: "Dem Leben", exp_wildlife_title2: "begegnen", exp_wildlife_title3: ".",
-        exp_wildlife_lead: "Der Mont Passot ist ein hervorragender Ort, um die lokale Tierwelt zu beobachten: tropische Vögel, Eidechsen, Krokodile und endemische Arten Madagaskars.",
-        exp_wildlife_body: "Zu den beobachtbaren Arten gehören: der madagassische Eisvogel, der rote Foudy, der Madagaskar-Bülbül und mehrere Chamäleonarten. Einheimische Führer teilen ihr Wissen über diese Tiere und ihre Bedeutung im Ökosystem.",
-        chip_birds: "Tropische Vögel", chip_endemic: "Endemische Arten", chip_guide: "Einheimische Führer",
-        exp_btn: "Touren entdecken", exp_btn_gallery: "Galerie ansehen",
-        artisanat_label: "Lokales Kunsthandwerk",
-        artisanat_title: "Nehmen Sie ein Stück Nosy Be mit",
-        artisanat_text: "Unterstützen Sie lokale Handwerker: geschnitztes Holz, handgemachter Schmuck und traditionelle Stoffe. Jedes Stück erzählt eine Geschichte und ist eine greifbare Verbindung zur Kultur von Nosy Be.",
-        art1_title: "Holzschnitzereien", art1_text: "Handgeschnitzte Palisanderobjekte, von Generation zu Generation weitergegeben.",
-        art2_title: "Handgemachter Schmuck", art2_text: "Schmuck aus natürlichen Samen und Raffia, hergestellt von lokalen Handwerkern.",
-        art3_title: "Traditionelle Stoffe", art3_text: "Raffia- und Baumwollstoffe, Zeugen des madagassischen Textilhandwerks.",
-        art_origin: "Nosy Be · Madagaskar",
-        spot_label: "Bar & Terrasse",
-        spot_title: "Le Spot",
-        spot_intro: "Auf dem Gipfel des Mont Passot in Nosy Be empfängt Sie Le Spot auf seiner Terrasse mit Blick auf die heiligen Seen. Nehmen Sie Platz für einen Snack während Ihres Besuchs oder verlängern Sie die Pause bis zum Sonnenuntergang mit einem Drink in der Hand.",
-        spot_badge: "Sitzplätze",
-        spot_tag: "Blick auf die Seen",
-        spot_kicker: "Frische Säfte & Cocktails",
-        spot_title1: "Eine Pause", spot_title2: "mit Blick auf die heiligen", spot_title3: "Seen.",
-        spot_lead: "Unsere Spezialität sind ultra-frische Fruchtsäfte, die vor Ort mit dem Entsafter zubereitet oder von Hand gepresst werden. Je nach Saison finden Sie Ananas, Mango und Zitrusfrüchte oder probieren unsere Frucht- und Gemüsemischungen mit einem Hauch Ingwer oder Minze. Alle unsere Eiswürfel werden aus Mineralwasser hergestellt.",
-        spot_body: "Auf der Karte finden Sie außerdem Mojitos und Planters mit Rum aus Nosy Be, hausgemachte Gewürzrums, madagassische Biere und alkoholfreie Cocktails. Zum Nachtisch lassen Sie sich von einem handwerklichen Eis aus Nosy Be mit Ylang-Ylang, Vanille oder Kokosnuss verführen.",
-        spot_chip1: "Handgepresste Säfte", spot_chip2: "Handwerkliches Eis", spot_chip3: "Rum aus Nosy Be", spot_chip4: "Eis aus Mineralwasser",
-        spot_info1_title: "32 Sitzplätze", spot_info1_text: "Panoramaterrasse",
-        spot_info2_title: "Privatisierung bis 40 Personen", spot_info2_text: "Geburtstage · Aperitifs · Empfänge",
-        spot_btn: "Tisch reservieren",
-        cta_label: "Erleben Sie es", cta_title1: "Der Mont Passot", cta_title2: "wartet auf Sie.",
-        cta_text: "Ob Fotograf, Wanderer oder Kunsthandwerksliebhaber – der Mont Passot bietet Ihnen ein unvergessliches Erlebnis in Nosy Be.",
-        cta_btn: "Kontaktieren Sie uns",
-        footer_desc: "Mont Passot — Natur- und Panoramaort von Nosy Be, Madagaskar. Außergewöhnliches Panorama über den Indischen Ozean und die Vulkansseen.",
-        footer_nav: "Navigation", footer_nav1: "Entdecken", footer_nav2: "Touren", footer_nav3: "Produkte", footer_nav4: "Geschichte", footer_nav5: "Aktivitäten",
-        footer_exp: "Erlebnisse", footer_contact: "Kontakt", footer_contact_loc: "Nosy Be, Madagaskar", footer_partners: "Unsere Partner"
-    }
-};
+const translations = @json($translations);
 
 /* =========================================================
    FONCTION DE TRADUCTION & DROPDOWN

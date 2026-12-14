@@ -43,12 +43,12 @@
             <img src="Follio/Logo/MPassot.jfif" alt="Logo Mont Passot" class="logo-img">
         </a>
         <ul class="nav-links">
-            <li><a href="Accueil.html" data-i18n="nav_home">Accueil</a></li>
-            <li><a href="Nous.html" data-i18n="nav_about">Qui sommes-nous</a></li>
-            <li><a href="Circuits.html" data-i18n="nav_circuits">Circuits</a></li>
-            <li><a href="Produits.html" data-i18n="nav_products">Produits</a></li>
-            <li><a href="Capitaine.html" data-i18n="nav_history">Histoire</a></li>
-            <li><a href="Contact.html" class="active" data-i18n="nav_contact">Contact</a></li>
+            <li><a href="Accueil.html" data-i18n="nav_home">{!! $t('nav_home') !!}</a></li>
+            <li><a href="Nous.html" data-i18n="nav_about">{!! $t('nav_about') !!}</a></li>
+            <li><a href="Circuits.html" data-i18n="nav_circuits">{!! $t('nav_circuits') !!}</a></li>
+            <li><a href="Produits.html" data-i18n="nav_products">{!! $t('nav_products') !!}</a></li>
+            <li><a href="Capitaine.html" data-i18n="nav_history">{!! $t('nav_history') !!}</a></li>
+            <li><a href="Contact.html" class="active" data-i18n="nav_contact">{!! $t('nav_contact') !!}</a></li>
         </ul>
         
         <!-- SÉLECTEUR DE LANGUE (MENU DÉROULANT) -->
@@ -96,7 +96,7 @@
 ============================================================ -->
 <section class="hero-contact">
     <div class="hero-contact-content">
-        <div class="section-label" data-i18n="contact_label">Contactez-nous</div>
+        <div class="section-label" data-i18n="contact_label">{!! $t('contact_label') !!}</div>
     </div>
 </section>
 
@@ -109,20 +109,20 @@
             
             <!-- Infos de contact -->
             <div class="contact-info reveal slide-left">
-                <h3 data-i18n="contact_info_title">Nos coordonnées</h3>
+                <h3 data-i18n="contact_info_title">{!! $t('contact_info_title') !!}</h3>
                 
                 <div class="contact-info-item" data-cursor>
                     <div class="contact-info-icon"><i class="fas fa-map-marker-alt"></i></div>
                     <div class="contact-info-text">
-                        <b data-i18n="contact_info_loc_label">Adresse</b>
-                        <p data-i18n="contact_info_loc">Mont Passot Tsararivotra, Nosy Be<br>Madagascar</p>
+                        <b data-i18n="contact_info_loc_label">{!! $t('contact_info_loc_label') !!}</b>
+                        <p data-i18n="contact_info_loc">{!! $t('contact_info_loc') !!}</p>
                     </div>
                 </div>
 
                 <div class="contact-info-item" data-cursor>
                     <div class="contact-info-icon"><i class="fas fa-phone"></i></div>
                     <div class="contact-info-text">
-                        <b data-i18n="contact_info_phone_label">Téléphone</b>
+                        <b data-i18n="contact_info_phone_label">{!! $t('contact_info_phone_label') !!}</b>
                         <a href="tel:+261 32 03 316 56">+261 32 03 316 56</a>
                     </div>
                 </div>
@@ -130,7 +130,7 @@
                 <div class="contact-info-item" data-cursor>
                     <div class="contact-info-icon"><i class="fas fa-envelope"></i></div>
                     <div class="contact-info-text">
-                        <b data-i18n="contact_info_mail_label">Email</b>
+                        <b data-i18n="contact_info_mail_label">{!! $t('contact_info_mail_label') !!}</b>
                         <a href="mailto:montpassot@gmail.com">montpassot@gmail.com</a>
                     </div>
                 </div>
@@ -138,8 +138,8 @@
                 <div class="contact-info-item" data-cursor>
                     <div class="contact-info-icon"><i class="fas fa-clock"></i></div>
                     <div class="contact-info-text">
-                        <b data-i18n="contact_info_hours_label">Horaires</b>
-                        <p data-i18n="contact_info_hours">Lun - Ven : 8h00 - 17h00<br>Sam : 8h00 - 12h00</p>
+                        <b data-i18n="contact_info_hours_label">{!! $t('contact_info_hours_label') !!}</b>
+                        <p data-i18n="contact_info_hours">{!! $t('contact_info_hours') !!}</p>
                     </div>
                 </div>
 
@@ -152,30 +152,30 @@
 
             <!-- Formulaire -->
             <div class="contact-form-wrapper reveal slide-right">
-                <h3 data-i18n="form_title">Envoyez-nous un message</h3>
-                <p data-i18n="form_sub">Tous les champs marqués d'un * sont obligatoires.</p>
+                <h3 data-i18n="form_title">{!! $t('form_title') !!}</h3>
+                <p data-i18n="form_sub">{!! $t('form_sub') !!}</p>
                 
                 <form action="/api/contact" method="POST" id="contactForm" class="js-ajax-form" data-form-type="contact" novalidate>
                     <div class="form-group">
-                        <label for="name" data-i18n="form_name">Nom complet *</label>
+                        <label for="name" data-i18n="form_name">{!! $t('form_name') !!}</label>
                         <input type="text" id="name" name="name" class="form-control" placeholder="Votre nom" autocomplete="name" minlength="2" maxlength="100" required aria-describedby="name-error">
                         <small class="field-error" id="name-error" aria-live="polite"></small>
                     </div>
 
                     <div class="form-group">
-                        <label for="email" data-i18n="form_email">Adresse email *</label>
+                        <label for="email" data-i18n="form_email">{!! $t('form_email') !!}</label>
                         <input type="email" id="email" name="email" class="form-control" placeholder="vous@exemple.com" autocomplete="email" maxlength="150" required aria-describedby="email-error">
                         <small class="field-error" id="email-error" aria-live="polite"></small>
                     </div>
 
                     <div class="form-group">
-                        <label for="subject" data-i18n="form_subject">Sujet *</label>
+                        <label for="subject" data-i18n="form_subject">{!! $t('form_subject') !!}</label>
                         <input type="text" id="subject" name="subject" class="form-control" placeholder="Objet de votre message" minlength="2" maxlength="150" required aria-describedby="subject-error">
                         <small class="field-error" id="subject-error" aria-live="polite"></small>
                     </div>
 
                     <div class="form-group">
-                        <label for="message" data-i18n="form_message">Votre message *</label>
+                        <label for="message" data-i18n="form_message">{!! $t('form_message') !!}</label>
                         <textarea id="message" name="message" class="form-control" placeholder="Décrivez votre demande..." minlength="10" maxlength="5000" required aria-describedby="message-error"></textarea>
                         <small class="field-error" id="message-error" aria-live="polite"></small>
                     </div>
@@ -187,10 +187,10 @@
                     </div>
 
                     <button type="submit" class="form-submit-btn" data-cursor>
-                        <span class="btn-state btn-idle"><span data-i18n="form_btn">Envoyer le message</span> <i class="fas fa-paper-plane"></i></span>
-                        <span class="btn-state btn-loading"><i class="fas fa-spinner fa-spin"></i> <span data-i18n="form_sending">Envoi en cours…</span></span>
-                        <span class="btn-state btn-success"><i class="fas fa-check"></i> <span data-i18n="form_sent">Message envoyé !</span></span>
-                        <span class="btn-state btn-error"><i class="fas fa-exclamation-triangle"></i> <span data-i18n="form_failed">Échec de l'envoi</span></span>
+                        <span class="btn-state btn-idle"><span data-i18n="form_btn">{!! $t('form_btn') !!}</span> <i class="fas fa-paper-plane"></i></span>
+                        <span class="btn-state btn-loading"><i class="fas fa-spinner fa-spin"></i> <span data-i18n="form_sending">{!! $t('form_sending') !!}</span></span>
+                        <span class="btn-state btn-success"><i class="fas fa-check"></i> <span data-i18n="form_sent">{!! $t('form_sent') !!}</span></span>
+                        <span class="btn-state btn-error"><i class="fas fa-exclamation-triangle"></i> <span data-i18n="form_failed">{!! $t('form_failed') !!}</span></span>
                     </button>
 
                     <div class="form-status" role="status" aria-live="polite" hidden>
@@ -226,7 +226,7 @@
                     <img src="Follio/Logo/MPassot.jfif" alt="Logo Mont Passot" class="footer-logo-img">
                 </div>
                 <p class="footer-description" data-i18n="footer_desc">
-                    Mont Passot — Site naturel et panoramique de Nosy Be, Madagascar. Panorama exceptionnel sur l'océan Indien et les lacs volcaniques.
+                    {!! $t('footer_desc') !!}
                 </p>
                 <div class="footer-social">
                     <a href="https://web.facebook.com/profile.php?id=100090406984299" target="_blank" data-cursor aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
@@ -234,24 +234,24 @@
                 </div>
             </div>
             <div>
-                <h4 data-i18n="footer_nav">Navigation</h4>
+                <h4 data-i18n="footer_nav">{!! $t('footer_nav') !!}</h4>
                 <ul>
-                    <li><a href="index.html" data-cursor data-i18n="footer_nav1">Découvrir</a></li>
-                    <li><a href="Circuits.html" data-cursor data-i18n="footer_nav2">Circuits</a></li>
-                    <li><a href="Produits.html" data-cursor data-i18n="footer_nav3">Produits</a></li>
-                    <li><a href="Capitaine.html" data-cursor data-i18n="footer_nav4">Histoire</a></li>
-                    <li><a href="Circuits.html" data-cursor data-i18n="footer_nav5">Activités</a></li>
+                    <li><a href="index.html" data-cursor data-i18n="footer_nav1">{!! $t('footer_nav1') !!}</a></li>
+                    <li><a href="Circuits.html" data-cursor data-i18n="footer_nav2">{!! $t('footer_nav2') !!}</a></li>
+                    <li><a href="Produits.html" data-cursor data-i18n="footer_nav3">{!! $t('footer_nav3') !!}</a></li>
+                    <li><a href="Capitaine.html" data-cursor data-i18n="footer_nav4">{!! $t('footer_nav4') !!}</a></li>
+                    <li><a href="Circuits.html" data-cursor data-i18n="footer_nav5">{!! $t('footer_nav5') !!}</a></li>
                 </ul>
             </div>
             <div>
-                <h4 data-i18n="footer_contact">Contact</h4>
-                <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i> <span data-i18n="footer_contact_loc">Nosy Be, Madagascar</span></div>
+                <h4 data-i18n="footer_contact">{!! $t('footer_contact') !!}</h4>
+                <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i> <span data-i18n="footer_contact_loc">{!! $t('footer_contact_loc') !!}</span></div>
                 <div class="footer-contact-item"><i class="fas fa-phone"></i> <a href="tel:+261 32 03 316 56">+261 32 03 316 56</a></div>
                 <div class="footer-contact-item"><i class="fas fa-envelope"></i> <a href="mailto:montpassot@gmail.com">montpassot@gmail.com</a></div>
             </div>
         </div>
         <div class="footer-logos">
-            <h4 data-i18n="footer_partners">Nos partenaires</h4>
+            <h4 data-i18n="footer_partners">{!! $t('footer_partners') !!}</h4>
             <div class="footer-logos-grid">
                 <img src="Follio/Logo/Commune.jpg" alt="Logo partenaire 1">
                 <img src="Follio/Logo/ORTNB.png" alt="Logo partenaire 2">
@@ -269,158 +269,7 @@
 /* =========================================================
    TRADUCTION MULTILINGUE
 ========================================================= */
-const translations = {
-    fr: {
-        nav_home: "Accueil", nav_about: "Qui sommes-nous", nav_circuits: "Circuits", nav_products: "Produits", nav_history: "Histoire", nav_contact: "Contact",
-        contact_label: "Contactez-nous",
-        contact_title1: "Parlons de", contact_title2: "votre projet.",
-        contact_sub: "Une question, une demande de partenariat ou simplement envie de nous écrire ? Remplissez le formulaire ci-dessous, notre équipe vous répondra dans les plus brefs délais.",
-        contact_info_title: "Nos coordonnées",
-        contact_info_loc_label: "Adresse", contact_info_loc: "Mont Passot, Nosy Be<br>Madagascar",
-        contact_info_phone_label: "Téléphone", contact_info_mail_label: "Email",
-        contact_info_hours_label: "Horaires", contact_info_hours: "Lun - Ven : 8h00 - 17h00<br>Sam : 8h00 - 12h00",
-        form_title: "Envoyez-nous un message",
-        form_sub: "Tous les champs marqués d'un * sont obligatoires.",
-        form_name: "Nom complet *", form_email: "Adresse email *", form_subject: "Sujet *", form_message: "Votre message *",
-        form_btn: "Envoyer le message",
-        form_sending: "Envoi en cours…",
-        form_sent: "Message envoyé !",
-        form_failed: "Échec de l'envoi",
-        msg_success: "Merci ! Votre message a bien été envoyé. Notre équipe vous répondra très vite.",
-        msg_fix: "Veuillez corriger les champs en rouge.",
-        err_required: "Ce champ est obligatoire.",
-        err_email: "Adresse email invalide (ex. : vous@exemple.com).",
-        err_too_short: "Trop court : {min} caractères minimum.",
-        err_too_long: "Trop long : {max} caractères maximum.",
-        msg_network: "Connexion impossible. Vérifiez votre connexion internet puis réessayez.",
-        msg_timeout: "Le serveur met trop de temps à répondre. Réessayez dans un instant.",
-        msg_rate: "Trop de messages envoyés. Réessayez dans quelques minutes.",
-        msg_server: "L'envoi a échoué. Réessayez ou écrivez-nous à montpassot@gmail.com.",
-        footer_desc: "Mont Passot — Site naturel et panoramique de Nosy Be, Madagascar. Panorama exceptionnel sur l'océan Indien et les lacs volcaniques.",
-        footer_nav: "Navigation", footer_nav1: "Découvrir", footer_nav2: "Circuits", footer_nav3: "Produits", footer_nav4: "Histoire", footer_nav5: "Activités",
-        footer_contact: "Contact", footer_contact_loc: "Nosy Be, Madagascar", footer_partners: "Nos partenaires"
-    },
-    en: {
-        nav_home: "Home", nav_about: "About us", nav_circuits: "Tours", nav_products: "Products", nav_history: "History", nav_contact: "Contact",
-        contact_label: "Contact us",
-        contact_title1: "Let's talk about", contact_title2: "your project.",
-        contact_sub: "A question, a partnership request or simply want to write to us? Fill out the form below, our team will get back to you as soon as possible.",
-        contact_info_title: "Our contact details",
-        contact_info_loc_label: "Address", contact_info_loc: "Mount Passot, Nosy Be<br>Madagascar",
-        contact_info_phone_label: "Phone", contact_info_mail_label: "Email",
-        contact_info_hours_label: "Hours", contact_info_hours: "Mon - Fri: 8:00 AM - 5:00 PM<br>Sat: 8:00 AM - 12:00 PM",
-        form_title: "Send us a message",
-        form_sub: "All fields marked with * are required.",
-        form_name: "Full name *", form_email: "Email address *", form_subject: "Subject *", form_message: "Your message *",
-        form_btn: "Send message",
-        form_sending: "Sending…",
-        form_sent: "Message sent!",
-        form_failed: "Sending failed",
-        msg_success: "Thank you! Your message has been sent. Our team will get back to you shortly.",
-        msg_fix: "Please correct the fields in red.",
-        err_required: "This field is required.",
-        err_email: "Invalid email address (e.g. you@example.com).",
-        err_too_short: "Too short: at least {min} characters.",
-        err_too_long: "Too long: {max} characters maximum.",
-        msg_network: "Unable to connect. Check your internet connection and try again.",
-        msg_timeout: "The server is taking too long to respond. Please try again in a moment.",
-        msg_rate: "Too many messages sent. Please try again in a few minutes.",
-        msg_server: "Sending failed. Please try again or write to us at montpassot@gmail.com.",
-        footer_desc: "Mount Passot — Natural and panoramic site of Nosy Be, Madagascar. Exceptional panorama over the Indian Ocean and volcanic lakes.",
-        footer_nav: "Navigation", footer_nav1: "Discover", footer_nav2: "Tours", footer_nav3: "Products", footer_nav4: "History", footer_nav5: "Activities",
-        footer_contact: "Contact", footer_contact_loc: "Nosy Be, Madagascar", footer_partners: "Our partners"
-    },
-    pl: {
-        nav_home: "Strona główna", nav_about: "O nas", nav_circuits: "Wycieczki", nav_products: "Produkty", nav_history: "Historia", nav_contact: "Kontakt",
-        contact_label: "Skontaktuj się z nami",
-        contact_title1: "Porozmawiajmy o", contact_title2: "Twoim projekcie.",
-        contact_sub: "Masz pytanie, prośbę o partnerstwo lub po prostu chcesz do nas napisać? Wypełnij poniższy formularz, nasz zespół odpowie tak szybko, jak to możliwe.",
-        contact_info_title: "Nasze dane kontaktowe",
-        contact_info_loc_label: "Adres", contact_info_loc: "Mont Passot, Nosy Be<br>Madagaskar",
-        contact_info_phone_label: "Telefon", contact_info_mail_label: "E-mail",
-        contact_info_hours_label: "Godziny", contact_info_hours: "Pon - Pt: 8:00 - 17:00<br>Sob: 8:00 - 12:00",
-        form_title: "Wyślij nam wiadomość",
-        form_sub: "Wszystkie pola oznaczone * są wymagane.",
-        form_name: "Imię i nazwisko *", form_email: "Adres e-mail *", form_subject: "Temat *", form_message: "Twoja wiadomość *",
-        form_btn: "Wyślij wiadomość",
-        form_sending: "Wysyłanie…",
-        form_sent: "Wiadomość wysłana!",
-        form_failed: "Błąd wysyłania",
-        msg_success: "Dziękujemy! Twoja wiadomość została wysłana. Nasz zespół wkrótce odpowie.",
-        msg_fix: "Popraw pola zaznaczone na czerwono.",
-        err_required: "To pole jest wymagane.",
-        err_email: "Nieprawidłowy adres e-mail (np. ty@przyklad.pl).",
-        err_too_short: "Za krótko: minimum {min} znaków.",
-        err_too_long: "Za długo: maksimum {max} znaków.",
-        msg_network: "Brak połączenia. Sprawdź połączenie z internetem i spróbuj ponownie.",
-        msg_timeout: "Serwer odpowiada zbyt długo. Spróbuj ponownie za chwilę.",
-        msg_rate: "Wysłano zbyt wiele wiadomości. Spróbuj ponownie za kilka minut.",
-        msg_server: "Wysyłanie nie powiodło się. Spróbuj ponownie lub napisz do nas: montpassot@gmail.com.",
-        footer_desc: "Mont Passot — Naturalne i panoramiczne miejsce Nosy Be, Madagaskar. Wyjątkowa panorama Oceanu Indyjskiego i jezior wulkanicznych.",
-        footer_nav: "Nawigacja", footer_nav1: "Odkryj", footer_nav2: "Wycieczki", footer_nav3: "Produkty", footer_nav4: "Historia", footer_nav5: "Atrakcje",
-        footer_contact: "Kontakt", footer_contact_loc: "Nosy Be, Madagaskar", footer_partners: "Nasi partnerzy"
-    },
-    it: {
-        nav_home: "Home", nav_about: "Chi siamo", nav_circuits: "Circuiti", nav_products: "Prodotti", nav_history: "Storia", nav_contact: "Contatti",
-        contact_label: "Contattaci",
-        contact_title1: "Parliamo del", contact_title2: "tuo progetto.",
-        contact_sub: "Una domanda, una richiesta di partnership o semplicemente voglia di scriverci? Compila il modulo sottostante, il nostro team ti risponderà il prima possibile.",
-        contact_info_title: "I nostri contatti",
-        contact_info_loc_label: "Indirizzo", contact_info_loc: "Monte Passot, Nosy Be<br>Madagascar",
-        contact_info_phone_label: "Telefono", contact_info_mail_label: "Email",
-        contact_info_hours_label: "Orari", contact_info_hours: "Lun - Ven: 8:00 - 17:00<br>Sab: 8:00 - 12:00",
-        form_title: "Inviaci un messaggio",
-        form_sub: "Tutti i campi contrassegnati con * sono obbligatori.",
-        form_name: "Nome completo *", form_email: "Indirizzo email *", form_subject: "Oggetto *", form_message: "Il tuo messaggio *",
-        form_btn: "Invia messaggio",
-        form_sending: "Invio in corso…",
-        form_sent: "Messaggio inviato!",
-        form_failed: "Invio non riuscito",
-        msg_success: "Grazie! Il tuo messaggio è stato inviato. Il nostro team ti risponderà al più presto.",
-        msg_fix: "Correggi i campi evidenziati in rosso.",
-        err_required: "Questo campo è obbligatorio.",
-        err_email: "Indirizzo email non valido (es. tu@esempio.com).",
-        err_too_short: "Troppo corto: minimo {min} caratteri.",
-        err_too_long: "Troppo lungo: massimo {max} caratteri.",
-        msg_network: "Connessione impossibile. Controlla la connessione internet e riprova.",
-        msg_timeout: "Il server impiega troppo tempo a rispondere. Riprova tra un momento.",
-        msg_rate: "Troppi messaggi inviati. Riprova tra qualche minuto.",
-        msg_server: "Invio non riuscito. Riprova o scrivici a montpassot@gmail.com.",
-        footer_desc: "Monte Passot — Sito naturale e panoramico di Nosy Be, Madagascar. Panorama eccezionale sull'Oceano Indiano e sui laghi vulcanici.",
-        footer_nav: "Navigazione", footer_nav1: "Scopri", footer_nav2: "Circuiti", footer_nav3: "Prodotti", footer_nav4: "Storia", footer_nav5: "Attività",
-        footer_contact: "Contatti", footer_contact_loc: "Nosy Be, Madagascar", footer_partners: "I nostri partner"
-    },
-    de: {
-        nav_home: "Startseite", nav_about: "Über uns", nav_circuits: "Touren", nav_products: "Produkte", nav_history: "Geschichte", nav_contact: "Kontakt",
-        contact_label: "Kontaktieren Sie uns",
-        contact_title1: "Sprechen wir über", contact_title2: "Ihr Projekt.",
-        contact_sub: "Eine Frage, eine Partnerschaftsanfrage oder einfach Lust, uns zu schreiben? Füllen Sie das Formular unten aus, unser Team wird Ihnen so schnell wie möglich antworten.",
-        contact_info_title: "Unsere Kontaktdaten",
-        contact_info_loc_label: "Adresse", contact_info_loc: "Mont Passot, Nosy Be<br>Madagaskar",
-        contact_info_phone_label: "Telefon", contact_info_mail_label: "E-Mail",
-        contact_info_hours_label: "Öffnungszeiten", contact_info_hours: "Mo - Fr: 8:00 - 17:00<br>Sa: 8:00 - 12:00",
-        form_title: "Senden Sie uns eine Nachricht",
-        form_sub: "Alle mit * gekennzeichneten Felder sind erforderlich.",
-        form_name: "Vollständiger Name *", form_email: "E-Mail-Adresse *", form_subject: "Betreff *", form_message: "Ihre Nachricht *",
-        form_btn: "Nachricht senden",
-        form_sending: "Wird gesendet…",
-        form_sent: "Nachricht gesendet!",
-        form_failed: "Senden fehlgeschlagen",
-        msg_success: "Vielen Dank! Ihre Nachricht wurde gesendet. Unser Team antwortet Ihnen in Kürze.",
-        msg_fix: "Bitte korrigieren Sie die rot markierten Felder.",
-        err_required: "Dieses Feld ist erforderlich.",
-        err_email: "Ungültige E-Mail-Adresse (z. B. sie@beispiel.de).",
-        err_too_short: "Zu kurz: mindestens {min} Zeichen.",
-        err_too_long: "Zu lang: maximal {max} Zeichen.",
-        msg_network: "Keine Verbindung. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.",
-        msg_timeout: "Der Server antwortet zu langsam. Bitte versuchen Sie es gleich noch einmal.",
-        msg_rate: "Zu viele Nachrichten gesendet. Bitte versuchen Sie es in einigen Minuten erneut.",
-        msg_server: "Senden fehlgeschlagen. Versuchen Sie es erneut oder schreiben Sie uns an montpassot@gmail.com.",
-        footer_desc: "Mont Passot — Natur- und Panoramaort von Nosy Be, Madagaskar. Außergewöhnliches Panorama über den Indischen Ozean und die Vulkansseen.",
-        footer_nav: "Navigation", footer_nav1: "Entdecken", footer_nav2: "Touren", footer_nav3: "Produkte", footer_nav4: "Geschichte", footer_nav5: "Aktivitäten",
-        footer_contact: "Kontakt", footer_contact_loc: "Nosy Be, Madagaskar", footer_partners: "Unsere Partner"
-    }
-};
+const translations = @json($translations);
 
 /* =========================================================
    FONCTION DE TRADUCTION & DROPDOWN

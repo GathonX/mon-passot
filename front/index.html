@@ -15,12 +15,12 @@
 
 <!-- TOP NAV avec dropdown langues combiné -->
 <nav class="top-nav">
-    <a href="Accueil.html" data-i18n="nav_home">Accueil</a>
-    <a href="Nous.html" data-i18n="nav_about">Qui sommes-nous</a>
-    <a href="Circuits.html" data-i18n="nav_circuits">Circuits</a>
-    <a href="Produits.html" data-i18n="nav_products">Produits</a>
-    <a href="Capitaine.html" data-i18n="nav_history">Histoire</a>
-    <a href="Contact.html" data-i18n="nav_contact">Contact</a>
+    <a href="Accueil.html" data-i18n="nav_home">{!! $t('nav_home') !!}</a>
+    <a href="Nous.html" data-i18n="nav_about">{!! $t('nav_about') !!}</a>
+    <a href="Circuits.html" data-i18n="nav_circuits">{!! $t('nav_circuits') !!}</a>
+    <a href="Produits.html" data-i18n="nav_products">{!! $t('nav_products') !!}</a>
+    <a href="Capitaine.html" data-i18n="nav_history">{!! $t('nav_history') !!}</a>
+    <a href="Contact.html" data-i18n="nav_contact">{!! $t('nav_contact') !!}</a>
 
     <!-- LANGUE DROPDOWN COMBINÉ -->
     <div class="lang-dropdown" id="langDropdown">
@@ -38,56 +38,56 @@
 <div class="routes-menu" id="routesMenu">
     <div class="routes-button" onclick="toggleRoutes()">
         <div class="hamburger"><span></span><span></span><span></span></div>
-        <span data-i18n="routes">Itinéraires</span>
+        <span data-i18n="routes">{!! $t('routes') !!}</span>
     </div>
     <div class="routes-panel">
-        <h3 data-i18n="ourRoutes">Nos itinéraires</h3>
+        <h3 data-i18n="ourRoutes">{!! $t('ourRoutes') !!}</h3>
 
         <a class="route-item active" data-route="hotelGrands" onclick="focusRoute('hotelGrands')">
             <div class="ri-icon">🏨</div>
             <div class="ri-info">
-                <b data-i18n="fromGrandHotels">Grands Hôtels</b>
-                <span data-i18n="grandHotelsMeta">~10 km · 20-28 min</span>
+                <b data-i18n="fromGrandHotels">{!! $t('fromGrandHotels') !!}</b>
+                <span data-i18n="grandHotelsMeta">{!! $t('grandHotelsMeta') !!}</span>
             </div>
         </a>
 
         <a class="route-item" data-route="airport" onclick="focusRoute('airport')">
             <div class="ri-icon">✈</div>
             <div class="ri-info">
-                <b data-i18n="fromAirport">Depuis l'aéroport</b>
-                <span data-i18n="airportMeta">~12 km · 25-30 min</span>
+                <b data-i18n="fromAirport">{!! $t('fromAirport') !!}</b>
+                <span data-i18n="airportMeta">{!! $t('airportMeta') !!}</span>
             </div>
         </a>
 
         <a class="route-item" data-route="port" onclick="focusRoute('port')">
             <div class="ri-icon">⚓</div>
             <div class="ri-info">
-                <b data-i18n="fromPort">Depuis le port</b>
-                <span data-i18n="portMeta">~10 km · 20-25 min</span>
+                <b data-i18n="fromPort">{!! $t('fromPort') !!}</b>
+                <span data-i18n="portMeta">{!! $t('portMeta') !!}</span>
             </div>
         </a>
 
         <a class="route-item" data-route="tourism" onclick="focusRoute('tourism')">
             <div class="ri-icon">ℹ</div>
             <div class="ri-info">
-                <b data-i18n="fromTourism">Office du Tourisme</b>
-                <span data-i18n="tourismMeta">~9 km · 20-25 min</span>
+                <b data-i18n="fromTourism">{!! $t('fromTourism') !!}</b>
+                <span data-i18n="tourismMeta">{!! $t('tourismMeta') !!}</span>
             </div>
         </a>
 
         <a class="route-item" data-route="centerville" onclick="focusRoute('centerville')">
             <div class="ri-icon">🏙</div>
             <div class="ri-info">
-                <b data-i18n="fromCenter">Centre-ville</b>
-                <span data-i18n="centerMeta">~10 km · 22-27 min</span>
+                <b data-i18n="fromCenter">{!! $t('fromCenter') !!}</b>
+                <span data-i18n="centerMeta">{!! $t('centerMeta') !!}</span>
             </div>
         </a>
 
         <a class="route-item" data-route="both" onclick="focusRoute('both')">
             <div class="ri-icon">◎</div>
             <div class="ri-info">
-                <b data-i18n="bothRoutes">Voir tout</b>
-                <span data-i18n="bothMeta">Tous les itinéraires</span>
+                <b data-i18n="bothRoutes">{!! $t('bothRoutes') !!}</b>
+                <span data-i18n="bothMeta">{!! $t('bothMeta') !!}</span>
             </div>
         </a>
     </div>
@@ -105,34 +105,34 @@
 
 <!-- LEGEND (déplacée en haut à gauche, sous le bouton Itinéraires) -->
 <div class="map-legend">
-    <h4 data-i18n="legend">Légende</h4>
+    <h4 data-i18n="legend">{!! $t('legend') !!}</h4>
     <div class="legend-item">
         <span class="legend-line hotel-route"></span>
-        <span data-i18n="legGrandHotels">Grands Hôtels → Mont Passot</span>
+        <span data-i18n="legGrandHotels">{!! $t('legGrandHotels') !!}</span>
     </div>
     <div class="legend-item">
         <span class="legend-line gold"></span>
-        <span data-i18n="legAirport">Aéroport → Mont Passot</span>
+        <span data-i18n="legAirport">{!! $t('legAirport') !!}</span>
     </div>
     <div class="legend-item">
         <span class="legend-line dashed"></span>
-        <span data-i18n="legPort">Port → Mont Passot</span>
+        <span data-i18n="legPort">{!! $t('legPort') !!}</span>
     </div>
     <div class="legend-item">
         <span class="legend-line hotel"></span>
-        <span data-i18n="legHotel">Hôtels → Mont Passot</span>
+        <span data-i18n="legHotel">{!! $t('legHotel') !!}</span>
     </div>
     <div class="legend-item">
         <span class="legend-line tourism"></span>
-        <span data-i18n="legTourism">Office Tourisme → Mont Passot</span>
+        <span data-i18n="legTourism">{!! $t('legTourism') !!}</span>
     </div>
     <div class="legend-item">
         <span class="legend-line centerville"></span>
-        <span data-i18n="legCenter">Centre-ville → Mont Passot</span>
+        <span data-i18n="legCenter">{!! $t('legCenter') !!}</span>
     </div>
     <div class="legend-item">
         <span class="legend-marker summit"></span>
-        <span data-i18n="legSummit">Mont Passot (329 m)</span>
+        <span data-i18n="legSummit">{!! $t('legSummit') !!}</span>
     </div>
 </div>
 
@@ -141,148 +141,7 @@
 // ============================================
 // SYSTÈME DE TRADUCTION
 // ============================================
-const translations = {
-    fr: {
-        nav_home: "Accueil", nav_about: "Qui sommes-nous", nav_circuits: "Circuits",
-        nav_products: "Produits", nav_history: "Histoire", nav_contact: "Contact",
-        routes: "Itinéraires", ourRoutes: "Nos itinéraires",
-        fromGrandHotels: "Grands Hôtels", grandHotelsMeta: "~10 km · 20-28 min",
-        fromAirport: "Depuis l'aéroport", airportMeta: "~12 km · 25-30 min",
-        fromPort: "Depuis le port", portMeta: "~10 km · 20-25 min",
-        fromHotel: "Depuis les hôtels", hotelMeta: "~8 km · 18-22 min",
-        fromTourism: "Office du Tourisme", tourismMeta: "~9 km · 20-25 min",
-        fromCenter: "Centre-ville", centerMeta: "~10 km · 22-27 min",
-        bothRoutes: "Voir tout", bothMeta: "Tous les itinéraires",
-        legend: "Légende",
-        legGrandHotels: "Grands Hôtels → Mont Passot",
-        legAirport: "Aéroport → Mont Passot", legPort: "Port → Mont Passot",
-        legHotel: "Hôtels → Mont Passot", legTourism: "Office Tourisme → Mont Passot",
-        legCenter: "Centre-ville → Mont Passot", legSummit: "Mont Passot (329 m)",
-        popupAirport: "Aéroport Fascène", popupPort: "Port d'Andoany (Hell-Ville)",
-        popupSummit: "Mont Passot", popupHotel: "Hôtels Nosy Be",
-        popupTourism: "Office du Tourisme", popupCenter: "Centre-ville Hell-Ville",
-        popupAirportMeta: "Point de départ · 25-30 min",
-        popupPortMeta: "Point de départ · 20-25 min",
-        popupSummitMeta: "Destination · 329 m d'altitude",
-        popupHotelMeta: "Point de départ · 18-22 min",
-        popupTourismMeta: "Point de départ · 20-25 min",
-        popupCenterMeta: "Point de départ · 22-27 min",
-        popupGrandHotels: "Grands Hôtels Nosy Be",
-        popupGrandHotelsMeta: "Point de départ · 20-28 min"
-    },
-    en: {
-        nav_home: "Home", nav_about: "About us", nav_circuits: "Tours",
-        nav_products: "Products", nav_history: "History", nav_contact: "Contact",
-        routes: "Routes", ourRoutes: "Our routes",
-        fromGrandHotels: "Grand Hotels", grandHotelsMeta: "~10 km · 20-28 min",
-        fromAirport: "From the airport", airportMeta: "~12 km · 25-30 min",
-        fromPort: "From the port", portMeta: "~10 km · 20-25 min",
-        fromHotel: "From hotels", hotelMeta: "~8 km · 18-22 min",
-        fromTourism: "Tourism Office", tourismMeta: "~9 km · 20-25 min",
-        fromCenter: "City center", centerMeta: "~10 km · 22-27 min",
-        bothRoutes: "See all", bothMeta: "All routes",
-        legend: "Legend",
-        legGrandHotels: "Grand Hotels → Mount Passot",
-        legAirport: "Airport → Mount Passot", legPort: "Port → Mount Passot",
-        legHotel: "Hotels → Mount Passot", legTourism: "Tourism Office → Mount Passot",
-        legCenter: "City center → Mount Passot", legSummit: "Mount Passot (329 m)",
-        popupAirport: "Fascène Airport", popupPort: "Port of Andoany (Hell-Ville)",
-        popupSummit: "Mount Passot", popupHotel: "Nosy Be Hotels",
-        popupTourism: "Tourism Office", popupCenter: "Hell-Ville City Center",
-        popupAirportMeta: "Starting point · 25-30 min",
-        popupPortMeta: "Starting point · 20-25 min",
-        popupSummitMeta: "Destination · 329 m altitude",
-        popupHotelMeta: "Starting point · 18-22 min",
-        popupTourismMeta: "Starting point · 20-25 min",
-        popupCenterMeta: "Starting point · 22-27 min",
-        popupGrandHotels: "Grand Hotels Nosy Be",
-        popupGrandHotelsMeta: "Starting point · 20-28 min"
-    },
-    pl: {
-        nav_home: "Strona główna", nav_about: "O nas", nav_circuits: "Wycieczki",
-        nav_products: "Produkty", nav_history: "Historia", nav_contact: "Kontakt",
-        routes: "Trasy", ourRoutes: "Nasze trasy",
-        fromGrandHotels: "Wielkie hotele", grandHotelsMeta: "~10 km · 20-28 min",
-        fromAirport: "Z lotniska", airportMeta: "~12 km · 25-30 min",
-        fromPort: "Z portu", portMeta: "~10 km · 20-25 min",
-        fromHotel: "Z hoteli", hotelMeta: "~8 km · 18-22 min",
-        fromTourism: "Biuro turystyczne", tourismMeta: "~9 km · 20-25 min",
-        fromCenter: "Centrum miasta", centerMeta: "~10 km · 22-27 min",
-        bothRoutes: "Pokaż wszystko", bothMeta: "Wszystkie trasy",
-        legend: "Legenda",
-        legGrandHotels: "Wielkie hotele → Mont Passot",
-        legAirport: "Lotnisko → Mont Passot", legPort: "Port → Mont Passot",
-        legHotel: "Hotele → Mont Passot", legTourism: "Biuro turystyczne → Mont Passot",
-        legCenter: "Centrum miasta → Mont Passot", legSummit: "Mont Passot (329 m)",
-        popupAirport: "Lotnisko Fascène", popupPort: "Port Andoany (Hell-Ville)",
-        popupSummit: "Mont Passot", popupHotel: "Hotele Nosy Be",
-        popupTourism: "Biuro turystyczne", popupCenter: "Centrum Hell-Ville",
-        popupAirportMeta: "Punkt startowy · 25-30 min",
-        popupPortMeta: "Punkt startowy · 20-25 min",
-        popupSummitMeta: "Cel · 329 m n.p.m.",
-        popupHotelMeta: "Punkt startowy · 18-22 min",
-        popupTourismMeta: "Punkt startowy · 20-25 min",
-        popupCenterMeta: "Punkt startowy · 22-27 min",
-        popupGrandHotels: "Wielkie hotele Nosy Be",
-        popupGrandHotelsMeta: "Punkt startowy · 20-28 min"
-    },
-    de: {
-        nav_home: "Startseite", nav_about: "Über uns", nav_circuits: "Touren",
-        nav_products: "Produkte", nav_history: "Geschichte", nav_contact: "Kontakt",
-        routes: "Routen", ourRoutes: "Unsere Routen",
-        fromGrandHotels: "Große Hotels", grandHotelsMeta: "~10 km · 20-28 min",
-        fromAirport: "Vom Flughafen", airportMeta: "~12 km · 25-30 min",
-        fromPort: "Vom Hafen", portMeta: "~10 km · 20-25 min",
-        fromHotel: "Von Hotels", hotelMeta: "~8 km · 18-22 min",
-        fromTourism: "Touristeninfo", tourismMeta: "~9 km · 20-25 min",
-        fromCenter: "Stadtzentrum", centerMeta: "~10 km · 22-27 min",
-        bothRoutes: "Alle anzeigen", bothMeta: "Alle Routen",
-        legend: "Legende",
-        legGrandHotels: "Große Hotels → Mont Passot",
-        legAirport: "Flughafen → Mont Passot", legPort: "Hafen → Mont Passot",
-        legHotel: "Hotels → Mont Passot", legTourism: "Touristeninfo → Mont Passot",
-        legCenter: "Stadtzentrum → Mont Passot", legSummit: "Mont Passot (329 m)",
-        popupAirport: "Flughafen Fascène", popupPort: "Hafen Andoany (Hell-Ville)",
-        popupSummit: "Mont Passot", popupHotel: "Hotels Nosy Be",
-        popupTourism: "Touristeninformation", popupCenter: "Stadtzentrum Hell-Ville",
-        popupAirportMeta: "Startpunkt · 25-30 min",
-        popupPortMeta: "Startpunkt · 20-25 min",
-        popupSummitMeta: "Ziel · 329 m Höhe",
-        popupHotelMeta: "Startpunkt · 18-22 min",
-        popupTourismMeta: "Startpunkt · 20-25 min",
-        popupCenterMeta: "Startpunkt · 22-27 min",
-        popupGrandHotels: "Große Hotels Nosy Be",
-        popupGrandHotelsMeta: "Startpunkt · 20-28 min"
-    },
-    it: {
-        nav_home: "Home", nav_about: "Chi siamo", nav_circuits: "Circuiti",
-        nav_products: "Prodotti", nav_history: "Storia", nav_contact: "Contatti",
-        routes: "Percorsi", ourRoutes: "I nostri percorsi",
-        fromGrandHotels: "Grandi Hotel", grandHotelsMeta: "~10 km · 20-28 min",
-        fromAirport: "Dall'aeroporto", airportMeta: "~12 km · 25-30 min",
-        fromPort: "Dal porto", portMeta: "~10 km · 20-25 min",
-        fromHotel: "Dagli hotel", hotelMeta: "~8 km · 18-22 min",
-        fromTourism: "Ufficio turistico", tourismMeta: "~9 km · 20-25 min",
-        fromCenter: "Centro città", centerMeta: "~10 km · 22-27 min",
-        bothRoutes: "Vedi tutto", bothMeta: "Tutti i percorsi",
-        legend: "Legenda",
-        legGrandHotels: "Grandi Hotel → Mont Passot",
-        legAirport: "Aeroporto → Mont Passot", legPort: "Porto → Mont Passot",
-        legHotel: "Hotel → Mont Passot", legTourism: "Ufficio turistico → Mont Passot",
-        legCenter: "Centro città → Mont Passot", legSummit: "Mont Passot (329 m)",
-        popupAirport: "Aeroporto Fascène", popupPort: "Porto di Andoany (Hell-Ville)",
-        popupSummit: "Mont Passot", popupHotel: "Hotel Nosy Be",
-        popupTourism: "Ufficio turistico", popupCenter: "Centro Hell-Ville",
-        popupAirportMeta: "Punto di partenza · 25-30 min",
-        popupPortMeta: "Punto di partenza · 20-25 min",
-        popupSummitMeta: "Destinazione · 329 m altitudine",
-        popupHotelMeta: "Punto di partenza · 18-22 min",
-        popupTourismMeta: "Punto di partenza · 20-25 min",
-        popupCenterMeta: "Punto di partenza · 22-27 min",
-        popupGrandHotels: "Grandi Hotel Nosy Be",
-        popupGrandHotelsMeta: "Punto di partenza · 20-28 min"
-    }
-};
+const translations = @json($translations);
 
 let currentLang = localStorage.getItem('nosybe-lang') || 'fr';
 

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\PageTexts;
 use Illuminate\Contracts\View\View;
 
 /**
@@ -23,13 +24,27 @@ class PageController extends Controller
 
     public function home(): View
     {
-        return view(self::PAGES['index']);
+        return $this->render(self::PAGES['index']);
     }
 
     public function show(string $page): View
     {
         abort_unless(isset(self::PAGES[$page]), 404);
 
-        return view(self::PAGES[$page]);
+        return $this->render(self::PAGES[$page]);
+    }
+
+    /**
+     * La page avec ses textes : $t('clé') pour le HTML, $translations pour son menu des langues.
+     * Les textes d'une page sont rangés sous le nom de son fichier en minuscules (config/page_texts/accueil.php...).
+     */
+    private function render(string $file): View
+    {
+        $texts = PageTexts::forPage(strtolower($file));
+
+        return view($file, [
+            't' => $texts->html(...),
+            'translations' => $texts->dictionary(),
+        ]);
     }
 }

@@ -9,3 +9,6 @@
 /.github export-ignore
 CHANGELOG.md export-ignore
 .styleci.yml export-ignore
+
+# Copies exactes des pages d'origine (tests du design) : fins de ligne conservées telles quelles
+tests/Fixtures/original-pages/** -text

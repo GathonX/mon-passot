@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Circuits touristiques du Mont Passot — Nosy Be, Madagascar. Randonnées, lacs sacrés et nature préservée.">
+<title>Circuits Touristiques — Mont Passot, Nosy Be</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Font Awesome pour les icônes des circuits -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="Css/Circuits.css">
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+    <div class="loader-logo" id="loaderLogo"></div>
+    <div class="loader-bar"></div>
+    <div class="loader-sub">Initialisation</div>
+</div>
+
+<!-- CURSEUR -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- GRAIN -->
+<div class="grain"></div>
+
+<!-- SCROLL PROGRESS -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- BOUTON RETOUR -->
+<button class="back-hand-btn" id="backHandBtn" data-cursor aria-label="Retour en haut">
+    <span class="arrow-combo"><span>↑</span><span>↑</span><span>↑</span></span>
+</button>
+
+<!-- HEADER -->
+<header class="header" id="header">
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="logo" data-cursor>
+            <img src="Follio/Logo/MPassot.jfif" alt="Logo Mont Passot" class="logo-img">
+        </a>
+        <ul class="nav-links">
+            <li><a href="Accueil.html" data-i18n="nav_home">Accueil</a></li>
+            <li><a href="Nous.html" data-i18n="nav_about">Qui sommes-nous</a></li>
+            <li><a href="Circuits.html" class="active" data-i18n="nav_circuits">Circuits</a></li>
+            <li><a href="Produits.html" data-i18n="nav_products">Produits</a></li>
+            <li><a href="Capitaine.html" data-i18n="nav_history">Histoire</a></li>
+            <li><a href="Contact.html" data-i18n="nav_contact">Contact</a></li>
+        </ul>
+        
+        <!-- SÉLECTEUR DE LANGUE (MENU DÉROULANT) -->
+        <div class="lang-dropdown" id="langDropdown">
+            <button class="lang-dropdown-btn" id="langDropdownBtn" data-cursor>
+                <img id="currentFlagImg" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'><rect width='3' height='2' fill='%23fff'/><rect width='1' height='2' fill='%230055A4'/><rect x='2' width='1' height='2' fill='%23EF4135'/></svg>" alt="FR" class="current-flag">
+                <span class="current-lang-text" id="currentLangText">FR</span>
+                <span class="arrow-down">▼</span>
+            </button>
+            <div class="lang-dropdown-menu" id="langDropdownMenu">
+                <button class="lang-option active" data-lang="fr" data-cursor>
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'><rect width='3' height='2' fill='%23fff'/><rect width='1' height='2' fill='%230055A4'/><rect x='2' width='1' height='2' fill='%23EF4135'/></svg>" alt="FR" class="flag-icon">
+                    Français
+                </button>
+                <button class="lang-option" data-lang="en" data-cursor>
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'><clipPath id='t'><path d='M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z'/></clipPath><path d='M0,0 v30 h60 v-30 z' fill='%2300247d'/><path d='M0,0 L60,30 M60,0 L0,30' stroke='%23fff' stroke-width='6'/><path d='M0,0 L60,30 M60,0 L0,30' clip-path='url(%23t)' stroke='%23cf142b' stroke-width='4'/><path d='M30,0 v30 M0,15 h60' stroke='%23fff' stroke-width='10'/><path d='M30,0 v30 M0,15 h60' stroke='%23cf142b' stroke-width='6'/></svg>" alt="EN" class="flag-icon">
+                    English
+                </button>
+                <button class="lang-option" data-lang="pl" data-cursor>
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'><rect width='3' height='1' fill='%23fff'/><rect y='1' width='3' height='1' fill='%23DC143C'/></svg>" alt="PL" class="flag-icon">
+                    Polski
+                </button>
+                <button class="lang-option" data-lang="it" data-cursor>
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'><rect width='3' height='2' fill='%23fff'/><rect width='1' height='2' fill='%23009246'/><rect x='2' width='1' height='2' fill='%23CE2B37'/></svg>" alt="IT" class="flag-icon">
+                    Italiano
+                </button>
+                <button class="lang-option" data-lang="de" data-cursor>
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'><rect width='3' height='0.66' fill='%23000'/><rect y='0.66' width='3' height='0.66' fill='%23DD0000'/><rect y='1.33' width='3' height='0.67' fill='%23FFCE00'/></svg>" alt="DE" class="flag-icon">
+                    Deutsch
+                </button>
+            </div>
+        </div>
+
+        <a href="Circuits.html" class="nav-button" data-cursor data-magnetic>
+            <span class="new-tag">NEW</span> ACTIVITÉS & VISITES
+        </a>
+        <button class="menu-toggle" id="menuToggle">☰</button>
+    </nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero-circuits">
+    <div class="hero-circuits-content">
+        <div class="section-label" style="justify-content:center;" data-i18n="circuits_hero_label">Découvrir à pied</div>
+        <h1><span data-i18n="circuits_hero_title1">Circuits</span><br><span class="italic" data-i18n="circuits_hero_title2">Touristiques.</span></h1>
+        <p data-i18n="circuits_hero_text">Explorez les sentiers du Mont Passot, entre lacs sacrés, forêts luxuriantes et vues imprenables sur Nosy Be.</p>
+    </div>
+</section>
+
+<!-- CIRCUITS -->
+<section class="circuits-section">
+    <div class="container">
+        <div class="circuits-container">
+
+            <!-- Circuit Antsamanavaka -->
+            <div class="circuit-card reveal" id="antsamanavaka-card">
+                <div class="circuit-header" data-cursor>
+                    <div class="circuit-header-text">
+                        <h2><i class="fas fa-mountain"></i> <span data-i18n="circuit1_title">Circuit Antsamanavaka</span></h2>
+                        <p data-i18n="circuit1_sub">Une aventure à travers les paysages volcaniques et la faune endémique de Nosy Be</p>
+                    </div>
+                    <div class="circuit-toggle"><i class="fas fa-chevron-down"></i></div>
+                </div>
+                <div class="circuit-details">
+                    <div class="circuit-details-inner">
+                        <div class="circuit-info">
+                            <h3 data-i18n="circuit_details">Détails du circuit</h3>
+                            <p data-i18n="circuit1_desc">Antsamanavaka est un site d'une beauté exceptionnelle, offrant une vue panoramique sur l'île de Nosy Be. C'est un endroit idéal pour les amoureux de la nature et les photographes, avec ses paysages volcaniques et sa faune endémique. Une randonnée à travers des sentiers boisés vous emmène à des points de vue inégalés.</p>
+                            <ul>
+                                <li><i class="fas fa-ruler-combined"></i> <span data-i18n="circuit1_li1">Distance : 4 km</span></li>
+                                <li><i class="fas fa-clock"></i> <span data-i18n="circuit1_li2">Durée : 2h à 2h30 de visite</span></li>
+                                <li><i class="fas fa-binoculars"></i> <span data-i18n="circuit1_li3">Vue surplombante de l'ouest de l'archipel</span></li>
+                                <li><i class="fas fa-seedling"></i> <span data-i18n="circuit1_li4">Allée des tecks et ses cultures locales</span></li>
+                                <li><i class="fas fa-dove"></i> <span data-i18n="circuit1_li5">Observation de la faune endémique</span></li>
+                                <li><i class="fas fa-ticket-alt"></i> <span data-i18n="circuit1_li6">Guide obligatoire</span></li>
+                                <li><i class="fas fa-ticket-alt"></i> <span data-i18n="circuit1_li7">Tarif : 40 000 Ar / Pax</span></li>
+                            </ul>
+                        </div>
+                        <div class="circuit-gallery">
+                            <div class="slides-container">
+                                <div class="slide active" style="background-image: url('./Follio/Img/Circuits/Crocodile.jpg');">
+                                    <div class="slide-caption" data-i18n="circuit1_cap1">Vue panoramique depuis Antsamanavaka</div>
+                                </div>
+                                <div class="slide" style="background-image: url('./Follio/Img/Circuits/Traditionnel.jpg');">
+                                    <div class="slide-caption" data-i18n="circuit1_cap2">Sentier de randonnée à travers la végétation</div>
+                                </div>
+                                <div class="slide" style="background-image: url('./Follio/Img/Circuits/Vanille.jpg');">
+                                    <div class="slide-caption" data-i18n="circuit1_cap3">Orchidées en fleur le long du parcours</div>
+                                </div>
+                            </div>
+                            <div class="carousel-controls">
+                                <button class="carousel-btn prev-btn" data-cursor><i class="fas fa-chevron-left"></i></button>
+                                <button class="carousel-btn next-btn" data-cursor><i class="fas fa-chevron-right"></i></button>
+                            </div>
+                            <div class="carousel-dots">
+                                <div class="dot active"></div>
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Circuit Antsidihy -->
+            <div class="circuit-card reveal" id="antsidihy-card">
+                <div class="circuit-header" data-cursor>
+                    <div class="circuit-header-text">
+                        <h2><i class="fas fa-history"></i> <span data-i18n="circuit2_title">Circuit Antsidihy</span></h2>
+                        <p data-i18n="circuit2_sub">Un voyage dans le temps à travers l'histoire et la culture de Nosy Be</p>
+                    </div>
+                    <div class="circuit-toggle"><i class="fas fa-chevron-down"></i></div>
+                </div>
+                <div class="circuit-details">
+                    <div class="circuit-details-inner">
+                        <div class="circuit-info">
+                            <h3 data-i18n="circuit_details">Détails du circuit</h3>
+                            <p data-i18n="circuit2_desc">Antsidihy est un site historique et culturel riche, où vous pouvez explorer l'ancienne ville fortifiée, découvrir des vestiges du passé et en apprendre davantage sur l'histoire de Nosy Be. Les visites guidées vous plongeront dans un voyage dans le temps, tout en vous offrant une vue imprenable sur la mer et les îles voisines.</p>
+                            <ul>
+                                <li><i class="fas fa-ruler-combined"></i> <span data-i18n="circuit2_li1">Distance : 5 km</span></li>
+                                <li><i class="fas fa-clock"></i> <span data-i18n="circuit2_li2">Durée : 3h à 4h de visite</span></li>
+                                <li><i class="fas fa-water"></i> <span data-i18n="circuit2_li3">Le lac sacré Antsidihy : paysage, biodiversité et histoire</span></li>
+                                <li><i class="fas fa-dove"></i> <span data-i18n="circuit2_li4">Observation d'oiseaux</span></li>
+                                <li><i class="fas fa-waterfall"></i> <span data-i18n="circuit2_li5">Passage à la cascade sacrée</span></li>
+                                <li><i class="fas fa-archway"></i> <span data-i18n="circuit2_li6">Passage sur le pont suspendu</span></li>
+                                <li><i class="fas fa-ticket-alt"></i> <span data-i18n="circuit2_li7">Guide obligatoire</span></li>
+                                <li><i class="fas fa-ticket-alt"></i> <span data-i18n="circuit2_li8">Tarif : 40 000 Ar / Pax</span></li>
+                            </ul>
+                        </div>
+                        <div class="circuit-gallery">
+                            <div class="slides-container">
+                                <div class="slide active" style="background-image: url('./Follio/Img/Circuits/Vue\ Antsidihy.jpg');">
+                                    <div class="slide-caption" data-i18n="circuit2_cap1">Le lac sacré d'Antsidihy</div>
+                                </div>
+                                <div class="slide" style="background-image: url('./Follio/Img/Circuits/Pont\ Atsidihy.jpg');">
+                                    <div class="slide-caption" data-i18n="circuit2_cap2">Vestiges historiques de la région</div>
+                                </div>
+                                <div class="slide" style="background-image: url('./Follio/Img/Circuits/Cascade\ hero.jpg');">
+                                    <div class="slide-caption" data-i18n="circuit2_cap3">Cascade sacrée d'Antsidihy</div>
+                                </div>
+                            </div>
+                            <div class="carousel-controls">
+                                <button class="carousel-btn prev-btn" data-cursor><i class="fas fa-chevron-left"></i></button>
+                                <button class="carousel-btn next-btn" data-cursor><i class="fas fa-chevron-right"></i></button>
+                            </div>
+                            <div class="carousel-dots">
+                                <div class="dot active"></div>
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Circuit Amparihibe -->
+            <div class="circuit-card reveal" id="amparihibe-card">
+                <div class="circuit-header" data-cursor>
+                    <div class="circuit-header-text">
+                        <h2><i class="fas fa-tree"></i> <span data-i18n="circuit3_title">Circuit Amparihibe</span></h2>
+                        <p data-i18n="circuit3_sub">Une immersion dans la nature préservée et la culture Sakalava</p>
+                    </div>
+                    <div class="circuit-toggle"><i class="fas fa-chevron-down"></i></div>
+                </div>
+                <div class="circuit-details">
+                    <div class="circuit-details-inner">
+                        <div class="circuit-info">
+                            <h3 data-i18n="circuit_details">Détails du circuit</h3>
+                            <p data-i18n="circuit3_desc">Amparihibe est un lieu tranquille offrant un cadre unique pour les visiteurs à la recherche de sérénité. En plus de ses paysages splendides, Amparihibe abrite des sites naturels exceptionnels et est parfait pour les randonnées en pleine nature. Vous pouvez y découvrir une végétation luxuriante, tout en vous relaxant dans une atmosphère paisible.</p>
+                            <ul>
+                                <li><i class="fas fa-ruler-combined"></i> <span data-i18n="circuit3_li1">Distance : 5 km</span></li>
+                                <li><i class="fas fa-clock"></i> <span data-i18n="circuit3_li2">Durée : 4h à 5h de visite</span></li>
+                                <li><i class="fas fa-tree"></i> <span data-i18n="circuit3_li3">Allée de teck et ses utilisations locales</span></li>
+                                <li><i class="fas fa-leaf"></i> <span data-i18n="circuit3_li4">Les plantes médicinales de Mont Passot</span></li>
+                                <li><i class="fas fa-water"></i> <span data-i18n="circuit3_li5">Le lac sacré : paysage, histoire, geste écologique</span></li>
+                                <li><i class="fas fa-home"></i> <span data-i18n="circuit3_li6">Découverte des vestiges royaux Sakalava</span></li>
+                                <li><i class="fas fa-ticket-alt"></i> <span data-i18n="circuit3_li7">Guide obligatoire</span></li>
+                                <li><i class="fas fa-ticket-alt"></i> <span data-i18n="circuit3_li8">Tarif : 40 000 Ar / Pax</span></li>
+                            </ul>
+                        </div>
+                        <div class="circuit-gallery">
+                            <div class="slides-container">
+                                <div class="slide active" style="background-image: url('./Follio/Img/Circuits/Amparihibe.jpg');">
+                                    <div class="slide-caption" data-i18n="circuit3_cap1">Paysage typique d'Amparihibe</div>
+                                </div>
+                                <div class="slide" style="background-image: url('./Follio/Img/Circuits/Amparihibe\ espece.jpg');">
+                                    <div class="slide-caption" data-i18n="circuit3_cap2">Forêt de teck dans la région</div>
+                                </div>
+                                <div class="slide" style="background-image: url('./Follio/Img/Circuits/Visite.jpg');">
+                                    <div class="slide-caption" data-i18n="circuit3_cap3">Plantes médicinales locales</div>
+                                </div>
+                            </div>
+                            <div class="carousel-controls">
+                                <button class="carousel-btn prev-btn" data-cursor><i class="fas fa-chevron-left"></i></button>
+                                <button class="carousel-btn next-btn" data-cursor><i class="fas fa-chevron-right"></i></button>
+                            </div>
+                            <div class="carousel-dots">
+                                <div class="dot active"></div>
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-logo">
+                    <img src="Follio/Logo/MPassot.jfif" alt="Logo Mont Passot" class="footer-logo-img">
+                </div>
+                <p class="footer-description" data-i18n="footer_desc">
+                    Mont Passot — Site naturel et panoramique de Nosy Be, Madagascar. Panorama exceptionnel sur l'océan Indien et les lacs volcaniques.
+                </p>
+                <div class="footer-social">
+                    <a href="https://web.facebook.com/profile.php?id=100090406984299" target="_blank" data-cursor aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/montpassot12/" target="_blank" data-cursor aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 data-i18n="footer_nav">Navigation</h4>
+                <ul>
+                    <li><a href="Accueil.html" data-cursor data-i18n="footer_nav1">Découvrir</a></li>
+                    <li><a href="Capitaine.html" data-cursor data-i18n="footer_nav2">Histoire</a></li>
+                    <li><a href="Circuits.html" data-cursor data-i18n="footer_nav4">Activités</a></li>
+                    <li><a href="Produits.html" data-cursor data-i18n="footer_nav5">Départements</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 data-i18n="footer_see">Nos circuits</h4>
+                <ul>
+                    <li><a href="#antsamanavaka-card" data-cursor data-i18n="circuit1_title">Circuit Antsamanavaka</a></li>
+                    <li><a href="#antsidihy-card" data-cursor data-i18n="circuit2_title">Circuit Antsidihy</a></li>
+                    <li><a href="#amparihibe-card" data-cursor data-i18n="circuit3_title">Circuit Amparihibe</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 data-i18n="footer_contact">Contact</h4>
+                <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i> <span data-i18n="footer_contact_loc">Nosy Be, Madagascar</span></div>
+                <div class="footer-contact-item"><i class="fas fa-phone"></i> <a href="tel:+261 32 03 316 56">+261 32 03 316 56</a></div>
+                <div class="footer-contact-item"><i class="fas fa-envelope"></i> <a href="mailto:montpassot@gmail.com">montpassot@gmail.com</a></div>
+            </div>
+        </div>
+        <div class="footer-logos">
+            <h4 data-i18n="footer_partners">Nos partenaires</h4>
+            <div class="footer-logos-grid">
+                <img src="Follio/Logo/Commune.jpg" alt="Logo partenaire 1">
+                <img src="Follio/Logo/ORTNB.png" alt="Logo partenaire 2">
+                <img src="Follio/Logo/CLBA.jfif" alt="Logo partenaire 3">
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2023 Mont Passot — Nosy Be, Madagascar Fait Avec Afy Center</span>
+            <span>Madagascar • Indian Ocean</span>
+        </div>
+    </div>
+</footer>
+
+<script>
+/* =========================================================
+   TRADUCTION MULTILINGUE
+========================================================= */
+const translations = {
+    fr: {
+        nav_home: "Accueil",
+        nav_about: "Qui sommes-nous",
+        nav_circuits: "Circuits",
+        nav_products: "Produits",
+        nav_history: "Histoire",
+        nav_contact: "Contact",
+        circuits_hero_label: "Découvrir à pied",
+        circuits_hero_title1: "Circuits",
+        circuits_hero_title2: "Touristiques.",
+        circuits_hero_text: "Explorez les sentiers du Mont Passot, entre lacs sacrés, forêts luxuriantes et vues imprenables sur Nosy Be.",
+        circuit_details: "Détails du circuit",
+        circuit1_title: "Circuit Antsamanavaka",
+        circuit1_sub: "Une aventure à travers les paysages volcaniques et la faune endémique de Nosy Be",
+        circuit1_desc: "Antsamanavaka est un site d'une beauté exceptionnelle, offrant une vue panoramique sur l'île de Nosy Be. C'est un endroit idéal pour les amoureux de la nature et les photographes, avec ses paysages volcaniques et sa faune endémique. Une randonnée à travers des sentiers boisés vous emmène à des points de vue inégalés.",
+        circuit1_li1: "Distance : 4 km",
+        circuit1_li2: "Durée : 2h à 2h30 de visite",
+        circuit1_li3: "Vue surplombante de l'ouest de l'archipel",
+        circuit1_li4: "Allée des tecks et ses cultures locales",
+        circuit1_li5: "Observation de la faune endémique",
+        circuit1_li6: "Guide obligatoire",
+        circuit1_li7: "Tarif : 40 000 Ar / Pax",
+        circuit1_cap1: "Vue panoramique depuis Antsamanavaka",
+        circuit1_cap2: "Sentier de randonnée à travers la végétation",
+        circuit1_cap3: "Orchidées en fleur le long du parcours",
+        circuit2_title: "Circuit Antsidihy",
+        circuit2_sub: "Un voyage dans le temps à travers l'histoire et la culture de Nosy Be",
+        circuit2_desc: "Antsidihy est un site historique et culturel riche, où vous pouvez explorer l'ancienne ville fortifiée, découvrir des vestiges du passé et en apprendre davantage sur l'histoire de Nosy Be. Les visites guidées vous plongeront dans un voyage dans le temps, tout en vous offrant une vue imprenable sur la mer et les îles voisines.",
+        circuit2_li1: "Distance : 5 km",
+        circuit2_li2: "Durée : 3h à 4h de visite",
+        circuit2_li3: "Le lac sacré Antsidihy : paysage, biodiversité et histoire",
+        circuit2_li4: "Observation d'oiseaux",
+        circuit2_li5: "Passage à la cascade sacrée",
+        circuit2_li6: "Passage sur le pont suspendu",
+        circuit2_li7: "Guide obligatoire",
+        circuit2_li8: "Tarif : 40 000 Ar / Pax",
+        circuit2_cap1: "Le lac sacré d'Antsidihy",
+        circuit2_cap2: "Vestiges historiques de la région",
+        circuit2_cap3: "Cascade sacrée d'Antsidihy",
+        circuit3_title: "Circuit Amparihibe",
+        circuit3_sub: "Une immersion dans la nature préservée et la culture Sakalava",
+        circuit3_desc: "Amparihibe est un lieu tranquille offrant un cadre unique pour les visiteurs à la recherche de sérénité. En plus de ses paysages splendides, Amparihibe abrite des sites naturels exceptionnels et est parfait pour les randonnées en pleine nature. Vous pouvez y découvrir une végétation luxuriante, tout en vous relaxant dans une atmosphère paisible.",
+        circuit3_li1: "Distance : 5 km",
+        circuit3_li2: "Durée : 4h à 5h de visite",
+        circuit3_li3: "Allée de teck et ses utilisations locales",
+        circuit3_li4: "Les plantes médicinales de Mont Passot",
+        circuit3_li5: "Le lac sacré : paysage, histoire, geste écologique",
+        circuit3_li6: "Découverte des vestiges royaux Sakalava",
+        circuit3_li7: "Guide obligatoire",
+        circuit3_li8: "Tarif : 40 000 Ar / Pax",
+        circuit3_cap1: "Paysage typique d'Amparihibe",
+        circuit3_cap2: "Forêt de teck dans la région",
+        circuit3_cap3: "Plantes médicinales locales",
+        footer_desc: "Mont Passot — Site naturel et panoramique de Nosy Be, Madagascar. Panorama exceptionnel sur l'océan Indien et les lacs volcaniques.",
+        footer_nav: "Navigation",
+        footer_nav1: "Découvrir",
+        footer_nav2: "Histoire",
+        footer_nav3: "Galerie",
+        footer_nav4: "Circuits",
+        footer_nav5: "Activités",
+        footer_see: "Nos circuits",
+        footer_contact: "Contact",
+        footer_contact_loc: "Nosy Be, Madagascar",
+        footer_partners: "Nos partenaires"
+    },
+    en: {
+        nav_home: "Home",
+        nav_about: "About us",
+        nav_circuits: "Tours",
+        nav_products: "Products",
+        nav_history: "History",
+        nav_contact: "Contact",
+        circuits_hero_label: "Explore on foot",
+        circuits_hero_title1: "Tourist",
+        circuits_hero_title2: "Circuits.",
+        circuits_hero_text: "Explore the trails of Mount Passot, between sacred lakes, lush forests and breathtaking views over Nosy Be.",
+        circuit_details: "Circuit details",
+        circuit1_title: "Antsamanavaka Circuit",
+        circuit1_sub: "An adventure through the volcanic landscapes and endemic fauna of Nosy Be",
+        circuit1_desc: "Antsamanavaka is a site of exceptional beauty, offering a panoramic view over the island of Nosy Be. It is an ideal place for nature lovers and photographers, with its volcanic landscapes and endemic fauna. A hike through wooded trails takes you to unmatched viewpoints.",
+        circuit1_li1: "Distance: 4 km",
+        circuit1_li2: "Duration: 2h to 2h30 visit",
+        circuit1_li3: "Overhanging view of the western archipelago",
+        circuit1_li4: "Teak alley and local crops",
+        circuit1_li5: "Observation of endemic fauna",
+        circuit1_li6: "Guide mandatory",
+        circuit1_li7: "Price: 40,000 Ar / Pax",
+        circuit1_cap1: "Panoramic view from Antsamanavaka",
+        circuit1_cap2: "Hiking trail through the vegetation",
+        circuit1_cap3: "Orchids in bloom along the route",
+        circuit2_title: "Antsidihy Circuit",
+        circuit2_sub: "A journey through time through the history and culture of Nosy Be",
+        circuit2_desc: "Antsidihy is a rich historical and cultural site, where you can explore the ancient fortified city, discover vestiges of the past and learn more about the history of Nosy Be. Guided tours will immerse you in a journey through time, while offering a breathtaking view of the sea and neighboring islands.",
+        circuit2_li1: "Distance: 5 km",
+        circuit2_li2: "Duration: 3h to 4h visit",
+        circuit2_li3: "The sacred lake Antsidihy: landscape, biodiversity and history",
+        circuit2_li4: "Bird watching",
+        circuit2_li5: "Visit to the sacred waterfall",
+        circuit2_li6: "Crossing the suspended bridge",
+        circuit2_li7: "Guide mandatory",
+        circuit2_li8: "Price: 40,000 Ar / Pax",
+        circuit2_cap1: "The sacred lake of Antsidihy",
+        circuit2_cap2: "Historical remains of the region",
+        circuit2_cap3: "Sacred waterfall of Antsidihy",
+        circuit3_title: "Amparihibe Circuit",
+        circuit3_sub: "An immersion in preserved nature and Sakalava culture",
+        circuit3_desc: "Amparihibe is a quiet place offering a unique setting for visitors seeking serenity. In addition to its splendid landscapes, Amparihibe is home to exceptional natural sites and is perfect for nature hikes. You can discover lush vegetation while relaxing in a peaceful atmosphere.",
+        circuit3_li1: "Distance: 5 km",
+        circuit3_li2: "Duration: 4h to 5h visit",
+        circuit3_li3: "Teak alley and its local uses",
+        circuit3_li4: "The medicinal plants of Mount Passot",
+        circuit3_li5: "The sacred lake: landscape, history, ecological gesture",
+        circuit3_li6: "Discovery of Sakalava royal remains",
+        circuit3_li7: "Guide mandatory",
+        circuit3_li8: "Price: 40,000 Ar / Pax",
+        circuit3_cap1: "Typical landscape of Amparihibe",
+        circuit3_cap2: "Teak forest in the region",
+        circuit3_cap3: "Local medicinal plants",
+        footer_desc: "Mount Passot — Natural and panoramic site of Nosy Be, Madagascar. Exceptional panorama over the Indian Ocean and volcanic lakes.",
+        footer_nav: "Navigation",
+        footer_nav1: "Discover",
+        footer_nav2: "History",
+        footer_nav3: "Gallery",
+        footer_nav4: "Tours",
+        footer_nav5: "Activities",
+        footer_see: "Our circuits",
+        footer_contact: "Contact",
+        footer_contact_loc: "Nosy Be, Madagascar",
+        footer_partners: "Our partners"
+    },
+    pl: {
+        nav_home: "Strona główna",
+        nav_about: "O nas",
+        nav_circuits: "Wycieczki",
+        nav_products: "Produkty",
+        nav_history: "Historia",
+        nav_contact: "Kontakt",
+        circuits_hero_label: "Odkrywaj pieszo",
+        circuits_hero_title1: "Trasy",
+        circuits_hero_title2: "Turystyczne.",
+        circuits_hero_text: "Przemierzaj szlaki Mont Passot, między świętymi jeziorami, bujnymi lasami i zapierającymi dech widokami na Nosy Be.",
+        circuit_details: "Szczegóły trasy",
+        circuit1_title: "Trasa Antsamanavaka",
+        circuit1_sub: "Przygoda przez wulkaniczne krajobrazy i endemiczną faunę Nosy Be",
+        circuit1_desc: "Antsamanavaka to miejsce o wyjątkowej urodzie, oferujące panoramiczny widok na wyspę Nosy Be. To idealne miejsce dla miłośników natury i fotografów, z wulkanicznymi krajobrazami i endemiczną fauną. Wędrówka leśnymi ścieżkami prowadzi do niezrównanych punktów widokowych.",
+        circuit1_li1: "Dystans: 4 km",
+        circuit1_li2: "Czas trwania: 2h do 2h30 zwiedzania",
+        circuit1_li3: "Widok z góry na zachodni archipelag",
+        circuit1_li4: "Aleja teakowa i lokalne uprawy",
+        circuit1_li5: "Obserwacja endemicznej fauny",
+        circuit1_li6: "Przewodnik obowiązkowy",
+        circuit1_li7: "Cena: 40 000 Ar / osoba",
+        circuit1_cap1: "Panoramiczny widok z Antsamanavaka",
+        circuit1_cap2: "Szlak turystyczny przez roślinność",
+        circuit1_cap3: "Kwitnące orchidee na trasie",
+        circuit2_title: "Trasa Antsidihy",
+        circuit2_sub: "Podróż w czasie przez historię i kulturę Nosy Be",
+        circuit2_desc: "Antsidihy to bogate miejsce historyczne i kulturowe, gdzie można zwiedzić starożytne ufortyfikowane miasto, odkryć ślady przeszłości i dowiedzieć się więcej o historii Nosy Be. Wycieczki z przewodnikiem zanurzą Cię w podróży w czasie, oferując jednocześnie zapierający dech widok na morze i sąsiednie wyspy.",
+        circuit2_li1: "Dystans: 5 km",
+        circuit2_li2: "Czas trwania: 3h do 4h zwiedzania",
+        circuit2_li3: "Święte jezioro Antsidihy: krajobraz, bioróżnorodność i historia",
+        circuit2_li4: "Obserwacja ptaków",
+        circuit2_li5: "Wizyta przy świętym wodospadzie",
+        circuit2_li6: "Przejście przez most wiszący",
+        circuit2_li7: "Przewodnik obowiązkowy",
+        circuit2_li8: "Cena: 40 000 Ar / osoba",
+        circuit2_cap1: "Święte jezioro Antsidihy",
+        circuit2_cap2: "Historyczne pozostałości regionu",
+        circuit2_cap3: "Święty wodospad Antsidihy",
+        circuit3_title: "Trasa Amparihibe",
+        circuit3_sub: "Zanurzenie w chronionej przyrodzie i kulturze Sakalava",
+        circuit3_desc: "Amparihibe to spokojne miejsce oferujące wyjątkową scenerię dla odwiedzających szukających ciszy. Oprócz wspaniałych krajobrazów Amparihibe kryje wyjątkowe miejsca przyrodnicze i jest idealne na wędrówki. Można tu odkryć bujną roślinność, relaksując się w spokojnej atmosferze.",
+        circuit3_li1: "Dystans: 5 km",
+        circuit3_li2: "Czas trwania: 4h do 5h zwiedzania",
+        circuit3_li3: "Aleja teakowa i jej lokalne zastosowania",
+        circuit3_li4: "Rośliny lecznicze Mont Passot",
+        circuit3_li5: "Święte jezioro: krajobraz, historia, gest ekologiczny",
+        circuit3_li6: "Odkrycie królewskich pozostałości Sakalava",
+        circuit3_li7: "Przewodnik obowiązkowy",
+        circuit3_li8: "Cena: 40 000 Ar / osoba",
+        circuit3_cap1: "Typowy krajobraz Amparihibe",
+        circuit3_cap2: "Las teakowy w regionie",
+        circuit3_cap3: "Lokalne rośliny lecznicze",
+        footer_desc: "Mont Passot — Naturalne i panoramiczne miejsce Nosy Be, Madagaskar. Wyjątkowa panorama Oceanu Indyjskiego i jezior wulkanicznych.",
+        footer_nav: "Nawigacja",
+        footer_nav1: "Odkryj",
+        footer_nav2: "Historia",
+        footer_nav3: "Galeria",
+        footer_nav4: "Wycieczki",
+        footer_nav5: "Atrakcje",
+        footer_see: "Nasze trasy",
+        footer_contact: "Kontakt",
+        footer_contact_loc: "Nosy Be, Madagaskar",
+        footer_partners: "Nasi partnerzy"
+    },
+    it: {
+        nav_home: "Home",
+        nav_about: "Chi siamo",
+        nav_circuits: "Circuiti",
+        nav_products: "Prodotti",
+        nav_history: "Storia",
+        nav_contact: "Contatti",
+        circuits_hero_label: "Scopri a piedi",
+        circuits_hero_title1: "Circuiti",
+        circuits_hero_title2: "Turistici.",
+        circuits_hero_text: "Esplora i sentieri del Monte Passot, tra laghi sacri, foreste lussureggianti e viste mozzafiato su Nosy Be.",
+        circuit_details: "Dettagli del circuito",
+        circuit1_title: "Circuito Antsamanavaka",
+        circuit1_sub: "Un'avventura attraverso i paesaggi vulcanici e la fauna endemica di Nosy Be",
+        circuit1_desc: "Antsamanavaka è un sito di bellezza eccezionale, che offre una vista panoramica sull'isola di Nosy Be. È un luogo ideale per gli amanti della natura e i fotografi, con i suoi paesaggi vulcanici e la fauna endemica. Un'escursione attraverso sentieri boscosi ti porta a punti panoramici senza pari.",
+        circuit1_li1: "Distanza: 4 km",
+        circuit1_li2: "Durata: 2h a 2h30 di visita",
+        circuit1_li3: "Vista dominante sull'arcipelago occidentale",
+        circuit1_li4: "Viale di teak e colture locali",
+        circuit1_li5: "Osservazione della fauna endemica",
+        circuit1_li6: "Guida obbligatoria",
+        circuit1_li7: "Tariffa: 40.000 Ar / Pax",
+        circuit1_cap1: "Vista panoramica da Antsamanavaka",
+        circuit1_cap2: "Sentiero escursionistico attraverso la vegetazione",
+        circuit1_cap3: "Orchidee in fiore lungo il percorso",
+        circuit2_title: "Circuito Antsidihy",
+        circuit2_sub: "Un viaggio nel tempo attraverso la storia e la cultura di Nosy Be",
+        circuit2_desc: "Antsidihy è un ricco sito storico e culturale, dove puoi esplorare l'antica città fortificata, scoprire vestigia del passato e saperne di più sulla storia di Nosy Be. Le visite guidate ti immergeranno in un viaggio nel tempo, offrendo una vista mozzafiato sul mare e sulle isole vicine.",
+        circuit2_li1: "Distanza: 5 km",
+        circuit2_li2: "Durata: 3h a 4h di visita",
+        circuit2_li3: "Il lago sacro Antsidihy: paesaggio, biodiversità e storia",
+        circuit2_li4: "Osservazione degli uccelli",
+        circuit2_li5: "Passaggio alla cascata sacra",
+        circuit2_li6: "Passaggio sul ponte sospeso",
+        circuit2_li7: "Guida obbligatoria",
+        circuit2_li8: "Tariffa: 40.000 Ar / Pax",
+        circuit2_cap1: "Il lago sacro di Antsidihy",
+        circuit2_cap2: "Vestigia storiche della regione",
+        circuit2_cap3: "Cascata sacra di Antsidihy",
+        circuit3_title: "Circuito Amparihibe",
+        circuit3_sub: "Un'immersione nella natura preservata e nella cultura Sakalava",
+        circuit3_desc: "Amparihibe è un luogo tranquillo che offre una cornice unica per i visitatori in cerca di serenità. Oltre ai suoi splendidi paesaggi, Amparihibe ospita siti naturali eccezionali ed è perfetto per escursioni nella natura. Puoi scoprire una vegetazione lussureggiante, rilassandoti in un'atmosfera pacifica.",
+        circuit3_li1: "Distanza: 5 km",
+        circuit3_li2: "Durata: 4h a 5h di visita",
+        circuit3_li3: "Viale di teak e suoi usi locali",
+        circuit3_li4: "Le piante medicinali del Monte Passot",
+        circuit3_li5: "Il lago sacro: paesaggio, storia, gesto ecologico",
+        circuit3_li6: "Scoperta delle vestigia reali Sakalava",
+        circuit3_li7: "Guida obbligatoria",
+        circuit3_li8: "Tariffa: 40.000 Ar / Pax",
+        circuit3_cap1: "Paesaggio tipico di Amparihibe",
+        circuit3_cap2: "Foresta di teak nella regione",
+        circuit3_cap3: "Piante medicinali locali",
+        footer_desc: "Monte Passot — Sito naturale e panoramico di Nosy Be, Madagascar. Panorama eccezionale sull'Oceano Indiano e sui laghi vulcanici.",
+        footer_nav: "Navigazione",
+        footer_nav1: "Scopri",
+        footer_nav2: "Storia",
+        footer_nav3: "Galleria",
+        footer_nav4: "Circuiti",
+        footer_nav5: "Attività",
+        footer_see: "I nostri circuiti",
+        footer_contact: "Contatti",
+        footer_contact_loc: "Nosy Be, Madagascar",
+        footer_partners: "I nostri partner"
+    },
+    de: {
+        nav_home: "Startseite",
+        nav_about: "Über uns",
+        nav_circuits: "Touren",
+        nav_products: "Produkte",
+        nav_history: "Geschichte",
+        nav_contact: "Kontakt",
+        circuits_hero_label: "Zu Fuß entdecken",
+        circuits_hero_title1: "Touristische",
+        circuits_hero_title2: "Rundwege.",
+        circuits_hero_text: "Erkunden Sie die Wege des Mont Passot, zwischen heiligen Seen, üppigen Wäldern und atemberaubenden Aussichten auf Nosy Be.",
+        circuit_details: "Details der Tour",
+        circuit1_title: "Antsamanavaka-Rundweg",
+        circuit1_sub: "Ein Abenteuer durch die vulkanischen Landschaften und die endemische Fauna von Nosy Be",
+        circuit1_desc: "Antsamanavaka ist ein Ort von außergewöhnlicher Schönheit mit einem Panoramablick auf die Insel Nosy Be. Es ist ein idealer Ort für Naturliebhaber und Fotografen mit seinen vulkanischen Landschaften und der endemischen Fauna. Eine Wanderung durch bewaldete Wege führt Sie zu unvergleichlichen Aussichtspunkten.",
+        circuit1_li1: "Entfernung: 4 km",
+        circuit1_li2: "Dauer: 2h bis 2h30 Besuch",
+        circuit1_li3: "Überblick über den westlichen Archipel",
+        circuit1_li4: "Teakallee und lokale Kulturen",
+        circuit1_li5: "Beobachtung der endemischen Fauna",
+        circuit1_li6: "Führer erforderlich",
+        circuit1_li7: "Preis: 40.000 Ar / Person",
+        circuit1_cap1: "Panoramablick von Antsamanavaka",
+        circuit1_cap2: "Wanderweg durch die Vegetation",
+        circuit1_cap3: "Blühende Orchideen entlang der Strecke",
+        circuit2_title: "Antsidihy-Rundweg",
+        circuit2_sub: "Eine Zeitreise durch die Geschichte und Kultur von Nosy Be",
+        circuit2_desc: "Antsidihy ist eine reiche historische und kulturelle Stätte, wo Sie die antike befestigte Stadt erkunden, Überreste der Vergangenheit entdecken und mehr über die Geschichte von Nosy Be erfahren können. Geführte Touren entführen Sie in eine Zeitreise und bieten gleichzeitig einen atemberaubenden Blick auf das Meer und die Nachbarinseln.",
+        circuit2_li1: "Entfernung: 5 km",
+        circuit2_li2: "Dauer: 3h bis 4h Besuch",
+        circuit2_li3: "Der heilige See Antsidihy: Landschaft, Biodiversität und Geschichte",
+        circuit2_li4: "Vogelbeobachtung",
+        circuit2_li5: "Besuch des heiligen Wasserfalls",
+        circuit2_li6: "Überquerung der Hängebrücke",
+        circuit2_li7: "Führer erforderlich",
+        circuit2_li8: "Preis: 40.000 Ar / Person",
+        circuit2_cap1: "Der heilige See von Antsidihy",
+        circuit2_cap2: "Historische Überreste der Region",
+        circuit2_cap3: "Heiliger Wasserfall von Antsidihy",
+        circuit3_title: "Amparihibe-Rundweg",
+        circuit3_sub: "Ein Eintauchen in die geschützte Natur und die Sakalava-Kultur",
+        circuit3_desc: "Amparihibe ist ein ruhiger Ort, der Besuchern auf der Suche nach Gelassenheit eine einzigartige Kulisse bietet. Neben seinen herrlichen Landschaften beherbergt Amparihibe außergewöhnliche Naturstätten und ist ideal für Wanderungen in der Natur. Sie können üppige Vegetation entdecken und sich in friedlicher Atmosphäre entspannen.",
+        circuit3_li1: "Entfernung: 5 km",
+        circuit3_li2: "Dauer: 4h bis 5h Besuch",
+        circuit3_li3: "Teakallee und ihre lokalen Verwendungen",
+        circuit3_li4: "Die Heilpflanzen des Mont Passot",
+        circuit3_li5: "Der heilige See: Landschaft, Geschichte, ökologische Geste",
+        circuit3_li6: "Entdeckung der königlichen Überreste der Sakalava",
+        circuit3_li7: "Führer erforderlich",
+        circuit3_li8: "Preis: 40.000 Ar / Person",
+        circuit3_cap1: "Typische Landschaft von Amparihibe",
+        circuit3_cap2: "Teakwald in der Region",
+        circuit3_cap3: "Lokale Heilpflanzen",
+        footer_desc: "Mont Passot — Natur- und Panoramaort von Nosy Be, Madagaskar. Außergewöhnliches Panorama über den Indischen Ozean und die Vulkansseen.",
+        footer_nav: "Navigation",
+        footer_nav1: "Entdecken",
+        footer_nav2: "Geschichte",
+        footer_nav3: "Galerie",
+        footer_nav4: "Touren",
+        footer_nav5: "Aktivitäten",
+        footer_see: "Unsere Rundwege",
+        footer_contact: "Kontakt",
+        footer_contact_loc: "Nosy Be, Madagaskar",
+        footer_partners: "Unsere Partner"
+    }
+};
+
+/* =========================================================
+   FONCTION DE TRADUCTION & DROPDOWN
+========================================================= */
+function setLanguage(lang) {
+    const dict = translations[lang];
+    if (!dict) return;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.innerHTML = dict[key];
+    });
+    
+    // Mise à jour du drapeau et du texte dans le bouton
+    const flagUrls = {
+        fr: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'><rect width='3' height='2' fill='%23fff'/><rect width='1' height='2' fill='%230055A4'/><rect x='2' width='1' height='2' fill='%23EF4135'/></svg>",
+        en: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'><clipPath id='t'><path d='M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z'/></clipPath><path d='M0,0 v30 h60 v-30 z' fill='%2300247d'/><path d='M0,0 L60,30 M60,0 L0,30' stroke='%23fff' stroke-width='6'/><path d='M0,0 L60,30 M60,0 L0,30' clip-path='url(%23t)' stroke='%23cf142b' stroke-width='4'/><path d='M30,0 v30 M0,15 h60' stroke='%23fff' stroke-width='10'/><path d='M30,0 v30 M0,15 h60' stroke='%23cf142b' stroke-width='6'/></svg>",
+        pl: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'><rect width='3' height='1' fill='%23fff'/><rect y='1' width='3' height='1' fill='%23DC143C'/></svg>",
+        it: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'><rect width='3' height='2' fill='%23fff'/><rect width='1' height='2' fill='%23009246'/><rect x='2' width='1' height='2' fill='%23CE2B37'/></svg>",
+        de: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'><rect width='3' height='0.66' fill='%23000'/><rect y='0.66' width='3' height='0.66' fill='%23DD0000'/><rect y='1.33' width='3' height='0.67' fill='%23FFCE00'/></svg>"
+    };
+    const langTexts = { fr: 'FR', en: 'EN', pl: 'PL', it: 'IT', de: 'DE' };
+    
+    document.getElementById('currentFlagImg').src = flagUrls[lang];
+    document.getElementById('currentLangText').textContent = langTexts[lang];
+
+    document.querySelectorAll('.lang-option').forEach(opt => {
+        opt.classList.toggle('active', opt.dataset.lang === lang);
+    });
+    document.getElementById('langDropdown').classList.remove('open');
+    document.documentElement.lang = lang;
+}
+
+const langDropdown = document.getElementById('langDropdown');
+const langDropdownBtn = document.getElementById('langDropdownBtn');
+
+langDropdownBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    langDropdown.classList.toggle('open');
+});
+
+document.querySelectorAll('.lang-option').forEach(opt => {
+    opt.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setLanguage(opt.dataset.lang);
+    });
+});
+
+document.addEventListener('click', () => {
+    langDropdown.classList.remove('open');
+});
+
+/* =========================================================
+   LOADER
+========================================================= */
+(function() {
+    const loader = document.getElementById('loader');
+    const logo = document.getElementById('loaderLogo');
+    const text = 'CIRCUITS';
+    [...text].forEach((c, i) => {
+        const s = document.createElement('span');
+        s.textContent = c === ' ' ? '\u00A0' : c;
+        s.style.animationDelay = (i * 0.08) + 's';
+        logo.appendChild(s);
+    });
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            loader.classList.add('done');
+            document.body.style.overflow = '';
+        }, 1600);
+    });
+    document.body.style.overflow = 'hidden';
+})();
+
+/* =========================================================
+   CURSEUR
+========================================================= */
+(function() {
+    if (matchMedia('(pointer: coarse)').matches) return;
+    const dot = document.getElementById('cursorDot');
+    const ring = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+
+    window.addEventListener('mousemove', e => {
+        mx = e.clientX; my = e.clientY;
+        dot.style.transform = `translate(${mx}px, ${my}px) translate(-50%, -50%)`;
+    });
+
+    function animate() {
+        rx += (mx - rx) * 0.15;
+        ry += (my - ry) * 0.15;
+        ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%)`;
+        requestAnimationFrame(animate);
+    }
+    animate();
+
+    document.querySelectorAll('a, button, [data-cursor], .circuit-header, .circuit-info ul li, .dot, .carousel-btn, .lang-option, .lang-dropdown-btn').forEach(el => {
+        el.addEventListener('mouseenter', () => { ring.classList.add('hover'); dot.classList.add('hover'); });
+        el.addEventListener('mouseleave', () => { ring.classList.remove('hover'); dot.classList.remove('hover'); });
+    });
+    document.querySelectorAll('.nav-button, .carousel-btn').forEach(el => {
+        el.addEventListener('mouseenter', () => ring.classList.add('square'));
+        el.addEventListener('mouseleave', () => ring.classList.remove('square'));
+    });
+})();
+
+/* =========================================================
+   SCROLL PROGRESS + BOUTON RETOUR
+========================================================= */
+const scrollProgress = document.getElementById('scrollProgress');
+const backHandBtn = document.getElementById('backHandBtn');
+
+window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const p = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+    scrollProgress.style.width = p + '%';
+    if (window.scrollY > 400) backHandBtn.classList.add('visible');
+    else backHandBtn.classList.remove('visible');
+}, { passive: true });
+
+backHandBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+/* =========================================================
+   HEADER + MENU
+========================================================= */
+const header = document.getElementById('header');
+const navbar = document.getElementById('navbar');
+const menuToggle = document.getElementById('menuToggle');
+
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+}, { passive: true });
+
+menuToggle.addEventListener('click', () => navbar.classList.toggle('mobile-open'));
+document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => navbar.classList.remove('mobile-open'));
+});
+
+/* =========================================================
+   REVEAL
+========================================================= */
+const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            revealObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+/* =========================================================
+   ACCORDÉON CIRCUITS
+========================================================= */
+document.querySelectorAll('.circuit-header').forEach(headerEl => {
+    headerEl.addEventListener('click', () => {
+        headerEl.parentElement.classList.toggle('active');
+    });
+});
+
+/* =========================================================
+   CARROUSELS
+========================================================= */
+document.querySelectorAll('.circuit-gallery').forEach(carousel => {
+    const slides = carousel.querySelectorAll('.slide');
+    const dots = carousel.querySelectorAll('.dot');
+    const prevBtn = carousel.querySelector('.prev-btn');
+    const nextBtn = carousel.querySelector('.next-btn');
+    let currentSlide = 0;
+
+    function showSlide(index) {
+        slides.forEach(s => s.classList.remove('active'));
+        dots.forEach(d => d.classList.remove('active'));
+        slides[index].classList.add('active');
+        dots[index].classList.add('active');
+        currentSlide = index;
+    }
+    function nextSlide() { showSlide((currentSlide + 1) % slides.length); }
+    function prevSlide() { showSlide((currentSlide - 1 + slides.length) % slides.length); }
+
+    if (nextBtn) nextBtn.addEventListener('click', (e) => { e.stopPropagation(); nextSlide(); });
+    if (prevBtn) prevBtn.addEventListener('click', (e) => { e.stopPropagation(); prevSlide(); });
+    dots.forEach((dot, i) => dot.addEventListener('click', () => showSlide(i)));
+    setInterval(nextSlide, 5000);
+    showSlide(0);
+});
+
+/* =========================================================
+   SMOOTH SCROLL ANCRES
+========================================================= */
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target && this.getAttribute('href') !== '#') {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    });
+});
+</script>
+
+</body>
+</html>

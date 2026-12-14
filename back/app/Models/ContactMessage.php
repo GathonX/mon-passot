@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\PageTexts;
 use Database\Factories\ContactMessageFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -18,7 +19,7 @@ class ContactMessage extends Model
     use HasFactory;
 
     /** Langues du site, telles que le visiteur les choisit dans le menu des langues. */
-    public const LANGUAGES = ['fr', 'en', 'pl', 'it', 'de'];
+    public const LANGUAGES = PageTexts::LANGUAGES;
 
     protected function casts(): array
     {

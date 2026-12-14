@@ -1,0 +1,1927 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mont Passot — Site naturel et panoramique de Nosy Be, Madagascar. Panorama exceptionnel sur l'océan Indien et les lacs volcaniques.">
+<title>Mont Passot — Nosy Be, Madagascar</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="Css/Accueil.css">
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+    <div class="loader-logo" id="loaderLogo"></div>
+    <div class="loader-bar"></div>
+    <div class="loader-sub">Initialisation</div>
+</div>
+
+<!-- CURSEUR -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- GRAIN -->
+<div class="grain"></div>
+
+<!-- SCROLL PROGRESS -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- BOUTON RETOUR EN FORME DE FLÈCHE -->
+<button class="back-hand-btn" id="backHandBtn" data-cursor aria-label="Retour en haut">
+    <span class="arrow-combo">
+        <span>↑</span><span>↑</span><span>↑</span>
+    </span>
+</button>
+
+<!-- HEADER -->
+<header class="header" id="header">
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="logo" data-cursor>
+            <img src="Follio/Logo/MPassot.jfif" alt="Logo Mont Passot" class="logo-img">
+        </a>
+        <ul class="nav-links">
+            <li><a href="Accueil.html" data-i18n="nav_home">Accueil</a></li>
+            <li><a href="Nous.html" data-i18n="nav_about">Qui sommes-nous</a></li>
+            <li><a href="Circuits.html" data-i18n="nav_circuits">Circuits</a></li>
+            <li><a href="Produits.html" data-i18n="nav_products">Produits</a></li>
+            <li><a href="Capitaine.html" data-i18n="nav_history">Histoire</a></li>
+            <li><a href="Contact.html" data-i18n="nav_contact">Contact</a></li>
+        </ul>
+        
+        <!-- SÉLECTEUR DE LANGUE (STYLE IMAGE AVEC SVG FLAGS) -->
+        <div class="lang-dropdown" id="langDropdown">
+            <button class="lang-dropdown-btn" id="langDropdownBtn" data-cursor>
+                <img id="currentFlagImg" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'><clipPath id='t'><path d='M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z'/></clipPath><path d='M0,0 v30 h60 v-30 z' fill='%2300247d'/><path d='M0,0 L60,30 M60,0 L0,30' stroke='%23fff' stroke-width='6'/><path d='M0,0 L60,30 M60,0 L0,30' clip-path='url(%23t)' stroke='%23cf142b' stroke-width='4'/><path d='M30,0 v30 M0,15 h60' stroke='%23fff' stroke-width='10'/><path d='M30,0 v30 M0,15 h60' stroke='%23cf142b' stroke-width='6'/></svg>" alt="EN" class="current-flag">
+                <span class="current-lang-text" id="currentLangText">EN</span>
+                <span class="arrow-down">▼</span>
+            </button>
+            <div class="lang-dropdown-menu" id="langDropdownMenu">
+                <button class="lang-option" data-lang="fr" data-cursor>
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'><rect width='3' height='2' fill='%23fff'/><rect width='1' height='2' fill='%230055A4'/><rect x='2' width='1' height='2' fill='%23EF4135'/></svg>" alt="FR" class="flag-icon">
+                    Français
+                </button>
+                <button class="lang-option active" data-lang="en" data-cursor>
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'><clipPath id='t'><path d='M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z'/></clipPath><path d='M0,0 v30 h60 v-30 z' fill='%2300247d'/><path d='M0,0 L60,30 M60,0 L0,30' stroke='%23fff' stroke-width='6'/><path d='M0,0 L60,30 M60,0 L0,30' clip-path='url(%23t)' stroke='%23cf142b' stroke-width='4'/><path d='M30,0 v30 M0,15 h60' stroke='%23fff' stroke-width='10'/><path d='M30,0 v30 M0,15 h60' stroke='%23cf142b' stroke-width='6'/></svg>" alt="EN" class="flag-icon">
+                    English
+                </button>
+                <button class="lang-option" data-lang="it" data-cursor>
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'><rect width='3' height='2' fill='%23fff'/><rect width='1' height='2' fill='%23009246'/><rect x='2' width='1' height='2' fill='%23CE2B37'/></svg>" alt="IT" class="flag-icon">
+                    Italiano
+                </button>
+                <button class="lang-option" data-lang="pl" data-cursor>
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'><rect width='3' height='1' fill='%23fff'/><rect y='1' width='3' height='1' fill='%23DC143C'/></svg>" alt="PL" class="flag-icon">
+                    Polski
+                </button>
+                <button class="lang-option" data-lang="de" data-cursor>
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'><rect width='3' height='0.66' fill='%23000'/><rect y='0.66' width='3' height='0.66' fill='%23DD0000'/><rect y='1.33' width='3' height='0.67' fill='%23FFCE00'/></svg>" alt="DE" class="flag-icon">
+                    Deutsch
+                </button>
+            </div>
+        </div>
+        
+        <a href="Circuits.html" class="nav-button" data-cursor data-magnetic>
+            <span class="new-tag">NEW</span> ACTIVITÉS & VISITES
+        </a>
+        <button class="menu-toggle" id="menuToggle">☰</button>
+    </nav>
+</header>
+
+<main>
+
+<!-- HERO (IMAGE UNIQUEMENT) -->
+<section class="hero" id="hero">
+    <div class="hero-carousel" id="heroCarousel">
+        <div class="hero-slide active" style="background-image: url('./Follio/Img/Hero/Couche.jpg');"></div>
+        <div class="hero-slide" style="background-image: url('./Follio/Img/Hero/Background.jpg');"></div>
+        <div class="hero-slide" style="background-image: url('./Follio/Img/Hero/Vanille.jpg');"></div>
+        <div class="hero-slide" style="background-image: url('./Follio/Img/Hero/Cascade.jpg');"></div>
+        <div class="hero-slide" style="background-image: url('./Follio/Img/Hero/Pilonne.jpg');"></div>
+    </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+    <div class="marquee-track">
+        <span data-i18n="marquee1">Panorama 360°</span>
+        <span data-i18n="marquee2">Lacs volcaniques</span>
+        <span data-i18n="marquee3">Coucher de soleil</span>
+        <span data-i18n="marquee4">Randonnée</span>
+        <span data-i18n="marquee5">Biodiversité</span>
+        <span data-i18n="marquee6">Photographie</span>
+        <span data-i18n="marquee1">Panorama 360°</span>
+        <span data-i18n="marquee2">Lacs volcaniques</span>
+        <span data-i18n="marquee3">Coucher de soleil</span>
+        <span data-i18n="marquee4">Randonnée</span>
+        <span data-i18n="marquee5">Biodiversité</span>
+        <span data-i18n="marquee6">Photographie</span>
+    </div>
+</div>
+
+<!-- INTRO -->
+<section class="intro">
+    <div class="container intro-grid">
+        <div class="reveal slide-left">
+            <div class="intro-images">
+                <div class="intro-img" data-cursor>
+                    <img src="Follio/Img/Accueil/Panoramique.jpg" alt="Vue du Mont Passot">
+                </div>
+                <div class="intro-img" data-cursor>
+                    <img src="Follio/Img/Accueil/Ylanga.jpg" alt="Ylang">
+                </div>
+                <div class="intro-img" data-cursor>
+                    <img src="Follio/Img/Accueil/Panorama.jpg" alt="Panorama">
+                </div>
+            </div>
+        </div>
+        <div class="reveal slide-right">
+            <div class="section-label" data-i18n="intro_label">Notre site</div>
+            <h2 class="section-title">
+                <span data-i18n="intro_title1">Un panorama</span><br>
+                <span class="shimmer" data-i18n="intro_title2">exceptionnel</span><br>
+                <span data-i18n="intro_title3">sur l'océan Indien.</span>
+            </h2>
+            <p class="section-text" data-i18n="intro_text1">
+                Le Mont Passot est le point culminant de Nosy Be, offrant une vue à 360° sur l'île, ses lacs volcaniques et l'océan Indien. Un lieu incontournable pour les amoureux de nature et de photographie.
+            </p>
+            <p class="section-text" data-i18n="intro_text2">
+                Accessible en véhicule ou à pied, le site accueille visiteurs et chercheurs pour admirer les couchers de soleil spectaculaires et découvrir la biodiversité unique de Nosy Be.
+            </p>
+            <a href="Capitaine.html" class="btn btn-primary" data-cursor data-magnetic>
+                <span data-i18n="intro_btn">Découvrir l'histoire</span> <span class="arrow">→</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- VIDEO SECTION -->
+<section class="video-section" id="video">
+    <div class="container">
+        <div class="video-header reveal">
+            <div class="section-label" data-i18n="video_label">En vidéo</div>
+            <h2 class="section-title" data-i18n="video_title">Le Mont Passot en images</h2>
+        </div>
+        <div class="video-wrapper reveal">
+            <iframe 
+                src="https://www.youtube.com/embed/dQw4w9WgXcQ?rel=0&modestbranding=1" 
+                title="Mont Passot — Nosy Be"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+        <p class="video-caption reveal">
+            <span>◆</span> <span data-i18n="video_caption">Découvrez le panorama du Mont Passot en vidéo</span> <span>◆</span>
+        </p>
+    </div>
+</section>
+
+<!-- DÉCOUVRIR -->
+<section class="research" id="research">
+    <div class="container">
+        <div class="research-header reveal">
+            <div class="section-label" data-i18n="research_label">Points d'intérêt</div>
+            <h2 class="section-title" data-i18n="research_title">Ce qu'il faut voir</h2>
+            <p data-i18n="research_sub">Quatre raisons de visiter le Mont Passot, entre nature, panorama et biodiversité.</p>
+        </div>
+        <div class="research-grid">
+            <article class="research-card reveal reveal-delay-1" data-tilt data-cursor>
+                <img src="Follio/Img/Accueil/Vue 360.JPG" alt="Panorama">
+                <div class="research-content">
+                    <div class="research-code" data-i18n="research_code1">POINT 01</div>
+                    <h3 data-i18n="research_card1_title">Panorama 360°</h3>
+                    <p data-i18n="research_card1_text">Vue à couper le souffle sur Nosy Be, les îles voisines et l'océan Indien.</p>
+                </div>
+            </article>
+            <article class="research-card reveal reveal-delay-2" data-tilt data-cursor>
+                <img src="Follio/Img/Accueil/Lac volcanique.jpg" alt="Lacs volcaniques">
+                <div class="research-content">
+                    <div class="research-code" data-i18n="research_code2">POINT 02</div>
+                    <h3 data-i18n="research_card2_title">Lacs volcaniques</h3>
+                    <p data-i18n="research_card2_text">Découvrez les lacs sacrés et les formations volcaniques uniques du site.</p>
+                </div>
+            </article>
+            <article class="research-card reveal reveal-delay-3" data-tilt data-cursor>
+                <img src="Follio/Img/Accueil/Couche.jpg" alt="Coucher de soleil">
+                <div class="research-content">
+                    <div class="research-code" data-i18n="research_code3">POINT 03</div>
+                    <h3 data-i18n="research_card3_title">Coucher de soleil</h3>
+                    <p data-i18n="research_card3_text">Le meilleur spot de Nosy Be pour admirer les couchers de soleil.</p>
+                </div>
+            </article>
+            <article class="research-card reveal reveal-delay-4" data-tilt data-cursor>
+                <img src="Follio/Img/Accueil/Flore.jpg" alt="Biodiversité">
+                <div class="research-content">
+                    <div class="research-code" data-i18n="research_code4">POINT 04</div>
+                    <h3 data-i18n="research_card4_title">Biodiversité</h3>
+                    <p data-i18n="research_card4_text">Flore et faune endémiques, oiseaux et panoramas naturels préservés.</p>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- HISTOIRE -->
+<section class="history" id="history">
+    <div class="container">
+        <div class="reveal" style="text-align:center;margin-bottom:70px;">
+            <div class="section-label" style="justify-content:center;" data-i18n="history_label">Notre histoire</div>
+            <h2 class="section-title light" data-i18n="history_title">Un site chargé d'histoire</h2>
+            <p class="section-text" style="max-width:760px;margin:0 auto;" data-i18n="history_sub">
+                Le Mont Passot est un lieu emblématique de Nosy Be, à la fois site naturel protégé, point de vue incontournable et témoin de l'histoire volcanique de l'île.
+            </p>
+        </div>
+        <div class="history-timeline">
+            <div class="history-item reveal">
+                <div class="history-year" data-i18n="history_year1">Origines</div>
+                <div class="history-content">
+                    <h4 data-i18n="history_h1">Un volcan ancien</h4>
+                    <p data-i18n="history_p1">Le Mont Passot est un ancien volcan dont les lacs occupent aujourd'hui les cratères. Son sommet, à 329 mètres, constitue le point culminant de Nosy Be.</p>
+                </div>
+            </div>
+            <div class="history-item reveal reveal-delay-1">
+                <div class="history-year" data-i18n="history_year2">Aujourd'hui</div>
+                <div class="history-content">
+                    <h4 data-i18n="history_h2">Un site touristique majeur</h4>
+                    <p data-i18n="history_p2">Le Mont Passot est aujourd'hui l'un des sites les plus visités de Nosy Be, apprécié pour ses panoramas et ses couchers de soleil spectaculaires.</p>
+                </div>
+            </div>
+            <div class="history-item reveal reveal-delay-2">
+                <div class="history-year" data-i18n="history_year3">Préservation</div>
+                <div class="history-content">
+                    <h4 data-i18n="history_h3">Un patrimoine à protéger</h4>
+                    <p data-i18n="history_p3">Le site fait l'objet d'actions de préservation pour maintenir son intégrité naturelle et permettre aux générations futures d'en profiter.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- GALERIE -->
+<section class="musee" id="musee">
+    <div class="container">
+        <div class="reveal" style="text-align:center;margin-bottom:70px;">
+            <div class="section-label" style="justify-content:center;" data-i18n="musee_label">Patrimoine naturel</div>
+            <h2 class="section-title" data-i18n="musee_title">Galerie du Mont Passot</h2>
+            <p class="section-text" style="max-width:760px;margin:0 auto;" data-i18n="musee_sub">
+                Découvrez en images la beauté du Mont Passot, ses lacs, ses panoramas et ses couchers de soleil.
+            </p>
+        </div>
+
+        <div class="musee-carousel-wrapper">
+            <div class="musee-carousel" id="museeCarousel">
+                <div class="musee-card active" onclick="openModal('modal-presentation')" data-cursor>
+                    <img src="Follio/Img/Accueil/Randonne.jpg" alt="Présentation">
+                    <div class="musee-base-content">
+                        <h3 data-i18n="musee_card1_title">Présentation</h3>
+                        <span data-i18n="musee_card1_sub">Le site</span>
+                    </div>
+                    <div class="musee-hover-content">
+                        <p data-i18n="musee_card1_text">Le Mont Passot, point culminant de Nosy Be, offre un panorama unique sur l'océan Indien et les lacs volcaniques.</p>
+                        <button class="btn-card" data-i18n="musee_card_btn">En savoir plus</button>
+                    </div>
+                </div>
+                <div class="musee-card next" onclick="openModal('modal-missions')" data-cursor>
+                    <img src="Follio/Img/Accueil/Lac volcanique.jpg" alt="Lacs">
+                    <div class="musee-base-content">
+                        <h3 data-i18n="musee_card2_title">Les lacs</h3>
+                        <span data-i18n="musee_card2_sub">Volcanisme</span>
+                    </div>
+                    <div class="musee-hover-content">
+                        <p data-i18n="musee_card2_text">Les lacs volcaniques du Mont Passot sont des formations naturelles uniques, témoins de l'activité volcanique passée.</p>
+                        <button class="btn-card" data-i18n="musee_card_btn">En savoir plus</button>
+                    </div>
+                </div>
+                <div class="musee-card hidden-right" onclick="openModal('modal-chiffres')" data-cursor>
+                    <img src="Follio/Img/Accueil/Lac.jpg" alt="Chiffres">
+                    <div class="musee-base-content">
+                        <h3 data-i18n="musee_card3_title">Chiffres clés</h3>
+                        <span data-i18n="musee_card3_sub">329 m d'altitude</span>
+                    </div>
+                    <div class="musee-hover-content">
+                        <p data-i18n="musee_card3_text">329 mètres d'altitude, point culminant de Nosy Be, vue à 360° sur l'île et l'océan.</p>
+                        <button class="btn-card" data-i18n="musee_card_btn">En savoir plus</button>
+                    </div>
+                </div>
+                <div class="musee-card hidden-right" onclick="openModal('modal-decouvrir')" data-cursor>
+                    <img src="Follio/Img/Accueil/Altutide.jpg" alt="À découvrir">
+                    <div class="musee-base-content">
+                        <h3 data-i18n="musee_card4_title">À découvrir</h3>
+                        <span data-i18n="musee_card4_sub">Activités</span>
+                    </div>
+                    <div class="musee-hover-content">
+                        <p data-i18n="musee_card4_text">Randonnée, photographie, observation des oiseaux, coucher de soleil : de nombreuses activités vous attendent.</p>
+                        <button class="btn-card" data-i18n="musee_card_btn">En savoir plus</button>
+                    </div>
+                </div>
+            </div>
+            <button class="musee-nav prev" id="museePrev" data-cursor>‹</button>
+            <button class="musee-nav next" id="museeNext" data-cursor>›</button>
+        </div>
+
+        <div class="musee-info-grid reveal">
+            <div class="musee-info-card">
+                <h3 data-i18n="info_hours_title">Horaires d'ouverture</h3>
+                <p data-i18n="info_hours_p1"><strong>Accès :</strong> Tous les jours</p>
+                <p data-i18n="info_hours_p2"><strong>Meilleur moment :</strong> Coucher du soleil</p>
+                <p style="font-size:12.5px;font-style:italic;margin-top:10px;" data-i18n="info_hours_note">Il est recommandé de venir tôt le matin ou en fin d'après-midi pour profiter du meilleur panorama.</p>
+            </div>
+            <div class="musee-info-card">
+                <h3 data-i18n="info_access_title">Accès</h3>
+                <p data-i18n="info_access_p1"><strong>En voiture :</strong> Route goudronnée jusqu'au sommet</p>
+                <p data-i18n="info_access_p2"><strong>À pied :</strong> Sentier de randonnée accessible</p>
+                <ul>
+                    <li data-i18n="info_access_li1">Prévoir de l'eau</li>
+                    <li data-i18n="info_access_li2">Chaussures de marche conseillées</li>
+                    <li data-i18n="info_access_li3">Appareil photo recommandé</li>
+                </ul>
+            </div>
+            <div class="musee-info-card">
+                <h3 data-i18n="info_rules_title">Règlement du site</h3>
+                <ul>
+                    <li data-i18n="info_rules_li1">Respecter la nature et les sentiers balisés</li>
+                    <li data-i18n="info_rules_li2">Ne pas laisser de déchets sur place</li>
+                    <li data-i18n="info_rules_li3">Interdiction de faire du feu</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ACTIVITÉS -->
+<section class="projects" id="projects">
+    <div class="container">
+        <div class="projects-header">
+            <div class="reveal slide-left">
+                <div class="section-label" data-i18n="projects_label">À faire sur place</div>
+                <h2 class="section-title" data-i18n="projects_title">Activités<br>incontournables.</h2>
+            </div>
+            <p class="reveal slide-right" data-i18n="projects_sub">
+                Du lever au coucher du soleil, le Mont Passot offre de nombreuses activités pour tous les visiteurs.
+            </p>
+        </div>
+
+        <article class="project reveal">
+            <div class="project-image">
+                <div class="project-hud">
+                    <b data-i18n="project_hud_activity">ACTIVITÉ</b>
+                    <span data-i18n="project_hud_everyday">TOUS LES JOURS</span>
+                </div>
+                <div class="project-carousel" data-project-carousel>
+                    <div class="project-slide active">
+                        <img src="Follio/Img/Accueil/Sun Set.jpg" alt="Coucher de soleil 1">
+                    </div>
+                    <div class="project-slide">
+                        <img src="Follio/Img/Accueil/Vue Passot.jpg" alt="Coucher de soleil 2">
+                    </div>
+                    <div class="project-slide">
+                        <img src="Follio/Img/Accueil/Nosy Altutude.jpg" alt="Coucher de soleil 3">
+                    </div>
+                    <span class="project-counter"><span class="cur">01</span>/03</span>
+                    <button class="project-arrow prev" data-cursor>‹</button>
+                    <button class="project-arrow next" data-cursor>›</button>
+                    <div class="project-dots">
+                        <button class="project-dot active" data-cursor></button>
+                        <button class="project-dot" data-cursor></button>
+                        <button class="project-dot" data-cursor></button>
+                    </div>
+                </div>
+            </div>
+            <div class="project-content">
+                <div class="project-number" data-i18n="project_num1">ACTIVITÉ 01</div>
+                <h3 data-i18n="project_title1">Coucher<br>de soleil</h3>
+                <p data-i18n="project_text1">Le Mont Passot est le meilleur spot de Nosy Be pour admirer les couchers de soleil. Un spectacle naturel inoubliable au-dessus de l'océan Indien.</p>
+                <div class="project-meta">
+                    <span data-i18n="project_meta1a">Panorama</span>
+                    <span data-i18n="project_meta1b">Photographie</span>
+                    <span data-i18n="project_meta1c">Nature</span>
+                </div>
+                <a href="Circuits.html" class="btn btn-primary" data-cursor data-magnetic>
+                    <span data-i18n="project_btn">En savoir plus</span> <span class="arrow">→</span>
+                </a>
+            </div>
+        </article>
+
+        <article class="project reveal">
+            <div class="project-image">
+                <div class="project-hud">
+                    <b data-i18n="project_hud_activity">ACTIVITÉ</b>
+                    <span data-i18n="project_hud_hike">RANDONNÉE</span>
+                </div>
+                <div class="project-carousel" data-project-carousel>
+                    <div class="project-slide active">
+                        <img src="Follio/Img/Accueil/Randonne.jpg" alt="Randonnée 1">
+                    </div>
+                    <div class="project-slide">
+                        <img src="Follio/Img/Accueil/Plonge cascade.jpg" alt="Randonnée 2">
+                    </div>
+                    <div class="project-slide">
+                        <img src="Follio/Img/Accueil/Guide local.jpg" alt="Randonnée 3">
+                    </div>
+                    <span class="project-counter"><span class="cur">01</span>/03</span>
+                    <button class="project-arrow prev" data-cursor>‹</button>
+                    <button class="project-arrow next" data-cursor>›</button>
+                    <div class="project-dots">
+                        <button class="project-dot active" data-cursor></button>
+                        <button class="project-dot" data-cursor></button>
+                        <button class="project-dot" data-cursor></button>
+                    </div>
+                </div>
+            </div>
+            <div class="project-content">
+                <div class="project-number" data-i18n="project_num2">ACTIVITÉ 02</div>
+                <h3 data-i18n="project_title2">Randonnée<br>& nature</h3>
+                <p data-i18n="project_text2">Sentiers balisés, découverte de la flore et de la faune endémiques, observation des oiseaux : une immersion au cœur de la nature de Nosy Be.</p>
+                <div class="project-meta">
+                    <span data-i18n="project_meta2a">Randonnée</span>
+                    <span data-i18n="project_meta2b">Biodiversité</span>
+                    <span data-i18n="project_meta2c">Découverte</span>
+                </div>
+                <a href="Circuits.html" class="btn btn-primary" data-cursor data-magnetic>
+                    <span data-i18n="project_btn">En savoir plus</span> <span class="arrow">→</span>
+                </a>
+            </div>
+        </article>
+    </div>
+</section>
+
+<!-- ACCÈS / STATIONS -->
+<section class="stations" id="stations">
+    <div class="container">
+        <div class="stations-header reveal">
+            <div class="section-label" data-i18n="stations_label">Accès</div>
+            <h2 class="section-title" data-i18n="stations_title">Comment venir</h2>
+        </div>
+
+        <div class="stations-carousel-wrapper">
+            <div class="stations-carousel" id="stationsCarousel">
+
+                <article class="station active" data-cursor>
+                    <img src="Follio/Img/Accueil/Voiture.jpeg" alt="En voiture">
+                    <div class="station-content">
+                        <span data-i18n="station_sub">Moyen d'accès</span>
+                        <h3 data-i18n="station1_title">En voiture</h3>
+                    </div>
+                </article>
+
+                <article class="station next" data-cursor>
+                    <img src="Follio/Img/Accueil/Pied.jpg" alt="À pied">
+                    <div class="station-content">
+                        <span data-i18n="station_sub">Moyen d'accès</span>
+                        <h3 data-i18n="station2_title">À pied</h3>
+                    </div>
+                </article>
+
+                <article class="station hidden-right" data-cursor>
+                    <img src="Follio/Img/Accueil/Quad.jpg" alt="En excursion">
+                    <div class="station-content">
+                        <span data-i18n="station_sub">Moyen d'accès</span>
+                        <h3 data-i18n="station3_title">Excursion</h3>
+                    </div>
+                </article>
+
+            </div>
+
+            <button class="stations-nav prev" id="stationsPrev" data-cursor>‹</button>
+            <button class="stations-nav next" id="stationsNext" data-cursor>›</button>
+        </div>
+    </div>
+</section>
+
+<!-- NUMBERS -->
+<section class="numbers" id="numbers">
+    <div class="container numbers-grid">
+        <div class="number-item reveal">
+            <div class="number" data-count="329" data-suffix=" m">0</div>
+            <p data-i18n="numbers_altitude">Altitude</p>
+        </div>
+        <div class="number-item reveal reveal-delay-1">
+            <div class="number" data-count="360" data-suffix="°">0</div>
+            <p data-i18n="numbers_panorama">Panorama</p>
+        </div>
+        <div class="number-item reveal reveal-delay-2">
+            <div class="number" data-count="3">0</div>
+            <p data-i18n="numbers_lakes">Lacs volcaniques</p>
+        </div>
+        <div class="number-item reveal reveal-delay-3">
+            <div class="number" data-count="1" data-suffix="/j">0</div>
+            <p data-i18n="numbers_sunset">Coucher de soleil unique</p>
+        </div>
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+    <div class="container">
+        <div class="gallery-header reveal">
+            <div class="section-label" data-i18n="gallery_label">Galerie</div>
+            <h2 class="section-title" data-i18n="gallery_title">Le Mont Passot en images</h2>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item reveal" data-cursor><img src="Follio/Img/Accueil/Panorama.jpg" alt="Panorama"></div>
+            <div class="gallery-item reveal" data-cursor><img src="Follio/Img/Accueil/Lac volcanique.jpg" alt="Lac"></div>
+            <div class="gallery-item reveal" data-cursor><img src="Follio/Img/Accueil/Couche.jpg" alt="Coucher de soleil"></div>
+            <div class="gallery-item reveal" data-cursor><img src="Follio/Img/Accueil/Vue 360.JPG" alt="Vue"></div>
+            <div class="gallery-item reveal" data-cursor><img src="Follio/Img/Accueil/Nature.jpg" alt="Nature"></div>
+            <div class="gallery-item reveal" data-cursor><img src="Follio/Img/Accueil/Randonne.jpg" alt="Sentier"></div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+    <div class="cta-content reveal">
+        <div class="section-label" data-i18n="cta_label">Visitez le Mont Passot</div>
+        <h2 data-i18n="cta_title">Venez admirer<br>le panorama.</h2>
+        <p data-i18n="cta_text">Que vous soyez photographe, randonneur ou simplement en quête de beauté naturelle, le Mont Passot vous attend à Nosy Be.</p>
+        <a href="mailto:contact@montpassot.mg" class="btn btn-primary" data-cursor data-magnetic>
+            <span data-i18n="cta_btn">Nous contacter</span> <span class="arrow">→</span>
+        </a>
+    </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-logo">
+                    <img src="Follio/Logo/MPassot.jfif" alt="Logo Mont Passot" class="footer-logo-img">
+                </div>
+                <p class="footer-description" data-i18n="footer_desc">
+                    Mont Passot — Site naturel et panoramique de Nosy Be, Madagascar. Panorama exceptionnel sur l'océan Indien et les lacs volcaniques.
+                </p>
+            </div>
+            <div>
+                <h4 data-i18n="footer_nav">Navigation</h4>
+                <ul>
+                    <li><a href="Accueil.html" data-cursor data-i18n="footer_nav1">Découvrir</a></li>
+                    <li><a href="Capitaine.html" data-cursor data-i18n="footer_nav2">Histoire</a></li>
+                    <li><a href="Circuits.html" data-cursor data-i18n="footer_nav4">Activités</a></li>
+                    <li><a href="Produits.html" data-cursor data-i18n="footer_nav5">Départements</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 data-i18n="footer_see">À voir</h4>
+                <ul>
+                    <li><a href="#" data-cursor data-i18n="footer_see1">Panorama 360°</a></li>
+                    <li><a href="#" data-cursor data-i18n="footer_see2">Lacs volcaniques</a></li>
+                    <li><a href="#" data-cursor data-i18n="footer_see3">Coucher de soleil</a></li>
+                    <li><a href="#" data-cursor data-i18n="footer_see4">Biodiversité</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 data-i18n="footer_contact">Contact</h4>
+                <ul>
+                    <li><a href="tel:+261 32 03 316 56" data-cursor>+261 32 03 316 56</a></li>
+                    <li><a href="mailto:montpassot@gmail.com" data-cursor>montpassot@gmail.com</a></li>
+                    <li><a href="#" data-cursor data-i18n="footer_contact_loc">Nosy Be, Madagascar</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-logos">
+            <h4 data-i18n="footer_partners">Nos partenaires</h4>
+            <div class="footer-logos-grid">
+                <img src="Follio/Logo/Commune.jpg" alt="Logo partenaire 1">
+                <img src="Follio/Logo/ORTNB.png" alt="Logo partenaire 2">
+                <img src="Follio/Logo/CLBA.jfif" alt="Logo partenaire 3">
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2023 Mont Passot — Nosy Be, Madagascar Fait Avec Afy Center</span>
+            <span>Madagascar • Indian Ocean</span>
+        </div>
+    </div>
+</footer>
+
+<!-- MODALES -->
+<div class="modal-overlay" id="modal-presentation" onclick="closeModal(event)">
+    <div class="modal-content">
+        <button class="modal-close" onclick="closeModal(event)" data-cursor>×</button>
+        <div class="modal-image">
+            <img src="Follio/Img/Accueil/Randonne.jpg" alt="Présentation">
+        </div>
+        <div class="modal-text">
+            <h2 data-i18n="modal1_title">Présentation</h2>
+            <p data-i18n="modal1_p1">Le Mont Passot est le point culminant de Nosy Be, à 329 mètres d'altitude. Il offre une vue à 360° sur l'île, les îles voisines et l'océan Indien.</p>
+            <p data-i18n="modal1_p2">Ancien volcan, le site abrite plusieurs lacs occupant les cratères, ainsi qu'une flore et une faune endémiques remarquables.</p>
+            <p data-i18n="modal1_p3">Il est aujourd'hui l'un des sites les plus visités de Nosy Be, apprécié pour ses panoramas et ses couchers de soleil spectaculaires.</p>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="modal-missions" onclick="closeModal(event)">
+    <div class="modal-content">
+        <button class="modal-close" onclick="closeModal(event)" data-cursor>×</button>
+        <div class="modal-image">
+            <img src="Follio/Img/Accueil/Lac volcanique.jpg" alt="Lacs">
+        </div>
+        <div class="modal-text">
+            <h2 data-i18n="modal2_title">Les lacs volcaniques</h2>
+            <ul>
+                <li data-i18n="modal2_li1">Formés dans les anciens cratères volcaniques</li>
+                <li data-i18n="modal2_li2">Lacs sacrés et milieux naturels préservés</li>
+                <li data-i18n="modal2_li3">Refuge pour de nombreuses espèces animales et végétales</li>
+                <li data-i18n="modal2_li4">Site d'intérêt géologique et scientifique</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="modal-chiffres" onclick="closeModal(event)">
+    <div class="modal-content">
+        <button class="modal-close" onclick="closeModal(event)" data-cursor>×</button>
+        <div class="modal-image">
+            <img src="Follio/Img/Accueil/Lac.jpg" alt="Chiffres">
+        </div>
+        <div class="modal-text">
+            <h2 data-i18n="modal3_title">Chiffres clés</h2>
+            <ul>
+                <li data-i18n="modal3_li1"><strong>329 m :</strong> altitude du Mont Passot</li>
+                <li data-i18n="modal3_li2"><strong>360° :</strong> panorama sur Nosy Be et l'océan Indien</li>
+                <li data-i18n="modal3_li3"><strong>3 lacs :</strong> lacs volcaniques visibles depuis le sommet</li>
+                <li data-i18n="modal3_li4"><strong>1 site :</strong> incontournable de Nosy Be</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="modal-decouvrir" onclick="closeModal(event)">
+    <div class="modal-content">
+        <button class="modal-close" onclick="closeModal(event)" data-cursor>×</button>
+        <div class="modal-image">
+            <img src="Follio/Img/Accueil/Altutide.jpg" alt="Découvrir">
+        </div>
+        <div class="modal-text">
+            <h2 data-i18n="modal4_title">À découvrir</h2>
+            <p data-i18n="modal4_p">Retrouvez les activités et événements du Mont Passot :</p>
+            <ul>
+                <li data-i18n="modal4_li1">Couchers de soleil spectaculaires</li>
+                <li data-i18n="modal4_li2">Randonnées et sentiers nature</li>
+                <li data-i18n="modal4_li3">Observation des oiseaux et de la faune</li>
+                <li data-i18n="modal4_li4">Photographie panoramique</li>
+                <li data-i18n="modal4_li5">Découverte des lacs volcaniques</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+/* =========================================================
+   TRADUCTION MULTILINGUE
+========================================================= */
+const translations = {
+    fr: {
+        nav_home: "Accueil",
+        nav_about: "Qui sommes-nous",
+        nav_circuits: "Circuits",
+        nav_products: "Produits",
+        nav_history: "Histoire",
+        nav_contact: "Contact",
+        hero_line1: "Découvrir",
+        hero_line2: "le Mont",
+        hero_line3: "Passot.",
+        hero_sub: "Panorama exceptionnel sur l'océan Indien et les lacs volcaniques de Nosy Be. Un site naturel emblématique à 329 mètres d'altitude.",
+        hero_btn1: "Découvrir le site",
+        hero_btn2: "Voir la galerie",
+        scroll: "Scroll",
+        marquee1: "Panorama 360°",
+        marquee2: "Lacs volcaniques",
+        marquee3: "Coucher de soleil",
+        marquee4: "Randonnée",
+        marquee5: "Biodiversité",
+        marquee6: "Photographie",
+        video_label: "En vidéo",
+        video_title: "Le Mont Passot en images",
+        video_caption: "Découvrez le panorama du Mont Passot en vidéo",
+        intro_label: "Notre site",
+        intro_title1: "Un panorama",
+        intro_title2: "exceptionnel",
+        intro_title3: "sur l'océan Indien.",
+        intro_text1: "Le Mont Passot est le point culminant de Nosy Be, offrant une vue à 360° sur l'île, ses lacs volcaniques et l'océan Indien. Un lieu incontournable pour les amoureux de nature et de photographie.",
+        intro_text2: "Accessible en véhicule ou à pied, le site accueille visiteurs et chercheurs pour admirer les couchers de soleil spectaculaires et découvrir la biodiversité unique de Nosy Be.",
+        intro_btn: "Découvrir l'histoire",
+        research_label: "Points d'intérêt",
+        research_title: "Ce qu'il faut voir",
+        research_sub: "Quatre raisons de visiter le Mont Passot, entre nature, panorama et biodiversité.",
+        research_code1: "POINT 01",
+        research_card1_title: "Panorama 360°",
+        research_card1_text: "Vue à couper le souffle sur Nosy Be, les îles voisines et l'océan Indien.",
+        research_code2: "POINT 02",
+        research_card2_title: "Lacs volcaniques",
+        research_card2_text: "Découvrez les lacs sacrés et les formations volcaniques uniques du site.",
+        research_code3: "POINT 03",
+        research_card3_title: "Coucher de soleil",
+        research_card3_text: "Le meilleur spot de Nosy Be pour admirer les couchers de soleil.",
+        research_code4: "POINT 04",
+        research_card4_title: "Biodiversité",
+        research_card4_text: "Flore et faune endémiques, oiseaux et panoramas naturels préservés.",
+        history_label: "Notre histoire",
+        history_title: "Un site chargé d'histoire",
+        history_sub: "Le Mont Passot est un lieu emblématique de Nosy Be, à la fois site naturel protégé, point de vue incontournable et témoin de l'histoire volcanique de l'île.",
+        history_year1: "Origines",
+        history_h1: "Un volcan ancien",
+        history_p1: "Le Mont Passot est un ancien volcan dont les lacs occupent aujourd'hui les cratères. Son sommet, à 329 mètres, constitue le point culminant de Nosy Be.",
+        history_year2: "Aujourd'hui",
+        history_h2: "Un site touristique majeur",
+        history_p2: "Le Mont Passot est aujourd'hui l'un des sites les plus visités de Nosy Be, apprécié pour ses panoramas et ses couchers de soleil spectaculaires.",
+        history_year3: "Préservation",
+        history_h3: "Un patrimoine à protéger",
+        history_p3: "Le site fait l'objet d'actions de préservation pour maintenir son intégrité naturelle et permettre aux générations futures d'en profiter.",
+        musee_label: "Patrimoine naturel",
+        musee_title: "Galerie du Mont Passot",
+        musee_sub: "Découvrez en images la beauté du Mont Passot, ses lacs, ses panoramas et ses couchers de soleil.",
+        musee_card1_title: "Présentation",
+        musee_card1_sub: "Le site",
+        musee_card1_text: "Le Mont Passot, point culminant de Nosy Be, offre un panorama unique sur l'océan Indien et les lacs volcaniques.",
+        musee_card2_title: "Les lacs",
+        musee_card2_sub: "Volcanisme",
+        musee_card2_text: "Les lacs volcaniques du Mont Passot sont des formations naturelles uniques, témoins de l'activité volcanique passée.",
+        musee_card3_title: "Chiffres clés",
+        musee_card3_sub: "329 m d'altitude",
+        musee_card3_text: "329 mètres d'altitude, point culminant de Nosy Be, vue à 360° sur l'île et l'océan.",
+        musee_card4_title: "À découvrir",
+        musee_card4_sub: "Activités",
+        musee_card4_text: "Randonnée, photographie, observation des oiseaux, coucher de soleil : de nombreuses activités vous attendent.",
+        musee_card_btn: "En savoir plus",
+        info_hours_title: "Horaires d'ouverture",
+        info_hours_p1: "<strong>Accès :</strong> Tous les jours",
+        info_hours_p2: "<strong>Meilleur moment :</strong> Coucher du soleil",
+        info_hours_note: "Il est recommandé de venir tôt le matin ou en fin d'après-midi pour profiter du meilleur panorama.",
+        info_access_title: "Accès",
+        info_access_p1: "<strong>En voiture :</strong> Route goudronnée jusqu'au sommet",
+        info_access_p2: "<strong>À pied :</strong> Sentier de randonnée accessible",
+        info_access_li1: "Prévoir de l'eau",
+        info_access_li2: "Chaussures de marche conseillées",
+        info_access_li3: "Appareil photo recommandé",
+        info_rules_title: "Règlement du site",
+        info_rules_li1: "Respecter la nature et les sentiers balisés",
+        info_rules_li2: "Ne pas laisser de déchets sur place",
+        info_rules_li3: "Interdiction de faire du feu",
+        projects_label: "À faire sur place",
+        projects_title: "Activités<br>incontournables.",
+        projects_sub: "Du lever au coucher du soleil, le Mont Passot offre de nombreuses activités pour tous les visiteurs.",
+        project_hud_activity: "ACTIVITÉ",
+        project_hud_everyday: "TOUS LES JOURS",
+        project_hud_hike: "RANDONNÉE",
+        project_num1: "ACTIVITÉ 01",
+        project_title1: "Coucher<br>de soleil",
+        project_text1: "Le Mont Passot est le meilleur spot de Nosy Be pour admirer les couchers de soleil. Un spectacle naturel inoubliable au-dessus de l'océan Indien.",
+        project_meta1a: "Panorama",
+        project_meta1b: "Photographie",
+        project_meta1c: "Nature",
+        project_num2: "ACTIVITÉ 02",
+        project_title2: "Randonnée<br>& nature",
+        project_text2: "Sentiers balisés, découverte de la flore et de la faune endémiques, observation des oiseaux : une immersion au cœur de la nature de Nosy Be.",
+        project_meta2a: "Randonnée",
+        project_meta2b: "Biodiversité",
+        project_meta2c: "Découverte",
+        project_btn: "En savoir plus",
+        stations_label: "Accès",
+        stations_title: "Comment venir",
+        station_sub: "Moyen d'accès",
+        station1_title: "En voiture",
+        station2_title: "À pied",
+        station3_title: "Excursion",
+        numbers_altitude: "Altitude",
+        numbers_panorama: "Panorama",
+        numbers_lakes: "Lacs volcaniques",
+        numbers_sunset: "Coucher de soleil unique",
+        gallery_label: "Galerie",
+        gallery_title: "Le Mont Passot en images",
+        cta_label: "Visitez le Mont Passot",
+        cta_title: "Venez admirer<br>le panorama.",
+        cta_text: "Que vous soyez photographe, randonneur ou simplement en quête de beauté naturelle, le Mont Passot vous attend à Nosy Be.",
+        cta_btn: "Nous contacter",
+        footer_desc: "Mont Passot — Site naturel et panoramique de Nosy Be, Madagascar. Panorama exceptionnel sur l'océan Indien et les lacs volcaniques.",
+        footer_nav: "Navigation",
+        footer_nav1: "Découvrir",
+        footer_nav2: "Histoire",
+        footer_nav3: "Galerie",
+        footer_nav4: "Activités",
+        footer_nav5: "Départements",
+        footer_see: "À voir",
+        footer_see1: "Panorama 360°",
+        footer_see2: "Lacs volcaniques",
+        footer_see3: "Coucher de soleil",
+        footer_see4: "Biodiversité",
+        footer_contact: "Contact",
+        footer_contact_loc: "Nosy Be, Madagascar",
+        footer_partners: "Nos partenaires",
+        modal1_title: "Présentation",
+        modal1_p1: "Le Mont Passot est le point culminant de Nosy Be, à 329 mètres d'altitude. Il offre une vue à 360° sur l'île, les îles voisines et l'océan Indien.",
+        modal1_p2: "Ancien volcan, le site abrite plusieurs lacs occupant les cratères, ainsi qu'une flore et une faune endémiques remarquables.",
+        modal1_p3: "Il est aujourd'hui l'un des sites les plus visités de Nosy Be, apprécié pour ses panoramas et ses couchers de soleil spectaculaires.",
+        modal2_title: "Les lacs volcaniques",
+        modal2_li1: "Formés dans les anciens cratères volcaniques",
+        modal2_li2: "Lacs sacrés et milieux naturels préservés",
+        modal2_li3: "Refuge pour de nombreuses espèces animales et végétales",
+        modal2_li4: "Site d'intérêt géologique et scientifique",
+        modal3_title: "Chiffres clés",
+        modal3_li1: "<strong>329 m :</strong> altitude du Mont Passot",
+        modal3_li2: "<strong>360° :</strong> panorama sur Nosy Be et l'océan Indien",
+        modal3_li3: "<strong>3 lacs :</strong> lacs volcaniques visibles depuis le sommet",
+        modal3_li4: "<strong>1 site :</strong> incontournable de Nosy Be",
+        modal4_title: "À découvrir",
+        modal4_p: "Retrouvez les activités et événements du Mont Passot :",
+        modal4_li1: "Couchers de soleil spectaculaires",
+        modal4_li2: "Randonnées et sentiers nature",
+        modal4_li3: "Observation des oiseaux et de la faune",
+        modal4_li4: "Photographie panoramique",
+        modal4_li5: "Découverte des lacs volcaniques",
+        back_top: "Retour en haut"
+    },
+    en: {
+        nav_home: "Home",
+        nav_about: "About us",
+        nav_circuits: "Tours",
+        nav_products: "Products",
+        nav_history: "History",
+        nav_contact: "Contact",
+        hero_line1: "Discover",
+        hero_line2: "Mount",
+        hero_line3: "Passot.",
+        hero_sub: "Exceptional panorama over the Indian Ocean and the volcanic lakes of Nosy Be. An iconic natural site at 329 meters altitude.",
+        hero_btn1: "Discover the site",
+        hero_btn2: "View gallery",
+        scroll: "Scroll",
+        marquee1: "360° Panorama",
+        marquee2: "Volcanic lakes",
+        marquee3: "Sunset",
+        marquee4: "Hiking",
+        marquee5: "Biodiversity",
+        marquee6: "Photography",
+        video_label: "On video",
+        video_title: "Mount Passot in pictures",
+        video_caption: "Discover the panorama of Mount Passot in video",
+        intro_label: "Our site",
+        intro_title1: "An exceptional",
+        intro_title2: "panorama",
+        intro_title3: "over the Indian Ocean.",
+        intro_text1: "Mount Passot is the highest point of Nosy Be, offering a 360° view over the island, its volcanic lakes and the Indian Ocean. A must-see for nature and photography lovers.",
+        intro_text2: "Accessible by car or on foot, the site welcomes visitors and researchers to admire spectacular sunsets and discover the unique biodiversity of Nosy Be.",
+        intro_btn: "Discover the history",
+        research_label: "Points of interest",
+        research_title: "What to see",
+        research_sub: "Four reasons to visit Mount Passot, between nature, panorama and biodiversity.",
+        research_code1: "POINT 01",
+        research_card1_title: "360° Panorama",
+        research_card1_text: "Breathtaking view over Nosy Be, the neighboring islands and the Indian Ocean.",
+        research_code2: "POINT 02",
+        research_card2_title: "Volcanic lakes",
+        research_card2_text: "Discover the sacred lakes and unique volcanic formations of the site.",
+        research_code3: "POINT 03",
+        research_card3_title: "Sunset",
+        research_card3_text: "The best spot in Nosy Be to admire sunsets.",
+        research_code4: "POINT 04",
+        research_card4_title: "Biodiversity",
+        research_card4_text: "Endemic flora and fauna, birds and preserved natural panoramas.",
+        history_label: "Our history",
+        history_title: "A site rich in history",
+        history_sub: "Mount Passot is an emblematic place of Nosy Be, both a protected natural site, an essential viewpoint and a witness to the volcanic history of the island.",
+        history_year1: "Origins",
+        history_h1: "An ancient volcano",
+        history_p1: "Mount Passot is an ancient volcano whose lakes now occupy the craters. Its summit, at 329 meters, is the highest point of Nosy Be.",
+        history_year2: "Today",
+        history_h2: "A major tourist site",
+        history_p2: "Mount Passot is now one of the most visited sites in Nosy Be, appreciated for its panoramas and spectacular sunsets.",
+        history_year3: "Preservation",
+        history_h3: "A heritage to protect",
+        history_p3: "The site is subject to preservation actions to maintain its natural integrity and allow future generations to enjoy it.",
+        musee_label: "Natural heritage",
+        musee_title: "Mount Passot Gallery",
+        musee_sub: "Discover in images the beauty of Mount Passot, its lakes, panoramas and sunsets.",
+        musee_card1_title: "Presentation",
+        musee_card1_sub: "The site",
+        musee_card1_text: "Mount Passot, the highest point of Nosy Be, offers a unique panorama over the Indian Ocean and volcanic lakes.",
+        musee_card2_title: "The lakes",
+        musee_card2_sub: "Volcanism",
+        musee_card2_text: "The volcanic lakes of Mount Passot are unique natural formations, witnesses of past volcanic activity.",
+        musee_card3_title: "Key figures",
+        musee_card3_sub: "329 m altitude",
+        musee_card3_text: "329 meters altitude, highest point of Nosy Be, 360° view over the island and ocean.",
+        musee_card4_title: "To discover",
+        musee_card4_sub: "Activities",
+        musee_card4_text: "Hiking, photography, bird watching, sunset: many activities await you.",
+        musee_card_btn: "Learn more",
+        info_hours_title: "Opening hours",
+        info_hours_p1: "<strong>Access:</strong> Every day",
+        info_hours_p2: "<strong>Best time:</strong> Sunset",
+        info_hours_note: "It is recommended to come early morning or late afternoon to enjoy the best panorama.",
+        info_access_title: "Access",
+        info_access_p1: "<strong>By car:</strong> Paved road to the summit",
+        info_access_p2: "<strong>On foot:</strong> Accessible hiking trail",
+        info_access_li1: "Bring water",
+        info_access_li2: "Walking shoes recommended",
+        info_access_li3: "Camera recommended",
+        info_rules_title: "Site rules",
+        info_rules_li1: "Respect nature and marked trails",
+        info_rules_li2: "Do not leave waste on site",
+        info_rules_li3: "No fires allowed",
+        projects_label: "Things to do on site",
+        projects_title: "Unmissable<br>activities.",
+        projects_sub: "From sunrise to sunset, Mount Passot offers many activities for all visitors.",
+        project_hud_activity: "ACTIVITY",
+        project_hud_everyday: "EVERY DAY",
+        project_hud_hike: "HIKING",
+        project_num1: "ACTIVITY 01",
+        project_title1: "Sunset",
+        project_text1: "Mount Passot is the best spot in Nosy Be to admire sunsets. An unforgettable natural spectacle over the Indian Ocean.",
+        project_meta1a: "Panorama",
+        project_meta1b: "Photography",
+        project_meta1c: "Nature",
+        project_num2: "ACTIVITY 02",
+        project_title2: "Hiking<br>& nature",
+        project_text2: "Marked trails, discovery of endemic flora and fauna, bird watching: an immersion in the heart of Nosy Be's nature.",
+        project_meta2a: "Hiking",
+        project_meta2b: "Biodiversity",
+        project_meta2c: "Discovery",
+        project_btn: "Learn more",
+        stations_label: "Access",
+        stations_title: "How to get there",
+        station_sub: "Access method",
+        station1_title: "By car",
+        station2_title: "On foot",
+        station3_title: "Excursion",
+        numbers_altitude: "Altitude",
+        numbers_panorama: "Panorama",
+        numbers_lakes: "Volcanic lakes",
+        numbers_sunset: "Unique sunset",
+        gallery_label: "Gallery",
+        gallery_title: "Mount Passot in pictures",
+        cta_label: "Visit Mount Passot",
+        cta_title: "Come and admire<br>the panorama.",
+        cta_text: "Whether you are a photographer, hiker or simply seeking natural beauty, Mount Passot awaits you in Nosy Be.",
+        cta_btn: "Contact us",
+        footer_desc: "Mount Passot — Natural and panoramic site of Nosy Be, Madagascar. Exceptional panorama over the Indian Ocean and volcanic lakes.",
+        footer_nav: "Navigation",
+        footer_nav1: "Discover",
+        footer_nav2: "History",
+        footer_nav3: "Gallery",
+        footer_nav4: "Activities",
+        footer_nav5: "Departments",
+        footer_see: "To see",
+        footer_see1: "360° Panorama",
+        footer_see2: "Volcanic lakes",
+        footer_see3: "Sunset",
+        footer_see4: "Biodiversity",
+        footer_contact: "Contact",
+        footer_contact_loc: "Nosy Be, Madagascar",
+        footer_partners: "Our partners",
+        modal1_title: "Presentation",
+        modal1_p1: "Mount Passot is the highest point of Nosy Be, at 329 meters altitude. It offers a 360° view over the island, neighboring islands and the Indian Ocean.",
+        modal1_p2: "An ancient volcano, the site hosts several lakes occupying the craters, as well as remarkable endemic flora and fauna.",
+        modal1_p3: "It is now one of the most visited sites in Nosy Be, appreciated for its panoramas and spectacular sunsets.",
+        modal2_title: "Volcanic lakes",
+        modal2_li1: "Formed in ancient volcanic craters",
+        modal2_li2: "Sacred lakes and preserved natural environments",
+        modal2_li3: "Refuge for many animal and plant species",
+        modal2_li4: "Site of geological and scientific interest",
+        modal3_title: "Key figures",
+        modal3_li1: "<strong>329 m:</strong> altitude of Mount Passot",
+        modal3_li2: "<strong>360°:</strong> panorama over Nosy Be and the Indian Ocean",
+        modal3_li3: "<strong>3 lakes:</strong> volcanic lakes visible from the summit",
+        modal3_li4: "<strong>1 site:</strong> must-see in Nosy Be",
+        modal4_title: "To discover",
+        modal4_p: "Find the activities and events of Mount Passot:",
+        modal4_li1: "Spectacular sunsets",
+        modal4_li2: "Hiking and nature trails",
+        modal4_li3: "Bird and wildlife watching",
+        modal4_li4: "Panoramic photography",
+        modal4_li5: "Discovery of volcanic lakes",
+        back_top: "Back to top"
+    },
+    pl: {
+        nav_home: "Strona główna",
+        nav_about: "O nas",
+        nav_circuits: "Wycieczki",
+        nav_products: "Produkty",
+        nav_history: "Historia",
+        nav_contact: "Kontakt",
+        hero_line1: "Odkryj",
+        hero_line2: "Mont",
+        hero_line3: "Passot.",
+        hero_sub: "Wyjątkowa panorama Oceanu Indyjskiego i wulkanicznych jezior Nosy Be. Kultowe miejsce przyrodnicze na wysokości 329 metrów.",
+        hero_btn1: "Odkryj to miejsce",
+        hero_btn2: "Zobacz galerię",
+        scroll: "Przewiń",
+        marquee1: "Panorama 360°",
+        marquee2: "Jeziora wulkaniczne",
+        marquee3: "Zachód słońca",
+        marquee4: "Wędrówki",
+        marquee5: "Bioróżnorodność",
+        marquee6: "Fotografia",
+        video_label: "Na wideo",
+        video_title: "Mont Passot na zdjęciach",
+        video_caption: "Odkryj panoramę Mont Passot na wideo",
+        intro_label: "Nasze miejsce",
+        intro_title1: "Wyjątkowa",
+        intro_title2: "panorama",
+        intro_title3: "nad Oceanem Indyjskim.",
+        intro_text1: "Mont Passot to najwyższy punkt Nosy Be, oferujący widok 360° na wyspę, jej wulkaniczne jeziora i Ocean Indyjski. Miejsce obowiązkowe dla miłośników natury i fotografii.",
+        intro_text2: "Dostępne samochodem lub pieszo, miejsce to przyciąga turystów i badaczy, którzy podziwiają spektakularne zachody słońca i odkrywają wyjątkową bioróżnorodność Nosy Be.",
+        intro_btn: "Poznaj historię",
+        research_label: "Punkty zainteresowania",
+        research_title: "Co warto zobaczyć",
+        research_sub: "Cztery powody, by odwiedzić Mont Passot: natura, panorama i bioróżnorodność.",
+        research_code1: "PUNKT 01",
+        research_card1_title: "Panorama 360°",
+        research_card1_text: "Zapierający dech w piersiach widok na Nosy Be, sąsiednie wyspy i Ocean Indyjski.",
+        research_code2: "PUNKT 02",
+        research_card2_title: "Jeziora wulkaniczne",
+        research_card2_text: "Odkryj święte jeziora i unikalne formacje wulkaniczne tego miejsca.",
+        research_code3: "PUNKT 03",
+        research_card3_title: "Zachód słońca",
+        research_card3_text: "Najlepsze miejsce na Nosy Be do podziwiania zachodów słońca.",
+        research_code4: "PUNKT 04",
+        research_card4_title: "Bioróżnorodność",
+        research_card4_text: "Endemiczna flora i fauna, ptaki i zachowane naturalne panoramy.",
+        history_label: "Nasza historia",
+        history_title: "Miejsce pełne historii",
+        history_sub: "Mont Passot to emblematyczne miejsce Nosy Be: chroniony obszar przyrodniczy, obowiązkowy punkt widokowy i świadek wulkanicznej historii wyspy.",
+        history_year1: "Początki",
+        history_h1: "Starożytny wulkan",
+        history_p1: "Mont Passot to starożytny wulkan, którego kratery zajmują dziś jeziora. Jego szczyt na wysokości 329 metrów jest najwyższym punktem Nosy Be.",
+        history_year2: "Dziś",
+        history_h2: "Główne miejsce turystyczne",
+        history_p2: "Mont Passot jest dziś jednym z najczęściej odwiedzanych miejsc na Nosy Be, cenionym za panoramy i spektakularne zachody słońca.",
+        history_year3: "Ochrona",
+        history_h3: "Dziedzictwo do ochrony",
+        history_p3: "Miejsce objęte jest działaniami ochronnymi, aby zachować jego naturalną integralność i umożliwić przyszłym pokoleniom korzystanie z niego.",
+        musee_label: "Dziedzictwo przyrodnicze",
+        musee_title: "Galeria Mont Passot",
+        musee_sub: "Odkryj na zdjęciach piękno Mont Passot, jego jeziora, panoramy i zachody słońca.",
+        musee_card1_title: "Prezentacja",
+        musee_card1_sub: "To miejsce",
+        musee_card1_text: "Mont Passot, najwyższy punkt Nosy Be, oferuje wyjątkową panoramę Oceanu Indyjskiego i jezior wulkanicznych.",
+        musee_card2_title: "Jeziora",
+        musee_card2_sub: "Wulkanizm",
+        musee_card2_text: "Jeziora wulkaniczne Mont Passot to unikalne formacje naturalne, świadkowie przeszłej aktywności wulkanicznej.",
+        musee_card3_title: "Kluczowe liczby",
+        musee_card3_sub: "329 m wysokości",
+        musee_card3_text: "329 metrów wysokości, najwyższy punkt Nosy Be, widok 360° na wyspę i ocean.",
+        musee_card4_title: "Do odkrycia",
+        musee_card4_sub: "Aktywności",
+        musee_card4_text: "Wędrówki, fotografia, obserwacja ptaków, zachód słońca: czeka na Ciebie wiele atrakcji.",
+        musee_card_btn: "Dowiedz się więcej",
+        info_hours_title: "Godziny otwarcia",
+        info_hours_p1: "<strong>Dostęp:</strong> Codziennie",
+        info_hours_p2: "<strong>Najlepszy czas:</strong> Zachód słońca",
+        info_hours_note: "Zaleca się przyjście wczesnym rankiem lub późnym popołudniem, aby cieszyć się najlepszą panoramą.",
+        info_access_title: "Dostęp",
+        info_access_p1: "<strong>Samochodem:</strong> Asfaltowa droga na szczyt",
+        info_access_p2: "<strong>Pieszo:</strong> Dostępny szlak turystyczny",
+        info_access_li1: "Zabierz wodę",
+        info_access_li2: "Zalecane buty do wędrówek",
+        info_access_li3: "Zalecany aparat fotograficzny",
+        info_rules_title: "Regulamin miejsca",
+        info_rules_li1: "Szanuj przyrodę i oznaczone szlaki",
+        info_rules_li2: "Nie zostawiaj śmieci",
+        info_rules_li3: "Zakaz rozpalania ognia",
+        projects_label: "Co robić na miejscu",
+        projects_title: "Niezapomniane<br>atrakcje.",
+        projects_sub: "Od wschodu do zachodu słońca Mont Passot oferuje wiele atrakcji dla wszystkich odwiedzających.",
+        project_hud_activity: "ATRAKCJA",
+        project_hud_everyday: "CODZIENNIE",
+        project_hud_hike: "WĘDRÓWKA",
+        project_num1: "ATRAKCJA 01",
+        project_title1: "Zachód<br>słońca",
+        project_text1: "Mont Passot to najlepsze miejsce na Nosy Be do podziwiania zachodów słońca. Niezapomniane widowisko natury nad Oceanem Indyjskim.",
+        project_meta1a: "Panorama",
+        project_meta1b: "Fotografia",
+        project_meta1c: "Natura",
+        project_num2: "ATRAKCJA 02",
+        project_title2: "Wędrówka<br>& natura",
+        project_text2: "Oznakowane szlaki, odkrywanie endemicznej flory i fauny, obserwacja ptaków: zanurzenie w sercu natury Nosy Be.",
+        project_meta2a: "Wędrówka",
+        project_meta2b: "Bioróżnorodność",
+        project_meta2c: "Odkrywanie",
+        project_btn: "Dowiedz się więcej",
+        stations_label: "Dostęp",
+        stations_title: "Jak dojechać",
+        station_sub: "Sposób dostępu",
+        station1_title: "Samochodem",
+        station2_title: "Pieszo",
+        station3_title: "Wycieczka",
+        numbers_altitude: "Wysokość",
+        numbers_panorama: "Panorama",
+        numbers_lakes: "Jeziora wulkaniczne",
+        numbers_sunset: "Wyjątkowy zachód słońca",
+        gallery_label: "Galeria",
+        gallery_title: "Mont Passot na zdjęciach",
+        cta_label: "Odwiedź Mont Passot",
+        cta_title: "Przyjdź i podziwiaj<br>panoramę.",
+        cta_text: "Niezależnie od tego, czy jesteś fotografem, wędrowcem czy po prostu szukasz naturalnego piękna, Mont Passot czeka na Ciebie na Nosy Be.",
+        cta_btn: "Skontaktuj się z nami",
+        footer_desc: "Mont Passot — Naturalne i panoramiczne miejsce Nosy Be, Madagaskar. Wyjątkowa panorama Oceanu Indyjskiego i jezior wulkanicznych.",
+        footer_nav: "Nawigacja",
+        footer_nav1: "Odkryj",
+        footer_nav2: "Historia",
+        footer_nav3: "Galeria",
+        footer_nav4: "Atrakcje",
+        footer_nav5: "Departamenty",
+        footer_see: "Do zobaczenia",
+        footer_see1: "Panorama 360°",
+        footer_see2: "Jeziora wulkaniczne",
+        footer_see3: "Zachód słońca",
+        footer_see4: "Bioróżnorodność",
+        footer_contact: "Kontakt",
+        footer_contact_loc: "Nosy Be, Madagaskar",
+        footer_partners: "Nasi partnerzy",
+        modal1_title: "Prezentacja",
+        modal1_p1: "Mont Passot to najwyższy punkt Nosy Be, na wysokości 329 metrów. Oferuje widok 360° na wyspę, sąsiednie wyspy i Ocean Indyjski.",
+        modal1_p2: "Dawny wulkan, miejsce to gości kilka jezior zajmujących kratery, a także wyjątkową endemiczną florę i faunę.",
+        modal1_p3: "Jest to dziś jedno z najczęściej odwiedzanych miejsc na Nosy Be, cenione za panoramy i spektakularne zachody słońca.",
+        modal2_title: "Jeziora wulkaniczne",
+        modal2_li1: "Utworzone w dawnych kraterach wulkanicznych",
+        modal2_li2: "Święte jeziora i chronione środowiska naturalne",
+        modal2_li3: "Schronienie dla wielu gatunków zwierząt i roślin",
+        modal2_li4: "Miejsce o znaczeniu geologicznym i naukowym",
+        modal3_title: "Kluczowe liczby",
+        modal3_li1: "<strong>329 m:</strong> wysokość Mont Passot",
+        modal3_li2: "<strong>360°:</strong> panorama na Nosy Be i Ocean Indyjski",
+        modal3_li3: "<strong>3 jeziora:</strong> jeziora wulkaniczne widoczne ze szczytu",
+        modal3_li4: "<strong>1 miejsce:</strong> obowiązkowy punkt na Nosy Be",
+        modal4_title: "Do odkrycia",
+        modal4_p: "Odkryj atrakcje i wydarzenia Mont Passot:",
+        modal4_li1: "Spektakularne zachody słońca",
+        modal4_li2: "Wędrówki i szlaki przyrodnicze",
+        modal4_li3: "Obserwacja ptaków i dzikiej przyrody",
+        modal4_li4: "Fotografia panoramiczna",
+        modal4_li5: "Odkrywanie jezior wulkanicznych",
+        back_top: "Powrót na górę"
+    },
+    it: {
+        nav_home: "Home",
+        nav_about: "Chi siamo",
+        nav_circuits: "Circuiti",
+        nav_products: "Prodotti",
+        nav_history: "Storia",
+        nav_contact: "Contatti",
+        hero_line1: "Scopri",
+        hero_line2: "il Monte",
+        hero_line3: "Passot.",
+        hero_sub: "Panorama eccezionale sull'Oceano Indiano e sui laghi vulcanici di Nosy Be. Un sito naturale iconico a 329 metri di altitudine.",
+        hero_btn1: "Scopri il sito",
+        hero_btn2: "Vedi la galleria",
+        scroll: "Scorri",
+        marquee1: "Panorama 360°",
+        marquee2: "Laghi vulcanici",
+        marquee3: "Tramonto",
+        marquee4: "Escursioni",
+        marquee5: "Biodiversità",
+        marquee6: "Fotografia",
+        video_label: "In video",
+        video_title: "Il Monte Passot in immagini",
+        video_caption: "Scopri il panorama del Monte Passot in video",
+        intro_label: "Il nostro sito",
+        intro_title1: "Un panorama",
+        intro_title2: "eccezionale",
+        intro_title3: "sull'Oceano Indiano.",
+        intro_text1: "Il Monte Passot è il punto più alto di Nosy Be, offrendo una vista a 360° sull'isola, sui suoi laghi vulcanici e sull'Oceano Indiano. Un luogo imperdibile per gli amanti della natura e della fotografia.",
+        intro_text2: "Accessibile in auto o a piedi, il sito accoglie visitatori e ricercatori per ammirare tramonti spettacolari e scoprire la biodiversità unica di Nosy Be.",
+        intro_btn: "Scopri la storia",
+        research_label: "Punti di interesse",
+        research_title: "Cosa vedere",
+        research_sub: "Quattro motivi per visitare il Monte Passot, tra natura, panorama e biodiversità.",
+        research_code1: "PUNTO 01",
+        research_card1_title: "Panorama 360°",
+        research_card1_text: "Vista mozzafiato su Nosy Be, sulle isole vicine e sull'Oceano Indiano.",
+        research_code2: "PUNTO 02",
+        research_card2_title: "Laghi vulcanici",
+        research_card2_text: "Scopri i laghi sacri e le formazioni vulcaniche uniche del sito.",
+        research_code3: "PUNTO 03",
+        research_card3_title: "Tramonto",
+        research_card3_text: "Il miglior spot di Nosy Be per ammirare i tramonti.",
+        research_code4: "PUNTO 04",
+        research_card4_title: "Biodiversità",
+        research_card4_text: "Flora e fauna endemiche, uccelli e panorami naturali preservati.",
+        history_label: "La nostra storia",
+        history_title: "Un sito ricco di storia",
+        history_sub: "Il Monte Passot è un luogo emblematico di Nosy Be, sia sito naturale protetto, punto panoramico imperdibile e testimone della storia vulcanica dell'isola.",
+        history_year1: "Origini",
+        history_h1: "Un antico vulcano",
+        history_p1: "Il Monte Passot è un antico vulcano i cui crateri oggi ospitano laghi. La sua cima, a 329 metri, costituisce il punto più alto di Nosy Be.",
+        history_year2: "Oggi",
+        history_h2: "Un sito turistico importante",
+        history_p2: "Il Monte Passot è oggi uno dei siti più visitati di Nosy Be, apprezzato per i suoi panorami e i suoi tramonti spettacolari.",
+        history_year3: "Preservazione",
+        history_h3: "Un patrimonio da proteggere",
+        history_p3: "Il sito è oggetto di azioni di preservazione per mantenere la sua integrità naturale e permettere alle generazioni future di goderne.",
+        musee_label: "Patrimonio naturale",
+        musee_title: "Galleria del Monte Passot",
+        musee_sub: "Scopri in immagini la bellezza del Monte Passot, i suoi laghi, i suoi panorami e i suoi tramonti.",
+        musee_card1_title: "Presentazione",
+        musee_card1_sub: "Il sito",
+        musee_card1_text: "Il Monte Passot, punto più alto di Nosy Be, offre un panorama unico sull'Oceano Indiano e sui laghi vulcanici.",
+        musee_card2_title: "I laghi",
+        musee_card2_sub: "Vulcanesimo",
+        musee_card2_text: "I laghi vulcanici del Monte Passot sono formazioni naturali uniche, testimoni dell'attività vulcanica passata.",
+        musee_card3_title: "Numeri chiave",
+        musee_card3_sub: "329 m di altitudine",
+        musee_card3_text: "329 metri di altitudine, punto più alto di Nosy Be, vista a 360° sull'isola e sull'oceano.",
+        musee_card4_title: "Da scoprire",
+        musee_card4_sub: "Attività",
+        musee_card4_text: "Escursioni, fotografia, osservazione degli uccelli, tramonto: molte attività ti aspettano.",
+        musee_card_btn: "Scopri di più",
+        info_hours_title: "Orari di apertura",
+        info_hours_p1: "<strong>Accesso:</strong> Tutti i giorni",
+        info_hours_p2: "<strong>Momento migliore:</strong> Tramonto",
+        info_hours_note: "Si consiglia di venire la mattina presto o nel tardo pomeriggio per godere del miglior panorama.",
+        info_access_title: "Accesso",
+        info_access_p1: "<strong>In auto:</strong> Strada asfaltata fino alla cima",
+        info_access_p2: "<strong>A piedi:</strong> Sentiero escursionistico accessibile",
+        info_access_li1: "Portare acqua",
+        info_access_li2: "Scarpe da trekking consigliate",
+        info_access_li3: "Macchina fotografica consigliata",
+        info_rules_title: "Regolamento del sito",
+        info_rules_li1: "Rispettare la natura e i sentieri segnalati",
+        info_rules_li2: "Non lasciare rifiuti sul posto",
+        info_rules_li3: "Divieto di accendere fuochi",
+        projects_label: "Cosa fare sul posto",
+        projects_title: "Attività<br>imperdibili.",
+        projects_sub: "Dall'alba al tramonto, il Monte Passot offre numerose attività per tutti i visitatori.",
+        project_hud_activity: "ATTIVITÀ",
+        project_hud_everyday: "TUTTI I GIORNI",
+        project_hud_hike: "ESCURSIONE",
+        project_num1: "ATTIVITÀ 01",
+        project_title1: "Tramonto",
+        project_text1: "Il Monte Passot è il miglior spot di Nosy Be per ammirare i tramonti. Uno spettacolo naturale indimenticabile sopra l'Oceano Indiano.",
+        project_meta1a: "Panorama",
+        project_meta1b: "Fotografia",
+        project_meta1c: "Natura",
+        project_num2: "ATTIVITÀ 02",
+        project_title2: "Escursione<br>& natura",
+        project_text2: "Sentieri segnalati, scoperta della flora e della fauna endemiche, osservazione degli uccelli: un'immersione nel cuore della natura di Nosy Be.",
+        project_meta2a: "Escursione",
+        project_meta2b: "Biodiversità",
+        project_meta2c: "Scoperta",
+        project_btn: "Scopri di più",
+        stations_label: "Accesso",
+        stations_title: "Come arrivare",
+        station_sub: "Mezzo di accesso",
+        station1_title: "In auto",
+        station2_title: "A piedi",
+        station3_title: "Escursione",
+        numbers_altitude: "Altitudine",
+        numbers_panorama: "Panorama",
+        numbers_lakes: "Laghi vulcanici",
+        numbers_sunset: "Tramonto unico",
+        gallery_label: "Galleria",
+        gallery_title: "Il Monte Passot in immagini",
+        cta_label: "Visita il Monte Passot",
+        cta_title: "Vieni ad ammirare<br>il panorama.",
+        cta_text: "Che tu sia fotografo, escursionista o semplicemente in cerca di bellezza naturale, il Monte Passot ti aspetta a Nosy Be.",
+        cta_btn: "Contattaci",
+        footer_desc: "Monte Passot — Sito naturale e panoramico di Nosy Be, Madagascar. Panorama eccezionale sull'Oceano Indiano e sui laghi vulcanici.",
+        footer_nav: "Navigazione",
+        footer_nav1: "Scopri",
+        footer_nav2: "Storia",
+        footer_nav3: "Galleria",
+        footer_nav4: "Attività",
+        footer_nav5: "Dipartimenti",
+        footer_see: "Da vedere",
+        footer_see1: "Panorama 360°",
+        footer_see2: "Laghi vulcanici",
+        footer_see3: "Tramonto",
+        footer_see4: "Biodiversità",
+        footer_contact: "Contatti",
+        footer_contact_loc: "Nosy Be, Madagascar",
+        footer_partners: "I nostri partner",
+        modal1_title: "Presentazione",
+        modal1_p1: "Il Monte Passot è il punto più alto di Nosy Be, a 329 metri di altitudine. Offre una vista a 360° sull'isola, sulle isole vicine e sull'Oceano Indiano.",
+        modal1_p2: "Antico vulcano, il sito ospita diversi laghi che occupano i crateri, oltre a una flora e una fauna endemiche notevoli.",
+        modal1_p3: "Oggi è uno dei siti più visitati di Nosy Be, apprezzato per i suoi panorami e i suoi tramonti spettacolari.",
+        modal2_title: "Laghi vulcanici",
+        modal2_li1: "Formati in antichi crateri vulcanici",
+        modal2_li2: "Laghi sacri e ambienti naturali preservati",
+        modal2_li3: "Rifugio per numerose specie animali e vegetali",
+        modal2_li4: "Sito di interesse geologico e scientifico",
+        modal3_title: "Numeri chiave",
+        modal3_li1: "<strong>329 m:</strong> altitudine del Monte Passot",
+        modal3_li2: "<strong>360°:</strong> panorama su Nosy Be e sull'Oceano Indiano",
+        modal3_li3: "<strong>3 laghi:</strong> laghi vulcanici visibili dalla cima",
+        modal3_li4: "<strong>1 sito:</strong> imperdibile di Nosy Be",
+        modal4_title: "Da scoprire",
+        modal4_p: "Scopri le attività e gli eventi del Monte Passot:",
+        modal4_li1: "Tramonti spettacolari",
+        modal4_li2: "Escursioni e sentieri naturalistici",
+        modal4_li3: "Osservazione degli uccelli e della fauna",
+        modal4_li4: "Fotografia panoramica",
+        modal4_li5: "Scoperta dei laghi vulcanici",
+        back_top: "Torna su"
+    },
+    de: {
+        nav_home: "Startseite",
+        nav_about: "Über uns",
+        nav_circuits: "Touren",
+        nav_products: "Produkte",
+        nav_history: "Geschichte",
+        nav_contact: "Kontakt",
+        hero_line1: "Entdecken",
+        hero_line2: "den Mont",
+        hero_line3: "Passot.",
+        hero_sub: "Außergewöhnliches Panorama über den Indischen Ozean und die Vulkansseen von Nosy Be. Ein ikonischer Naturort auf 329 Metern Höhe.",
+        hero_btn1: "Den Ort entdecken",
+        hero_btn2: "Galerie ansehen",
+        scroll: "Scrollen",
+        marquee1: "360°-Panorama",
+        marquee2: "Vulkansseen",
+        marquee3: "Sonnenuntergang",
+        marquee4: "Wanderung",
+        marquee5: "Biodiversität",
+        marquee6: "Fotografie",
+        video_label: "Im Video",
+        video_title: "Der Mont Passot in Bildern",
+        video_caption: "Entdecken Sie das Panorama des Mont Passot im Video",
+        intro_label: "Unser Ort",
+        intro_title1: "Ein außergewöhnliches",
+        intro_title2: "Panorama",
+        intro_title3: "über dem Indischen Ozean.",
+        intro_text1: "Der Mont Passot ist der höchste Punkt von Nosy Be und bietet eine 360°-Aussicht auf die Insel, ihre Vulkansseen und den Indischen Ozean. Ein Muss für Natur- und Fotografieliebhaber.",
+        intro_text2: "Mit dem Auto oder zu Fuß erreichbar, empfängt der Ort Besucher und Forscher, die spektakuläre Sonnenuntergänge bewundern und die einzigartige Biodiversität von Nosy Be entdecken möchten.",
+        intro_btn: "Geschichte entdecken",
+        research_label: "Sehenswürdigkeiten",
+        research_title: "Was man sehen sollte",
+        research_sub: "Vier Gründe, den Mont Passot zu besuchen: Natur, Panorama und Biodiversität.",
+        research_code1: "PUNKT 01",
+        research_card1_title: "360°-Panorama",
+        research_card1_text: "Atemberaubende Aussicht auf Nosy Be, die Nachbarinseln und den Indischen Ozean.",
+        research_code2: "PUNKT 02",
+        research_card2_title: "Vulkansseen",
+        research_card2_text: "Entdecken Sie die heiligen Seen und einzigartigen vulkanischen Formationen des Ortes.",
+        research_code3: "PUNKT 03",
+        research_card3_title: "Sonnenuntergang",
+        research_card3_text: "Der beste Ort auf Nosy Be, um Sonnenuntergänge zu bewundern.",
+        research_code4: "PUNKT 04",
+        research_card4_title: "Biodiversität",
+        research_card4_text: "Endemische Flora und Fauna, Vögel und erhaltene natürliche Panoramen.",
+        history_label: "Unsere Geschichte",
+        history_title: "Ein geschichtsträchtiger Ort",
+        history_sub: "Der Mont Passot ist ein emblematischer Ort von Nosy Be: geschütztes Naturgebiet, unverzichtbarer Aussichtspunkt und Zeuge der vulkanischen Geschichte der Insel.",
+        history_year1: "Ursprünge",
+        history_h1: "Ein alter Vulkan",
+        history_p1: "Der Mont Passot ist ein alter Vulkan, dessen Krater heute Seen beherbergen. Sein Gipfel auf 329 Metern ist der höchste Punkt von Nosy Be.",
+        history_year2: "Heute",
+        history_h2: "Ein bedeutender touristischer Ort",
+        history_p2: "Der Mont Passot ist heute einer der meistbesuchten Orte von Nosy Be, geschätzt für seine Panoramen und spektakulären Sonnenuntergänge.",
+        history_year3: "Erhaltung",
+        history_h3: "Ein zu schützendes Erbe",
+        history_p3: "Der Ort ist Gegenstand von Erhaltungsmaßnahmen, um seine natürliche Integrität zu bewahren und zukünftigen Generationen die Nutzung zu ermöglichen.",
+        musee_label: "Naturerbe",
+        musee_title: "Galerie des Mont Passot",
+        musee_sub: "Entdecken Sie in Bildern die Schönheit des Mont Passot, seine Seen, Panoramen und Sonnenuntergänge.",
+        musee_card1_title: "Präsentation",
+        musee_card1_sub: "Der Ort",
+        musee_card1_text: "Der Mont Passot, höchster Punkt von Nosy Be, bietet ein einzigartiges Panorama über den Indischen Ozean und die Vulkansseen.",
+        musee_card2_title: "Die Seen",
+        musee_card2_sub: "Vulkanismus",
+        musee_card2_text: "Die Vulkansseen des Mont Passot sind einzigartige natürliche Formationen und Zeugen vergangener vulkanischer Aktivität.",
+        musee_card3_title: "Zahlen & Fakten",
+        musee_card3_sub: "329 m Höhe",
+        musee_card3_text: "329 Meter Höhe, höchster Punkt von Nosy Be, 360°-Aussicht auf die Insel und den Ozean.",
+        musee_card4_title: "Zu entdecken",
+        musee_card4_sub: "Aktivitäten",
+        musee_card4_text: "Wandern, Fotografie, Vogelbeobachtung, Sonnenuntergang: viele Aktivitäten erwarten Sie.",
+        musee_card_btn: "Mehr erfahren",
+        info_hours_title: "Öffnungszeiten",
+        info_hours_p1: "<strong>Zugang:</strong> Täglich",
+        info_hours_p2: "<strong>Beste Zeit:</strong> Sonnenuntergang",
+        info_hours_note: "Es wird empfohlen, früh morgens oder am späten Nachmittag zu kommen, um das beste Panorama zu genießen.",
+        info_access_title: "Zugang",
+        info_access_p1: "<strong>Mit dem Auto:</strong> Asphaltierte Straße bis zum Gipfel",
+        info_access_p2: "<strong>Zu Fuß:</strong> Zugänglicher Wanderweg",
+        info_access_li1: "Wasser mitnehmen",
+        info_access_li2: "Wanderschuhe empfohlen",
+        info_access_li3: "Kamera empfohlen",
+        info_rules_title: "Regeln des Ortes",
+        info_rules_li1: "Respektieren Sie die Natur und markierte Wege",
+        info_rules_li2: "Lassen Sie keinen Müll zurück",
+        info_rules_li3: "Feuer machen verboten",
+        projects_label: "Vor Ort zu tun",
+        projects_title: "Unverzichtbare<br>Aktivitäten.",
+        projects_sub: "Vom Sonnenaufgang bis zum Sonnenuntergang bietet der Mont Passot viele Aktivitäten für alle Besucher.",
+        project_hud_activity: "AKTIVITÄT",
+        project_hud_everyday: "JEDEN TAG",
+        project_hud_hike: "WANDERUNG",
+        project_num1: "AKTIVITÄT 01",
+        project_title1: "Sonnenuntergang",
+        project_text1: "Der Mont Passot ist der beste Ort auf Nosy Be, um Sonnenuntergänge zu bewundern. Ein unvergessliches Naturschauspiel über dem Indischen Ozean.",
+        project_meta1a: "Panorama",
+        project_meta1b: "Fotografie",
+        project_meta1c: "Natur",
+        project_num2: "AKTIVITÄT 02",
+        project_title2: "Wanderung<br>& Natur",
+        project_text2: "Markierte Wege, Entdeckung der endemischen Flora und Fauna, Vogelbeobachtung: ein Eintauchen in das Herz der Natur von Nosy Be.",
+        project_meta2a: "Wanderung",
+        project_meta2b: "Biodiversität",
+        project_meta2c: "Entdeckung",
+        project_btn: "Mehr erfahren",
+        stations_label: "Zugang",
+        stations_title: "Anreise",
+        station_sub: "Zugangsart",
+        station1_title: "Mit dem Auto",
+        station2_title: "Zu Fuß",
+        station3_title: "Ausflug",
+        numbers_altitude: "Höhe",
+        numbers_panorama: "Panorama",
+        numbers_lakes: "Vulkansseen",
+        numbers_sunset: "Einzigartiger Sonnenuntergang",
+        gallery_label: "Galerie",
+        gallery_title: "Der Mont Passot in Bildern",
+        cta_label: "Besuchen Sie den Mont Passot",
+        cta_title: "Kommen Sie und bewundern Sie<br>das Panorama.",
+        cta_text: "Ob Fotograf, Wanderer oder einfach auf der Suche nach natürlicher Schönheit – der Mont Passot erwartet Sie in Nosy Be.",
+        cta_btn: "Kontaktieren Sie uns",
+        footer_desc: "Mont Passot — Natur- und Panoramaort von Nosy Be, Madagaskar. Außergewöhnliches Panorama über den Indischen Ozean und die Vulkansseen.",
+        footer_nav: "Navigation",
+        footer_nav1: "Entdecken",
+        footer_nav2: "Geschichte",
+        footer_nav3: "Galerie",
+        footer_nav4: "Aktivitäten",
+        footer_nav5: "Abteilungen",
+        footer_see: "Sehenswertes",
+        footer_see1: "360°-Panorama",
+        footer_see2: "Vulkansseen",
+        footer_see3: "Sonnenuntergang",
+        footer_see4: "Biodiversität",
+        footer_contact: "Kontakt",
+        footer_contact_loc: "Nosy Be, Madagaskar",
+        footer_partners: "Unsere Partner",
+        modal1_title: "Präsentation",
+        modal1_p1: "Der Mont Passot ist der höchste Punkt von Nosy Be auf 329 Metern Höhe. Er bietet eine 360°-Aussicht auf die Insel, die Nachbarinseln und den Indischen Ozean.",
+        modal1_p2: "Als ehemaliger Vulkan beherbergt der Ort mehrere Seen in den Kratern sowie bemerkenswerte endemische Flora und Fauna.",
+        modal1_p3: "Er ist heute einer der meistbesuchten Orte von Nosy Be, geschätzt für seine Panoramen und spektakulären Sonnenuntergänge.",
+        modal2_title: "Vulkansseen",
+        modal2_li1: "In alten Vulkankratern entstanden",
+        modal2_li2: "Heilige Seen und erhaltene natürliche Lebensräume",
+        modal2_li3: "Rückzugsort für viele Tier- und Pflanzenarten",
+        modal2_li4: "Ort von geologischem und wissenschaftlichem Interesse",
+        modal3_title: "Zahlen & Fakten",
+        modal3_li1: "<strong>329 m:</strong> Höhe des Mont Passot",
+        modal3_li2: "<strong>360°:</strong> Panorama über Nosy Be und den Indischen Ozean",
+        modal3_li3: "<strong>3 Seen:</strong> Vulkansseen vom Gipfel sichtbar",
+        modal3_li4: "<strong>1 Ort:</strong> ein Muss auf Nosy Be",
+        modal4_title: "Zu entdecken",
+        modal4_p: "Entdecken Sie die Aktivitäten und Veranstaltungen des Mont Passot:",
+        modal4_li1: "Spektakuläre Sonnenuntergänge",
+        modal4_li2: "Wanderungen und Naturwege",
+        modal4_li3: "Vogel- und Wildtierbeobachtung",
+        modal4_li4: "Panoramafotografie",
+        modal4_li5: "Entdeckung der Vulkansseen",
+        back_top: "Nach oben"
+    }
+};
+
+/* =========================================================
+   FONCTION DE TRADUCTION
+========================================================= */
+function setLanguage(lang) {
+    const dict = translations[lang];
+    if (!dict) return;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+            el.innerHTML = dict[key];
+        }
+    });
+    
+    // Mise à jour du drapeau et du texte dans le bouton du dropdown
+    const flagUrls = {
+        fr: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'><rect width='3' height='2' fill='%23fff'/><rect width='1' height='2' fill='%230055A4'/><rect x='2' width='1' height='2' fill='%23EF4135'/></svg>",
+        en: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'><clipPath id='t'><path d='M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z'/></clipPath><path d='M0,0 v30 h60 v-30 z' fill='%2300247d'/><path d='M0,0 L60,30 M60,0 L0,30' stroke='%23fff' stroke-width='6'/><path d='M0,0 L60,30 M60,0 L0,30' clip-path='url(%23t)' stroke='%23cf142b' stroke-width='4'/><path d='M30,0 v30 M0,15 h60' stroke='%23fff' stroke-width='10'/><path d='M30,0 v30 M0,15 h60' stroke='%23cf142b' stroke-width='6'/></svg>",
+        pl: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'><rect width='3' height='1' fill='%23fff'/><rect y='1' width='3' height='1' fill='%23DC143C'/></svg>",
+        it: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'><rect width='3' height='2' fill='%23fff'/><rect width='1' height='2' fill='%23009246'/><rect x='2' width='1' height='2' fill='%23CE2B37'/></svg>",
+        de: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'><rect width='3' height='0.66' fill='%23000'/><rect y='0.66' width='3' height='0.66' fill='%23DD0000'/><rect y='1.33' width='3' height='0.67' fill='%23FFCE00'/></svg>"
+    };
+    const langTexts = { fr: 'FR', en: 'EN', pl: 'PL', it: 'IT', de: 'DE' };
+    
+    document.getElementById('currentFlagImg').src = flagUrls[lang];
+    document.getElementById('currentLangText').textContent = langTexts[lang];
+
+    // Marquer l'option active
+    document.querySelectorAll('.lang-option').forEach(opt => {
+        opt.classList.toggle('active', opt.dataset.lang === lang);
+    });
+    
+    // Fermer le dropdown
+    document.getElementById('langDropdown').classList.remove('open');
+    document.documentElement.lang = lang;
+}
+
+/* =========================================================
+   GESTION DU DROPDOWN LANGUE
+========================================================= */
+const langDropdown = document.getElementById('langDropdown');
+const langDropdownBtn = document.getElementById('langDropdownBtn');
+
+langDropdownBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    langDropdown.classList.toggle('open');
+});
+
+document.querySelectorAll('.lang-option').forEach(opt => {
+    opt.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setLanguage(opt.dataset.lang);
+    });
+});
+
+document.addEventListener('click', () => {
+    langDropdown.classList.remove('open');
+});
+
+/* =========================================================
+   LOADER
+========================================================= */
+(function() {
+    const loader = document.getElementById('loader');
+    const logo = document.getElementById('loaderLogo');
+    const text = 'MONT PASSOT';
+    [...text].forEach((c, i) => {
+        const s = document.createElement('span');
+        s.textContent = c === ' ' ? '\u00A0' : c;
+        s.style.animationDelay = (i * 0.08) + 's';
+        logo.appendChild(s);
+    });
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            loader.classList.add('done');
+            document.body.style.overflow = '';
+        }, 2000);
+    });
+    document.body.style.overflow = 'hidden';
+})();
+
+/* =========================================================
+   CURSEUR
+========================================================= */
+(function() {
+    if (matchMedia('(pointer: coarse)').matches) return;
+    const dot = document.getElementById('cursorDot');
+    const ring = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+
+    window.addEventListener('mousemove', e => {
+        mx = e.clientX; my = e.clientY;
+        dot.style.transform = `translate(${mx}px, ${my}px) translate(-50%, -50%)`;
+    });
+
+    function animate() {
+        rx += (mx - rx) * 0.15;
+        ry += (my - ry) * 0.15;
+        ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%)`;
+        requestAnimationFrame(animate);
+    }
+    animate();
+
+    const hoverTargets = document.querySelectorAll('a, button, [data-cursor], .research-card, .musee-card, .station, .gallery-item, .intro-img, .project-dot, .project-arrow, .lang-option, .lang-dropdown-btn');
+    hoverTargets.forEach(el => {
+        el.addEventListener('mouseenter', () => {
+            ring.classList.add('hover');
+            dot.classList.add('hover');
+        });
+        el.addEventListener('mouseleave', () => {
+            ring.classList.remove('hover');
+            dot.classList.remove('hover');
+        });
+    });
+    document.querySelectorAll('.btn, .nav-button, .musee-nav, .stations-nav, .project-arrow').forEach(el => {
+        el.addEventListener('mouseenter', () => ring.classList.add('square'));
+        el.addEventListener('mouseleave', () => ring.classList.remove('square'));
+    });
+})();
+
+/* =========================================================
+   SCROLL PROGRESS + BOUTON RETOUR
+========================================================= */
+const scrollProgress = document.getElementById('scrollProgress');
+const backHandBtn = document.getElementById('backHandBtn');
+
+window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const p = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+    scrollProgress.style.width = p + '%';
+    if (window.scrollY > 400) backHandBtn.classList.add('visible');
+    else backHandBtn.classList.remove('visible');
+}, { passive: true });
+
+backHandBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+/* =========================================================
+   HEADER SCROLL + MENU
+========================================================= */
+const header = document.getElementById('header');
+const navbar = document.getElementById('navbar');
+const menuToggle = document.getElementById('menuToggle');
+
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+}, { passive: true });
+
+menuToggle.addEventListener('click', () => navbar.classList.toggle('mobile-open'));
+document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => navbar.classList.remove('mobile-open'));
+});
+
+/* =========================================================
+   SCROLL REVEAL
+========================================================= */
+const revealElements = document.querySelectorAll('.reveal, .slide-left, .slide-right');
+const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            revealObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.12, rootMargin: '0px 0px -80px 0px' });
+revealElements.forEach(el => revealObserver.observe(el));
+
+/* =========================================================
+   SPLIT LETTER
+========================================================= */
+function splitLetters(element) {
+    const text = element.textContent;
+    element.innerHTML = '';
+    [...text].forEach((char, i) => {
+        const span = document.createElement('span');
+        span.textContent = char === ' ' ? '\u00A0' : char;
+        span.className = 'split-letter';
+        span.style.transitionDelay = `${i * 0.03}s`;
+        element.appendChild(span);
+    });
+    return element.querySelectorAll('.split-letter');
+}
+document.querySelectorAll('.shimmer').forEach(el => {
+    const letters = splitLetters(el);
+    const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                letters.forEach(l => l.classList.add('active'));
+                obs.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.3 });
+    obs.observe(el);
+});
+
+/* =========================================================
+   HERO CAROUSEL (MAINTENANT SANS TEXTE)
+========================================================= */
+const heroSlides = document.querySelectorAll('.hero-slide');
+let currentSlide = 0;
+
+setInterval(() => {
+    heroSlides[currentSlide].classList.remove('active');
+    currentSlide = (currentSlide + 1) % heroSlides.length;
+    heroSlides[currentSlide].classList.add('active');
+}, 5000);
+
+/* =========================================================
+   PARTICULES
+========================================================= */
+const particlesContainer = document.getElementById('particles');
+if (particlesContainer) {
+    for (let i = 0; i < 30; i++) {
+        const p = document.createElement('span');
+        p.style.left = Math.random() * 100 + '%';
+        p.style.bottom = '-10px';
+        p.style.animationDuration = (8 + Math.random() * 12) + 's';
+        p.style.animationDelay = (Math.random() * 10) + 's';
+        const size = (2 + Math.random() * 4) + 'px';
+        p.style.width = size;
+        p.style.height = size;
+        if (Math.random() > 0.7) {
+            p.style.background = '#d9a441';
+            p.style.boxShadow = '0 0 12px #d9a441';
+        }
+        particlesContainer.appendChild(p);
+    }
+}
+
+/* =========================================================
+   TILT 3D
+========================================================= */
+document.querySelectorAll('[data-tilt]').forEach(card => {
+    card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const x = e.clientX - r.left;
+        const y = e.clientY - r.top;
+        const rx = ((y / r.height) - 0.5) * -12;
+        const ry = ((x / r.width) - 0.5) * 12;
+        card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-10px)`;
+    });
+    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+});
+
+/* =========================================================
+   BOUTONS MAGNÉTIQUES
+========================================================= */
+document.querySelectorAll('[data-magnetic]').forEach(btn => {
+    btn.addEventListener('mousemove', e => {
+        const r = btn.getBoundingClientRect();
+        const x = e.clientX - r.left - r.width / 2;
+        const y = e.clientY - r.top - r.height / 2;
+        btn.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+    });
+    btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
+});
+
+/* =========================================================
+   COMPTEURS
+========================================================= */
+const counters = document.querySelectorAll('[data-count]');
+const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const el = entry.target;
+            const target = parseInt(el.dataset.count);
+            const suffix = el.dataset.suffix || '';
+            let cur = 0;
+            const step = target / 60;
+            const tick = () => {
+                cur += step;
+                if (cur < target) {
+                    el.textContent = Math.floor(cur) + suffix;
+                    requestAnimationFrame(tick);
+                } else {
+                    el.textContent = target + suffix;
+                }
+            };
+            tick();
+            counterObserver.unobserve(el);
+        }
+    });
+}, { threshold: 0.5 });
+counters.forEach(c => counterObserver.observe(c));
+
+/* =========================================================
+   MODAL SYSTEM
+========================================================= */
+function openModal(id) {
+    const modal = document.getElementById(id);
+    if (modal) {
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+}
+function closeModal(event) {
+    if (event) {
+        if (event.target.classList.contains('modal-overlay') || event.target.classList.contains('modal-close')) {
+            const modal = event.target.closest('.modal-overlay');
+            if (modal) {
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+    } else {
+        document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('active'));
+        document.body.style.overflow = '';
+    }
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+/* =========================================================
+   SMOOTH SCROLL
+========================================================= */
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target && this.getAttribute('href') !== '#') {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    });
+});
+
+/* =========================================================
+   CARROUSEL PROJETS
+========================================================= */
+document.querySelectorAll('[data-project-carousel]').forEach(carousel => {
+    const slides = Array.from(carousel.querySelectorAll('.project-slide'));
+    const dots = Array.from(carousel.querySelectorAll('.project-dot'));
+    const prevBtn = carousel.querySelector('.project-arrow.prev');
+    const nextBtn = carousel.querySelector('.project-arrow.next');
+    const counter = carousel.querySelector('.project-counter .cur');
+    let idx = 0;
+    let autoplay;
+
+    function update() {
+        slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+        dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+        if (counter) counter.textContent = String(idx + 1).padStart(2, '0');
+    }
+    function next() { idx = (idx + 1) % slides.length; update(); }
+    function prev() { idx = (idx - 1 + slides.length) % slides.length; update(); }
+
+    if (nextBtn) nextBtn.addEventListener('click', (e) => { e.stopPropagation(); next(); resetAuto(); });
+    if (prevBtn) prevBtn.addEventListener('click', (e) => { e.stopPropagation(); prev(); resetAuto(); });
+    dots.forEach((d, i) => d.addEventListener('click', (e) => {
+        e.stopPropagation();
+        idx = i;
+        update();
+        resetAuto();
+    }));
+
+    function startAuto() { autoplay = setInterval(next, 4500); }
+    function resetAuto() { clearInterval(autoplay); startAuto(); }
+
+    startAuto();
+    update();
+});
+
+/* =========================================================
+   CARROUSEL GALERIE
+========================================================= */
+(function() {
+    const carousel = document.getElementById('museeCarousel');
+    if (!carousel) return;
+    const items = Array.from(carousel.querySelectorAll('.musee-card'));
+    const prevBtn = document.getElementById('museePrev');
+    const nextBtn = document.getElementById('museeNext');
+    let currentIndex = 0;
+    let autoplay;
+
+    function updateCarousel() {
+        items.forEach((item, index) => {
+            item.classList.remove('active', 'prev', 'next', 'hidden-left', 'hidden-right');
+            let diff = index - currentIndex;
+            if (diff > items.length / 2) diff -= items.length;
+            if (diff < -items.length / 2) diff += items.length;
+            if (diff === 0) item.classList.add('active');
+            else if (diff === -1) item.classList.add('prev');
+            else if (diff === 1) item.classList.add('next');
+            else if (diff < -1) item.classList.add('hidden-left');
+            else if (diff > 1) item.classList.add('hidden-right');
+        });
+    }
+    function nextSlide() { currentIndex = (currentIndex + 1) % items.length; updateCarousel(); }
+    function prevSlide() { currentIndex = (currentIndex - 1 + items.length) % items.length; updateCarousel(); }
+    if (nextBtn) nextBtn.addEventListener('click', () => { nextSlide(); resetAutoplay(); });
+    if (prevBtn) prevBtn.addEventListener('click', () => { prevSlide(); resetAutoplay(); });
+    items.forEach((item, index) => {
+        const img = item.querySelector('img');
+        if (img) {
+            img.addEventListener('click', (e) => {
+                if (index !== currentIndex) {
+                    e.stopPropagation();
+                    currentIndex = index;
+                    updateCarousel();
+                    resetAutoplay();
+                }
+            });
+        }
+    });
+    function startAutoplay() { autoplay = setInterval(nextSlide, 6000); }
+    function resetAutoplay() { clearInterval(autoplay); startAutoplay(); }
+    startAutoplay();
+    updateCarousel();
+})();
+
+/* =========================================================
+   CARROUSEL ACCÈS
+========================================================= */
+(function() {
+    const carousel = document.getElementById('stationsCarousel');
+    if (!carousel) return;
+    const items = Array.from(carousel.querySelectorAll('.station'));
+    const prevBtn = document.getElementById('stationsPrev');
+    const nextBtn = document.getElementById('stationsNext');
+    let currentIndex = 0;
+    let autoplay;
+
+    function updateCarousel() {
+        items.forEach((item, index) => {
+            item.classList.remove('active', 'prev', 'next', 'hidden-left', 'hidden-right');
+            let diff = index - currentIndex;
+            if (diff > items.length / 2) diff -= items.length;
+            if (diff < -items.length / 2) diff += items.length;
+            if (diff === 0) item.classList.add('active');
+            else if (diff === -1) item.classList.add('prev');
+            else if (diff === 1) item.classList.add('next');
+            else if (diff < -1) item.classList.add('hidden-left');
+            else if (diff > 1) item.classList.add('hidden-right');
+        });
+    }
+    function nextSlide() { currentIndex = (currentIndex + 1) % items.length; updateCarousel(); }
+    function prevSlide() { currentIndex = (currentIndex - 1 + items.length) % items.length; updateCarousel(); }
+    if (nextBtn) nextBtn.addEventListener('click', () => { nextSlide(); resetAutoplay(); });
+    if (prevBtn) prevBtn.addEventListener('click', () => { prevSlide(); resetAutoplay(); });
+    function startAutoplay() { autoplay = setInterval(nextSlide, 6000); }
+    function resetAutoplay() { clearInterval(autoplay); startAutoplay(); }
+    startAutoplay();
+    updateCarousel();
+})();
+</script>
+
+</body>
+</html>

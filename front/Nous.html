@@ -43,12 +43,12 @@
             <img src="Follio/Logo/MPassot.jfif" alt="Logo Mont Passot" class="logo-img">
         </a>
         <ul class="nav-links">
-            <li><a href="Accueil.html" data-i18n="nav_home">Accueil</a></li>
-            <li><a href="Nous.html" class="active" data-i18n="nav_about">Qui sommes-nous</a></li>
-            <li><a href="Circuits.html" data-i18n="nav_circuits">Circuits</a></li>
-            <li><a href="Produits.html" data-i18n="nav_products">Produits</a></li>
-            <li><a href="Capitaine.html" data-i18n="nav_history">Histoire</a></li>
-            <li><a href="Contact.html" data-i18n="nav_contact">Contact</a></li>
+            <li><a href="Accueil.html" data-i18n="nav_home">{!! $t('nav_home') !!}</a></li>
+            <li><a href="Nous.html" class="active" data-i18n="nav_about">{!! $t('nav_about') !!}</a></li>
+            <li><a href="Circuits.html" data-i18n="nav_circuits">{!! $t('nav_circuits') !!}</a></li>
+            <li><a href="Produits.html" data-i18n="nav_products">{!! $t('nav_products') !!}</a></li>
+            <li><a href="Capitaine.html" data-i18n="nav_history">{!! $t('nav_history') !!}</a></li>
+            <li><a href="Contact.html" data-i18n="nav_contact">{!! $t('nav_contact') !!}</a></li>
         </ul>
         
         <!-- SÉLECTEUR DE LANGUE (STYLE ACCUEIL) -->
@@ -102,29 +102,29 @@
     </div>
 
     <div class="hero-about-content">
-        <div class="section-label" data-i18n="about_label">Qui sommes-nous</div>
+        <div class="section-label" data-i18n="about_label">{!! $t('about_label') !!}</div>
         <h1>
-            <span data-i18n="about_title1">Les gardiens</span><br>
-            <span class="italic" data-i18n="about_title2">du Mont</span><br>
-            <span data-i18n="about_title3">Passot.</span>
+            <span data-i18n="about_title1">{!! $t('about_title1') !!}</span><br>
+            <span class="italic" data-i18n="about_title2">{!! $t('about_title2') !!}</span><br>
+            <span data-i18n="about_title3">{!! $t('about_title3') !!}</span>
         </h1>
-        <p data-i18n="about_sub">Une équipe passionnée qui veille sur l'un des sites naturels les plus emblématiques de Nosy Be, entre préservation, découverte et partage.</p>
+        <p data-i18n="about_sub">{!! $t('about_sub') !!}</p>
         <div class="hero-about-stats">
             <div class="hero-about-stat">
                 <b>329 m</b>
-                <span data-i18n="stat_altitude">Altitude</span>
+                <span data-i18n="stat_altitude">{!! $t('stat_altitude') !!}</span>
             </div>
             <div class="hero-about-stat">
                 <b>10</b>
-                <span data-i18n="stat_team">Membres d'équipe</span>
+                <span data-i18n="stat_team">{!! $t('stat_team') !!}</span>
             </div>
             <div class="hero-about-stat">
                 <b>8</b>
-                <span data-i18n="stat_lakes">Lacs sacrés</span>
+                <span data-i18n="stat_lakes">{!! $t('stat_lakes') !!}</span>
             </div>
             <div class="hero-about-stat">
                 <b>360°</b>
-                <span data-i18n="stat_panorama">Panorama</span>
+                <span data-i18n="stat_panorama">{!! $t('stat_panorama') !!}</span>
             </div>
         </div>
     </div>
@@ -142,25 +142,25 @@
                 <div class="mission-img" data-cursor><img src="Follio/Img/Nous/Site.jpg" alt="Coucher de soleil"></div>
             </div>
             <div class="mission-text reveal slide-right">
-                <div class="section-label" data-i18n="mission_label">Notre mission</div>
-                <h2 class="section-title" data-i18n="mission_title">Préserver, partager, transmettre.</h2>
-                <p data-i18n="mission_p1">Le Mont Passot n'est pas seulement un site naturel : c'est un héritage. Point culminant de Nosy Be à <span class="highlight">329 mètres</span> d'altitude, il abrite huit lacs sacrés, une biodiversité unique et une histoire millénaire.</p>
-                <p data-i18n="mission_p2">Notre équipe œuvre chaque jour pour préserver ce patrimoine, accueillir les visiteurs du monde entier et transmettre aux générations futures la beauté et les légendes de ce lieu exceptionnel.</p>
+                <div class="section-label" data-i18n="mission_label">{!! $t('mission_label') !!}</div>
+                <h2 class="section-title" data-i18n="mission_title">{!! $t('mission_title') !!}</h2>
+                <p data-i18n="mission_p1">{!! $t('mission_p1') !!}</p>
+                <p data-i18n="mission_p2">{!! $t('mission_p2') !!}</p>
                 <div class="values-grid">
                     <div class="value-card" data-cursor>
                         <div class="value-icon"><i class="fas fa-leaf"></i></div>
-                        <h4 data-i18n="value1_title">Préservation</h4>
-                        <p data-i18n="value1_text">Protéger la nature, les lacs et la biodiversité.</p>
+                        <h4 data-i18n="value1_title">{!! $t('value1_title') !!}</h4>
+                        <p data-i18n="value1_text">{!! $t('value1_text') !!}</p>
                     </div>
                     <div class="value-card" data-cursor>
                         <div class="value-icon"><i class="fas fa-users"></i></div>
-                        <h4 data-i18n="value2_title">Accueil</h4>
-                        <p data-i18n="value2_text">Offrir une expérience authentique et inoubliable.</p>
+                        <h4 data-i18n="value2_title">{!! $t('value2_title') !!}</h4>
+                        <p data-i18n="value2_text">{!! $t('value2_text') !!}</p>
                     </div>
                     <div class="value-card" data-cursor>
                         <div class="value-icon"><i class="fas fa-book-open"></i></div>
-                        <h4 data-i18n="value3_title">Transmission</h4>
-                        <p data-i18n="value3_text">Partager l'histoire et la culture sakalava.</p>
+                        <h4 data-i18n="value3_title">{!! $t('value3_title') !!}</h4>
+                        <p data-i18n="value3_text">{!! $t('value3_text') !!}</p>
                     </div>
                 </div>
             </div>
@@ -174,9 +174,9 @@
 <section class="about-site">
     <div class="container">
         <div class="about-site-head reveal">
-            <div class="section-label" data-i18n="site_label">Le site</div>
-            <h2 class="section-title" data-i18n="site_title">Un lieu, mille histoires.</h2>
-            <p data-i18n="site_text">Le Mont Passot est un ancien volcan dont les cratères abritent aujourd'hui des lacs sacrés. Classé site naturel protégé, il est l'un des lieux les plus visités de Nosy Be et un témoin vivant de l'histoire volcanique de l'île.</p>
+            <div class="section-label" data-i18n="site_label">{!! $t('site_label') !!}</div>
+            <h2 class="section-title" data-i18n="site_title">{!! $t('site_title') !!}</h2>
+            <p data-i18n="site_text">{!! $t('site_text') !!}</p>
         </div>
         <div class="about-cards">
             <div class="about-card reveal reveal-delay-1" data-cursor>
@@ -185,8 +185,8 @@
                     <img src="Follio/Img/Nous/Lac.jpg" alt="Panorama 360°">
                 </div>
                 <div class="about-card-body">
-                    <h3 data-i18n="site_card1_title">Panorama 360°</h3>
-                    <p data-i18n="site_card1_text">Vue à couper le souffle sur Nosy Be, les îles voisines et l'océan Indien.</p>
+                    <h3 data-i18n="site_card1_title">{!! $t('site_card1_title') !!}</h3>
+                    <p data-i18n="site_card1_text">{!! $t('site_card1_text') !!}</p>
                 </div>
             </div>
             <div class="about-card reveal reveal-delay-2" data-cursor>
@@ -195,8 +195,8 @@
                     <img src="Follio/Img/Nous/Coline.jpg" alt="Lacs volcaniques">
                 </div>
                 <div class="about-card-body">
-                    <h3 data-i18n="site_card2_title">Lacs sacrés</h3>
-                    <p data-i18n="site_card2_text">Huit lacs volcaniques, chacun porteur de légendes sakalava uniques.</p>
+                    <h3 data-i18n="site_card2_title">{!! $t('site_card2_title') !!}</h3>
+                    <p data-i18n="site_card2_text">{!! $t('site_card2_text') !!}</p>
                 </div>
             </div>
             <div class="about-card reveal reveal-delay-3" data-cursor>
@@ -205,8 +205,8 @@
                     <img src="Follio/Img/Nous/Biodiversite.jpg" alt="Biodiversité">
                 </div>
                 <div class="about-card-body">
-                    <h3 data-i18n="site_card3_title">Biodiversité</h3>
-                    <p data-i18n="site_card3_text">Flore et faune endémiques, oiseaux tropicaux et sentiers préservés.</p>
+                    <h3 data-i18n="site_card3_title">{!! $t('site_card3_title') !!}</h3>
+                    <p data-i18n="site_card3_text">{!! $t('site_card3_text') !!}</p>
                 </div>
             </div>
         </div>
@@ -219,9 +219,9 @@
 <section class="team" id="team">
     <div class="container">
         <div class="team-head reveal">
-            <div class="section-label" data-i18n="team_label">Notre équipe</div>
-            <h2 class="section-title" data-i18n="team_title">Les visages du Mont Passot.</h2>
-            <p data-i18n="team_text">Une équipe de 10 passionnés qui fait vivre le site au quotidien : guides, gardiens, médiateurs culturels et artisans du patrimoine.</p>
+            <div class="section-label" data-i18n="team_label">{!! $t('team_label') !!}</div>
+            <h2 class="section-title" data-i18n="team_title">{!! $t('team_title') !!}</h2>
+            <p data-i18n="team_text">{!! $t('team_text') !!}</p>
         </div>
 
         <div class="team-grid">
@@ -403,11 +403,11 @@
 ============================================================ -->
 <section class="cta-about">
     <div class="cta-about-content reveal">
-        <div class="section-label" data-i18n="cta_label">Rejoignez-nous</div>
-        <h2><span data-i18n="cta_title1">Venez à</span> <span class="italic" data-i18n="cta_title2">notre rencontre.</span></h2>
-        <p data-i18n="cta_text">Que vous soyez visiteur, partenaire ou passionné de nature, notre équipe vous accueille au Mont Passot pour partager ensemble la beauté de Nosy Be.</p>
+        <div class="section-label" data-i18n="cta_label">{!! $t('cta_label') !!}</div>
+        <h2><span data-i18n="cta_title1">{!! $t('cta_title1') !!}</span> <span class="italic" data-i18n="cta_title2">{!! $t('cta_title2') !!}</span></h2>
+        <p data-i18n="cta_text">{!! $t('cta_text') !!}</p>
         <a href="mailto:contact@montpassot.mg" class="btn btn-primary" data-cursor data-magnetic>
-            <span data-i18n="cta_btn">Nous contacter</span> <span class="arrow">→</span>
+            <span data-i18n="cta_btn">{!! $t('cta_btn') !!}</span> <span class="arrow">→</span>
         </a>
     </div>
 </section>
@@ -423,7 +423,7 @@
                     <img src="Follio/Logo/MPassot.jfif" alt="Logo Mont Passot" class="footer-logo-img">
                 </div>
                 <p class="footer-description" data-i18n="footer_desc">
-                    Mont Passot — Site naturel et panoramique de Nosy Be, Madagascar. Panorama exceptionnel sur l'océan Indien et les lacs volcaniques.
+                    {!! $t('footer_desc') !!}
                 </p>
                 <div class="footer-social">
                     <a href="https://web.facebook.com/profile.php?id=100090406984299" target="_blank" data-cursor aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
@@ -431,33 +431,33 @@
                 </div>
             </div>
             <div>
-                <h4 data-i18n="footer_nav">Navigation</h4>
+                <h4 data-i18n="footer_nav">{!! $t('footer_nav') !!}</h4>
                 <ul>
-                    <li><a href="index.html" data-cursor data-i18n="footer_nav1">Découvrir</a></li>
-                    <li><a href="Nous.html" data-cursor data-i18n="footer_nav2">Qui sommes-nous</a></li>
-                    <li><a href="Circuits.html" data-cursor data-i18n="footer_nav3">Circuits</a></li>
-                    <li><a href="Produits.html" data-cursor data-i18n="footer_nav4">Produits</a></li>
-                    <li><a href="Capitaine.html" data-cursor data-i18n="footer_nav5">Histoire</a></li>
+                    <li><a href="index.html" data-cursor data-i18n="footer_nav1">{!! $t('footer_nav1') !!}</a></li>
+                    <li><a href="Nous.html" data-cursor data-i18n="footer_nav2">{!! $t('footer_nav2') !!}</a></li>
+                    <li><a href="Circuits.html" data-cursor data-i18n="footer_nav3">{!! $t('footer_nav3') !!}</a></li>
+                    <li><a href="Produits.html" data-cursor data-i18n="footer_nav4">{!! $t('footer_nav4') !!}</a></li>
+                    <li><a href="Capitaine.html" data-cursor data-i18n="footer_nav5">{!! $t('footer_nav5') !!}</a></li>
                 </ul>
             </div>
             <div>
-                <h4 data-i18n="footer_quick">En bref</h4>
+                <h4 data-i18n="footer_quick">{!! $t('footer_quick') !!}</h4>
                 <ul>
-                    <li><a href="Nous.html" data-cursor data-i18n="team_label">Notre équipe</a></li>
-                    <li><a href="Circuits.html" data-cursor data-i18n="footer_quick1">Circuits</a></li>
-                    <li><a href="Produits.html" data-cursor data-i18n="footer_quick2">Produits</a></li>
-                    <li><a href="Capitaine.html" data-cursor data-i18n="footer_quick3">Capitaine Passot</a></li>
+                    <li><a href="Nous.html" data-cursor data-i18n="team_label">{!! $t('team_label') !!}</a></li>
+                    <li><a href="Circuits.html" data-cursor data-i18n="footer_quick1">{!! $t('footer_quick1') !!}</a></li>
+                    <li><a href="Produits.html" data-cursor data-i18n="footer_quick2">{!! $t('footer_quick2') !!}</a></li>
+                    <li><a href="Capitaine.html" data-cursor data-i18n="footer_quick3">{!! $t('footer_quick3') !!}</a></li>
                 </ul>
             </div>
             <div>
-                <h4 data-i18n="footer_contact">Contact</h4>
-                <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i> <span data-i18n="footer_contact_loc">Nosy Be, Madagascar</span></div>
+                <h4 data-i18n="footer_contact">{!! $t('footer_contact') !!}</h4>
+                <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i> <span data-i18n="footer_contact_loc">{!! $t('footer_contact_loc') !!}</span></div>
                 <div class="footer-contact-item"><i class="fas fa-phone"></i> <a href="tel:+261 32 03 316 56">+261 32 03 316 56</a></div>
                 <div class="footer-contact-item"><i class="fas fa-envelope"></i> <a href="mailto:montpassot@gmail.com">montpassot@gmail.com</a></div>
             </div>
         </div>
         <div class="footer-logos">
-            <h4 data-i18n="footer_partners">Nos partenaires</h4>
+            <h4 data-i18n="footer_partners">{!! $t('footer_partners') !!}</h4>
             <div class="footer-logos-grid">
                 <img src="Follio/Logo/Commune.jpg" alt="Logo partenaire 1">
                 <img src="Follio/Logo/ORTNB.png" alt="Logo partenaire 2">
@@ -475,163 +475,7 @@
 /* =========================================================
    TRADUCTION MULTILINGUE (TEXTES INCHANGÉS)
 ========================================================= */
-const translations = {
-    fr: {
-        nav_home: "Accueil", nav_about: "Qui sommes-nous", nav_circuits: "Circuits", nav_products: "Produits", nav_history: "Histoire", nav_contact: "Contact",
-        about_label: "Qui sommes-nous",
-        about_title1: "Les gardiens", about_title2: "du Mont", about_title3: "Passot.",
-        about_sub: "Une équipe passionnée qui veille sur l'un des sites naturels les plus emblématiques de Nosy Be, entre préservation, découverte et partage.",
-        stat_altitude: "Altitude", stat_team: "Membres d'équipe", stat_lakes: "Lacs sacrés", stat_panorama: "Panorama",
-        mission_label: "Notre mission",
-        mission_title: "Préserver, partager, transmettre.",
-        mission_p1: "Le Mont Passot n'est pas seulement un site naturel : c'est un héritage. Point culminant de Nosy Be à <span class='highlight'>329 mètres</span> d'altitude, il abrite huit lacs sacrés, une biodiversité unique et une histoire millénaire.",
-        mission_p2: "Notre équipe œuvre chaque jour pour préserver ce patrimoine, accueillir les visiteurs du monde entier et transmettre aux générations futures la beauté et les légendes de ce lieu exceptionnel.",
-        value1_title: "Préservation", value1_text: "Protéger la nature, les lacs et la biodiversité.",
-        value2_title: "Accueil", value2_text: "Offrir une expérience authentique et inoubliable.",
-        value3_title: "Transmission", value3_text: "Partager l'histoire et la culture sakalava.",
-        site_label: "Le site",
-        site_title: "Un lieu, mille histoires.",
-        site_text: "Le Mont Passot est un ancien volcan dont les cratères abritent aujourd'hui des lacs sacrés. Classé site naturel protégé, il est l'un des lieux les plus visités de Nosy Be et un témoin vivant de l'histoire volcanique de l'île.",
-        site_card1_title: "Panorama 360°", site_card1_text: "Vue à couper le souffle sur Nosy Be, les îles voisines et l'océan Indien.",
-        site_card2_title: "Lacs sacrés", site_card2_text: "Huit lacs volcaniques, chacun porteur de légendes sakalava uniques.",
-        site_card3_title: "Biodiversité", site_card3_text: "Flore et faune endémiques, oiseaux tropicaux et sentiers préservés.",
-        team_label: "Notre équipe",
-        team_title: "Les visages du Mont Passot.",
-        team_text: "Une équipe de 10 passionnés qui fait vivre le site au quotidien : guides, gardiens, médiateurs culturels et artisans du patrimoine.",
-        cta_label: "Rejoignez-nous",
-        cta_title1: "Venez à", cta_title2: "notre rencontre.",
-        cta_text: "Que vous soyez visiteur, partenaire ou passionné de nature, notre équipe vous accueille au Mont Passot pour partager ensemble la beauté de Nosy Be.",
-        cta_btn: "Nous contacter",
-        footer_desc: "Mont Passot — Site naturel et panoramique de Nosy Be, Madagascar. Panorama exceptionnel sur l'océan Indien et les lacs volcaniques.",
-        footer_nav: "Navigation", footer_nav1: "Découvrir", footer_nav2: "Qui sommes-nous", footer_nav3: "Circuits", footer_nav4: "Produits", footer_nav5: "Histoire",
-        footer_quick: "En bref", footer_quick1: "Circuits", footer_quick2: "Produits", footer_quick3: "Capitaine Passot",
-        footer_contact: "Contact", footer_contact_loc: "Nosy Be, Madagascar", footer_partners: "Nos partenaires"
-    },
-    en: {
-        nav_home: "Home", nav_about: "About us", nav_circuits: "Tours", nav_products: "Products", nav_history: "History", nav_contact: "Contact",
-        about_label: "About us",
-        about_title1: "The guardians", about_title2: "of Mount", about_title3: "Passot.",
-        about_sub: "A passionate team that watches over one of the most emblematic natural sites of Nosy Be, between preservation, discovery and sharing.",
-        stat_altitude: "Altitude", stat_team: "Team members", stat_lakes: "Sacred lakes", stat_panorama: "Panorama",
-        mission_label: "Our mission",
-        mission_title: "Preserve, share, transmit.",
-        mission_p1: "Mount Passot is not just a natural site: it is a heritage. The highest point of Nosy Be at <span class='highlight'>329 meters</span> altitude, it shelters eight sacred lakes, unique biodiversity and a thousand-year history.",
-        mission_p2: "Our team works every day to preserve this heritage, welcome visitors from around the world and transmit to future generations the beauty and legends of this exceptional place.",
-        value1_title: "Preservation", value1_text: "Protect nature, lakes and biodiversity.",
-        value2_title: "Welcome", value2_text: "Offer an authentic and unforgettable experience.",
-        value3_title: "Transmission", value3_text: "Share the history and Sakalava culture.",
-        site_label: "The site",
-        site_title: "One place, a thousand stories.",
-        site_text: "Mount Passot is an ancient volcano whose craters now shelter sacred lakes. Classified as a protected natural site, it is one of the most visited places in Nosy Be and a living witness to the volcanic history of the island.",
-        site_card1_title: "360° Panorama", site_card1_text: "Breathtaking view over Nosy Be, the neighboring islands and the Indian Ocean.",
-        site_card2_title: "Sacred lakes", site_card2_text: "Eight volcanic lakes, each carrying unique Sakalava legends.",
-        site_card3_title: "Biodiversity", site_card3_text: "Endemic flora and fauna, tropical birds and preserved trails.",
-        team_label: "Our team",
-        team_title: "The faces of Mount Passot.",
-        team_text: "A team of 10 passionate people who bring the site to life every day: guides, guardians, cultural mediators and heritage artisans.",
-        cta_label: "Join us",
-        cta_title1: "Come and", cta_title2: "meet us.",
-        cta_text: "Whether you are a visitor, partner or nature lover, our team welcomes you at Mount Passot to share the beauty of Nosy Be together.",
-        cta_btn: "Contact us",
-        footer_desc: "Mount Passot — Natural and panoramic site of Nosy Be, Madagascar. Exceptional panorama over the Indian Ocean and volcanic lakes.",
-        footer_nav: "Navigation", footer_nav1: "Discover", footer_nav2: "About us", footer_nav3: "Tours", footer_nav4: "Products", footer_nav5: "History",
-        footer_quick: "Quick links", footer_quick1: "Tours", footer_quick2: "Products", footer_quick3: "Captain Passot",
-        footer_contact: "Contact", footer_contact_loc: "Nosy Be, Madagascar", footer_partners: "Our partners"
-    },
-    pl: {
-        nav_home: "Strona główna", nav_about: "O nas", nav_circuits: "Wycieczki", nav_products: "Produkty", nav_history: "Historia", nav_contact: "Kontakt",
-        about_label: "O nas",
-        about_title1: "Strażnicy", about_title2: "Mont", about_title3: "Passot.",
-        about_sub: "Pasjonalny zespół, który czuwa nad jednym z najbardziej emblematycznych miejsc przyrodniczych Nosy Be, między ochroną, odkrywaniem i dzieleniem się.",
-        stat_altitude: "Wysokość", stat_team: "Członkowie zespołu", stat_lakes: "Święte jeziora", stat_panorama: "Panorama",
-        mission_label: "Nasza misja",
-        mission_title: "Chronić, dzielić się, przekazywać.",
-        mission_p1: "Mont Passot to nie tylko miejsce przyrodnicze: to dziedzictwo. Najwyższy punkt Nosy Be na wysokości <span class='highlight'>329 metrów</span>, kryje osiem świętych jezior, wyjątkową bioróżnorodność i tysiącletnią historię.",
-        mission_p2: "Nasz zespół codziennie pracuje, aby chronić to dziedzictwo, przyjmować gości z całego świata i przekazywać przyszłym pokoleniom piękno i legendy tego wyjątkowego miejsca.",
-        value1_title: "Ochrona", value1_text: "Chronić przyrodę, jeziora i bioróżnorodność.",
-        value2_title: "Gościnność", value2_text: "Oferować autentyczne i niezapomniane doświadczenie.",
-        value3_title: "Przekaz", value3_text: "Dzielić się historią i kulturą Sakalava.",
-        site_label: "Miejsce",
-        site_title: "Jedno miejsce, tysiąc historii.",
-        site_text: "Mont Passot to starożytny wulkan, którego kratery kryją dziś święte jeziora. Sklasyfikowany jako chroniony obszar przyrodniczy, jest jednym z najczęściej odwiedzanych miejsc na Nosy Be i żywym świadkiem wulkanicznej historii wyspy.",
-        site_card1_title: "Panorama 360°", site_card1_text: "Zapierający dech widok na Nosy Be, sąsiednie wyspy i Ocean Indyjski.",
-        site_card2_title: "Święte jeziora", site_card2_text: "Osiem jezior wulkanicznych, każde z wyjątkowymi legendami Sakalava.",
-        site_card3_title: "Bioróżnorodność", site_card3_text: "Endemiczna flora i fauna, tropikalne ptaki i chronione szlaki.",
-        team_label: "Nasz zespół",
-        team_title: "Twarze Mont Passot.",
-        team_text: "Zespół 10 pasjonatów, którzy codziennie ożywiają to miejsce: przewodnicy, strażnicy, mediatorzy kulturowi i rzemieślnicy dziedzictwa.",
-        cta_label: "Dołącz do nas",
-        cta_title1: "Przyjdź", cta_title2: "nas poznać.",
-        cta_text: "Niezależnie od tego, czy jesteś gościem, partnerem czy miłośnikiem natury, nasz zespół wita Cię na Mont Passot, aby wspólnie dzielić się pięknem Nosy Be.",
-        cta_btn: "Skontaktuj się z nami",
-        footer_desc: "Mont Passot — Naturalne i panoramiczne miejsce Nosy Be, Madagaskar. Wyjątkowa panorama Oceanu Indyjskiego i jezior wulkanicznych.",
-        footer_nav: "Nawigacja", footer_nav1: "Odkryj", footer_nav2: "O nas", footer_nav3: "Wycieczki", footer_nav4: "Produkty", footer_nav5: "Historia",
-        footer_quick: "W skrócie", footer_quick1: "Wycieczki", footer_quick2: "Produkty", footer_quick3: "Kapitan Passot",
-        footer_contact: "Kontakt", footer_contact_loc: "Nosy Be, Madagaskar", footer_partners: "Nasi partnerzy"
-    },
-    it: {
-        nav_home: "Home", nav_about: "Chi siamo", nav_circuits: "Circuiti", nav_products: "Prodotti", nav_history: "Storia", nav_contact: "Contatti",
-        about_label: "Chi siamo",
-        about_title1: "I guardiani", about_title2: "del Monte", about_title3: "Passot.",
-        about_sub: "Un team appassionato che veglia su uno dei siti naturali più emblematici di Nosy Be, tra preservazione, scoperta e condivisione.",
-        stat_altitude: "Altitudine", stat_team: "Membri del team", stat_lakes: "Laghi sacri", stat_panorama: "Panorama",
-        mission_label: "La nostra missione",
-        mission_title: "Preservare, condividere, trasmettere.",
-        mission_p1: "Il Monte Passot non è solo un sito naturale: è un patrimonio. Punto più alto di Nosy Be a <span class='highlight'>329 metri</span> di altitudine, ospita otto laghi sacri, una biodiversità unica e una storia millenaria.",
-        mission_p2: "Il nostro team lavora ogni giorno per preservare questo patrimonio, accogliere visitatori da tutto il mondo e trasmettere alle generazioni future la bellezza e le leggende di questo luogo eccezionale.",
-        value1_title: "Preservazione", value1_text: "Proteggere la natura, i laghi e la biodiversità.",
-        value2_title: "Accoglienza", value2_text: "Offrire un'esperienza autentica e indimenticabile.",
-        value3_title: "Trasmissione", value3_text: "Condividere la storia e la cultura Sakalava.",
-        site_label: "Il sito",
-        site_title: "Un luogo, mille storie.",
-        site_text: "Il Monte Passot è un antico vulcano i cui crateri oggi ospitano laghi sacri. Classificato come sito naturale protetto, è uno dei luoghi più visitati di Nosy Be e un testimone vivente della storia vulcanica dell'isola.",
-        site_card1_title: "Panorama 360°", site_card1_text: "Vista mozzafiato su Nosy Be, sulle isole vicine e sull'Oceano Indiano.",
-        site_card2_title: "Laghi sacri", site_card2_text: "Otto laghi vulcanici, ognuno portatore di leggende Sakalava uniche.",
-        site_card3_title: "Biodiversità", site_card3_text: "Flora e fauna endemiche, uccelli tropicali e sentieri preservati.",
-        team_label: "Il nostro team",
-        team_title: "I volti del Monte Passot.",
-        team_text: "Un team di 10 appassionati che fa vivere il sito ogni giorno: guide, guardiani, mediatori culturali e artigiani del patrimonio.",
-        cta_label: "Unisciti a noi",
-        cta_title1: "Vieni a", cta_title2: "conoscerci.",
-        cta_text: "Che tu sia visitatore, partner o amante della natura, il nostro team ti accoglie al Monte Passot per condividere insieme la bellezza di Nosy Be.",
-        cta_btn: "Contattaci",
-        footer_desc: "Monte Passot — Sito naturale e panoramico di Nosy Be, Madagascar. Panorama eccezionale sull'Oceano Indiano e sui laghi vulcanici.",
-        footer_nav: "Navigazione", footer_nav1: "Scopri", footer_nav2: "Chi siamo", footer_nav3: "Circuiti", footer_nav4: "Prodotti", footer_nav5: "Storia",
-        footer_quick: "In breve", footer_quick1: "Circuiti", footer_quick2: "Prodotti", footer_quick3: "Capitano Passot",
-        footer_contact: "Contatti", footer_contact_loc: "Nosy Be, Madagascar", footer_partners: "I nostri partner"
-    },
-    de: {
-        nav_home: "Startseite", nav_about: "Über uns", nav_circuits: "Touren", nav_products: "Produkte", nav_history: "Geschichte", nav_contact: "Kontakt",
-        about_label: "Über uns",
-        about_title1: "Die Hüter", about_title2: "des Mont", about_title3: "Passot.",
-        about_sub: "Ein leidenschaftliches Team, das über einen der emblematischsten Naturorte von Nosy Be wacht – zwischen Bewahrung, Entdeckung und Teilen.",
-        stat_altitude: "Höhe", stat_team: "Teammitglieder", stat_lakes: "Heilige Seen", stat_panorama: "Panorama",
-        mission_label: "Unsere Mission",
-        mission_title: "Bewahren, teilen, weitergeben.",
-        mission_p1: "Der Mont Passot ist nicht nur ein Naturort: er ist ein Erbe. Der höchste Punkt von Nosy Be auf <span class='highlight'>329 Metern</span> Höhe beherbergt acht heilige Seen, eine einzigartige Biodiversität und eine tausendjährige Geschichte.",
-        mission_p2: "Unser Team arbeitet jeden Tag daran, dieses Erbe zu bewahren, Besucher aus aller Welt zu empfangen und zukünftigen Generationen die Schönheit und Legenden dieses außergewöhnlichen Ortes weiterzugeben.",
-        value1_title: "Bewahrung", value1_text: "Die Natur, die Seen und die Biodiversität schützen.",
-        value2_title: "Empfang", value2_text: "Ein authentisches und unvergessliches Erlebnis bieten.",
-        value3_title: "Weitergabe", value3_text: "Die Geschichte und die Sakalava-Kultur teilen.",
-        site_label: "Der Ort",
-        site_title: "Ein Ort, tausend Geschichten.",
-        site_text: "Der Mont Passot ist ein alter Vulkan, dessen Krater heute heilige Seen beherbergen. Als geschütztes Naturgebiet eingestuft, ist er einer der meistbesuchten Orte von Nosy Be und ein lebendiges Zeugnis der vulkanischen Geschichte der Insel.",
-        site_card1_title: "360°-Panorama", site_card1_text: "Atemberaubender Blick auf Nosy Be, die Nachbarinseln und den Indischen Ozean.",
-        site_card2_title: "Heilige Seen", site_card2_text: "Acht Vulkansseen, jeder mit einzigartigen Sakalava-Legenden.",
-        site_card3_title: "Biodiversität", site_card3_text: "Endemische Flora und Fauna, tropische Vögel und erhaltene Wege.",
-        team_label: "Unser Team",
-        team_title: "Die Gesichter des Mont Passot.",
-        team_text: "Ein Team von 10 Leidenschaftlichen, das den Ort täglich belebt: Führer, Wächter, Kulturvermittler und Handwerker des Erbes.",
-        cta_label: "Machen Sie mit",
-        cta_title1: "Kommen Sie", cta_title2: "uns besuchen.",
-        cta_text: "Ob Besucher, Partner oder Naturliebhaber – unser Team empfängt Sie am Mont Passot, um gemeinsam die Schönheit von Nosy Be zu teilen.",
-        cta_btn: "Kontaktieren Sie uns",
-        footer_desc: "Mont Passot — Natur- und Panoramaort von Nosy Be, Madagaskar. Außergewöhnliches Panorama über den Indischen Ozean und die Vulkansseen.",
-        footer_nav: "Navigation", footer_nav1: "Entdecken", footer_nav2: "Über uns", footer_nav3: "Touren", footer_nav4: "Produkte", footer_nav5: "Geschichte",
-        footer_quick: "Kurz gesagt", footer_quick1: "Touren", footer_quick2: "Produkte", footer_quick3: "Hauptmann Passot",
-        footer_contact: "Kontakt", footer_contact_loc: "Nosy Be, Madagaskar", footer_partners: "Unsere Partner"
-    }
-};
+const translations = @json($translations);
 
 /* =========================================================
    FONCTION DE TRADUCTION & DROPDOWN
