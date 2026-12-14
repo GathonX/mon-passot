@@ -10,6 +10,8 @@ use Illuminate\Support\Facades\Route;
  */
 Route::get('/', [PageController::class, 'home'])->name('home');
 
+Route::get('/sitemap.xml', [PageController::class, 'sitemap'])->name('sitemap');
+
 Route::get('/{page}.html', [PageController::class, 'show'])
     ->where('page', implode('|', array_keys(PageController::PAGES)))
     ->name('page');

@@ -6,6 +6,7 @@ use App\Models\Setting;
 use App\Support\PageImages;
 use App\Support\PageLists;
 use App\Support\PageTexts;
+use App\Support\ShareTags;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
@@ -69,6 +70,10 @@ class PageController extends Controller
             ...$lists->variables(),
         ])->render();
 
+        [$sharePage, $shareKey] = ShareTags::IMAGES[$page];
+        $shareImages = $sharePage === $page ? $images : PageImages::forPage($sharePage, $preview);
+        $html = ShareTags::insert($html, $this->pageUrl($file), ShareTags::absoluteUrl($shareImages->src($shareKey)));
+
         if (! $preview) {
             return response($html);
         }
@@ -76,6 +81,30 @@ class PageController extends Controller
         return response(str_replace('</body>', self::PREVIEW_BANNER.'</body>', $html))
             ->header('Cache-Control', 'no-store')
             ->header('X-Robots-Tag', 'noindex, nofollow');
+    }
+
+    /**
+     * La liste des pages pour les moteurs de recherche (indiquée dans robots.txt).
+     */
+    public function sitemap(): Response
+    {
+        $xml = '<?xml version="1.0" encoding="UTF-8"?>'."\n"
+            .'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'."\n";
+
+        foreach (self::PAGES as $file) {
+            $xml .= '  <url><loc>'.e($this->pageUrl($file)).'</loc></url>'."\n";
+        }
+
+        return response($xml.'</urlset>'."\n")->header('Content-Type', 'application/xml; charset=UTF-8');
+    }
+
+    /** L'adresse complète d'une page : la page carte (index) est l'accueil du domaine. */
+    private function pageUrl(string $file): string
+    {
+        $address = array_search($file, self::PAGES, true);
+        $base = rtrim((string) config('app.url'), '/');
+
+        return $address === 'index' ? $base.'/' : "{$base}/{$address}.html";
     }
 
     /**

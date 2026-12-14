@@ -3,10 +3,12 @@
 namespace Tests\Feature;
 
 use App\Http\Controllers\PageController;
+use App\Models\PageImage;
 use App\Models\PageText;
 use App\Models\Setting;
 use App\Support\PageTexts;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
@@ -57,6 +59,14 @@ class PagesTest extends TestCase
         '<img src="Follio/Img/Accueil/Altutide.jpg" alt="Découvrir">' => '<img src="Follio/Img/Accueil/Altutide.jpg" alt="À découvrir">',
     ];
 
+    /**
+     * La page carte n'avait pas de description pour Google : elle a été ajoutée sous la ligne « viewport »
+     * (ce fichier a des fins de ligne Windows, \r\n).
+     */
+    private const INDEX_VIEWPORT = '<meta name="viewport" content="width=device-width, initial-scale=1.0">'."\r\n";
+
+    private const INDEX_DESCRIPTION = '<meta name="description" content="Carte interactive de Nosy Be : les itinéraires vers le Mont Passot depuis l\'aéroport, le port de Hell-Ville, les hôtels et le centre-ville.">'."\r\n";
+
     /** Fin du pied de page d'origine, sous laquelle le lien vers l'administration a été ajouté. */
     private const FOOTER_END = "        </div>\n    </div>\n</footer>";
 
@@ -87,8 +97,11 @@ class PagesTest extends TestCase
         }
         $original = strtr($original, self::ORIGINAL_FIXES);
         $original = str_replace(self::FOOTER_END, "        </div>\n".self::ADMIN_LINK."    </div>\n</footer>", $original);
+        if ($file === 'index') {
+            $original = str_replace(self::INDEX_VIEWPORT, self::INDEX_VIEWPORT.self::INDEX_DESCRIPTION, $original);
+        }
 
-        $rendered = $this->get($this->urlOf($file))->assertOk()->getContent();
+        $rendered = $this->withoutShareTags($this->get($this->urlOf($file))->assertOk()->getContent());
 
         $this->assertSame(
             $this->withSameEntities($this->withoutOriginalDictionary($original)),
@@ -252,6 +265,57 @@ class PagesTest extends TestCase
             ->assertSee('src="https://www.youtube.com/embed/abc?rel=0&amp;x=&quot;&gt;&lt;script&gt;"', false);
     }
 
+    #[DataProvider('pages')]
+    public function test_each_page_has_share_tags_with_its_own_title_description_and_image(string $file): void
+    {
+        $html = $this->get($this->urlOf($file))->assertOk()->getContent();
+        $head = substr($html, 0, (int) strpos($html, '</head>'));
+
+        $this->assertSame(1, preg_match('~<title>(.*?)</title>~s', $head, $title));
+        $this->assertSame(1, preg_match('~<meta name="description" content="([^"]+)"~', $head, $description));
+        $this->assertSame(html_entity_decode($title[1]), html_entity_decode($this->shareTag($head, 'og:title')));
+        $this->assertSame(html_entity_decode($description[1], ENT_QUOTES), html_entity_decode($this->shareTag($head, 'og:description'), ENT_QUOTES));
+
+        $base = rtrim(config('app.url'), '/');
+        $address = array_search($file, PageController::PAGES, true);
+        $this->assertSame($address === 'index' ? "{$base}/" : "{$base}/{$address}.html", $this->shareTag($head, 'og:url'));
+        $this->assertStringContainsString('<meta name="twitter:card" content="summary_large_image">', $head);
+
+        $image = $this->shareTag($head, 'og:image');
+        $this->assertStringStartsWith("{$base}/Follio/", $image);
+        $path = base_path('../front/'.rawurldecode(substr($image, strlen("{$base}/"))));
+        $this->assertFileExists($path, $file);
+        $this->assertGreaterThanOrEqual(1200, getimagesize($path)[0], "{$file} : image d'aperçu trop petite pour Facebook");
+    }
+
+    public function test_the_share_image_follows_the_image_sent_from_the_admin(): void
+    {
+        PageImage::query()->where(['page' => 'circuits', 'key' => 'hero'])->update(['path' => 'page-images/nouvelle.jpg']);
+
+        $html = $this->get('/Circuits.html')->assertOk()->getContent();
+
+        $this->assertSame(Storage::disk('public')->url('page-images/nouvelle.jpg'), $this->shareTag($html, 'og:image'));
+    }
+
+    public function test_the_sitemap_lists_every_page_once(): void
+    {
+        $response = $this->get('/sitemap.xml')->assertOk()->assertHeader('Content-Type', 'application/xml; charset=UTF-8');
+
+        $this->assertNotFalse(simplexml_load_string($response->getContent()));
+        preg_match_all('~<loc>(.*?)</loc>~', $response->getContent(), $urls);
+
+        $base = rtrim(config('app.url'), '/');
+        $this->assertSame([
+            "{$base}/",
+            "{$base}/Accueil.html",
+            "{$base}/Nous.html",
+            "{$base}/Circuits.html",
+            "{$base}/Produits.html",
+            "{$base}/Capitaine.html",
+            "{$base}/Contact.html",
+        ], $urls[1]);
+    }
+
     public function test_the_home_page_is_the_index_page(): void
     {
         $this->assertSame($this->get('/index.html')->getContent(), $this->get('/')->assertOk()->getContent());
@@ -265,6 +329,19 @@ class PagesTest extends TestCase
     private function urlOf(string $file): string
     {
         return '/'.array_search($file, PageController::PAGES, true).'.html';
+    }
+
+    /** Les balises de partage ajoutées sous le <title> (voir ShareTags), absentes du HTML d'origine. */
+    private function withoutShareTags(string $html): string
+    {
+        return preg_replace('~<meta (?:property="og:|name="twitter:)[^>]*>\n~', '', $html) ?? '';
+    }
+
+    private function shareTag(string $html, string $property): string
+    {
+        $this->assertSame(1, preg_match('~<meta property="'.preg_quote($property, '~').'" content="([^"]*)">~', $html, $match), $property);
+
+        return $match[1];
     }
 
     /** Le dictionnaire d'origine, écrit en JavaScript sur plusieurs lignes, remplacé par un repère. */
