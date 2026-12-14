@@ -79,6 +79,7 @@ return [
         // Fichiers statiques du site HTML (front/) rendus accessibles depuis public/
         public_path('Css') => base_path('../front/Css'),
         public_path('Follio') => base_path('../front/Follio'),
+        public_path('admin') => base_path('../front/admin'),
     ],
 
 ];

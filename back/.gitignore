@@ -29,3 +29,4 @@ Thumbs.db
 # Liens vers les fichiers statiques de front/ (créés par php artisan storage:link)
 /public/Css
 /public/Follio
+/public/admin

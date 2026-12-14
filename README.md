@@ -28,6 +28,15 @@ Ensuite, depuis la racine :
 ./dev.sh                    # http://127.0.0.1:8000
 ```
 
+## Administration
+
+L'admin est sur `/admin` (http://127.0.0.1:8000/admin en local). Créer un compte, ou changer son mot de passe :
+
+```bash
+cd back
+php artisan admin:create adresse@exemple.com --name="Prénom Nom"
+```
+
 ## Envoyer les changements
 
 ```bash

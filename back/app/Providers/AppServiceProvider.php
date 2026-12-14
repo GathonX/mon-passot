@@ -3,11 +3,13 @@
 namespace App\Providers;
 
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
+use Laravel\Sanctum\Sanctum;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -42,5 +44,17 @@ class AppServiceProvider extends ServiceProvider
                 'code' => 'rate_limited',
                 'message' => 'Trop de messages envoyés. Réessayez dans quelques minutes.',
             ], 429)));
+
+        // Connexion à l'administration : quelques essais par minute et par adresse IP.
+        RateLimiter::for('admin-login', fn (Request $request): Limit => Limit::perMinute((int) config('admin.login_attempts_per_minute'))
+            ->by($request->ip())
+            ->response(fn (): JsonResponse => response()->json([
+                'message' => 'Trop de tentatives de connexion. Patientez une minute avant de réessayer.',
+            ], 429)));
+
+        // Une session de l'administration restée sans activité trop longtemps est fermée (config/admin.php).
+        // Sanctum vérifie le jeton avant de noter sa nouvelle utilisation : last_used_at est encore celle d'avant.
+        Sanctum::authenticateAccessTokensUsing(fn (Model $token, bool $isValid): bool => $isValid
+            && ($token->last_used_at === null || $token->last_used_at->gt(now()->subMinutes((int) config('admin.idle_logout_minutes')))));
     }
 }

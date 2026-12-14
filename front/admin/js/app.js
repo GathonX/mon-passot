@@ -1,0 +1,194 @@
+/**
+ * Administration du site Mont Passot : connexion, navigation entre les écrans, déconnexion après inactivité.
+ * Chaque écran est un module de views/ qui exporte render(container, params, context).
+ */
+import { api, session, whenSessionExpires, ApiError } from './api.js';
+import { toast, withLoading, escapeHtml } from './ui.js';
+
+/** Les écrans : chemin (après #), titre, icône, module de views/. */
+const ROUTES = [
+    { section: null, path: '/', title: 'Tableau de bord', icon: 'fa-gauge-high', view: 'dashboard' },
+];
+
+const $ = (id) => document.getElementById(id);
+const state = { account: null, idleMinutes: 40, lastActivity: Date.now(), lastPing: Date.now(), cleanup: null };
+
+// ---------- Connexion ----------
+
+function showLogin(message) {
+    state.account = null;
+    $('app').hidden = true;
+    $('login').hidden = false;
+    $('idleModal').hidden = true;
+    const error = $('loginError');
+    error.hidden = !message;
+    error.textContent = message || '';
+    $('loginForm').email.focus();
+}
+
+async function showApp(account) {
+    state.account = account.admin;
+    state.idleMinutes = account.idle_minutes || 40;
+    state.lastActivity = state.lastPing = Date.now();
+    $('accountName').textContent = account.admin.name;
+    $('login').hidden = true;
+    $('app').hidden = false;
+    renderNav();
+    await route();
+}
+
+$('loginForm').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const error = $('loginError');
+    error.hidden = true;
+    if (!form.email.value.trim() || !form.password.value) {
+        error.textContent = 'Indiquez votre adresse e-mail et votre mot de passe.';
+        error.hidden = false;
+        form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake');
+        return;
+    }
+    try {
+        const account = await withLoading($('loginButton'), () => api('/login', {
+            method: 'POST',
+            body: { email: form.email.value.trim(), password: form.password.value },
+        }));
+        session.save(account.token);
+        form.reset();
+        await showApp(account);
+        toast(`Bienvenue, ${account.admin.name} !`);
+    } catch (e) {
+        error.textContent = e instanceof ApiError ? (e.field('email') || e.field('password') || e.message) : 'Une erreur est survenue.';
+        error.hidden = false;
+        form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake');
+    }
+});
+
+document.querySelector('.password-toggle').addEventListener('click', (event) => {
+    const input = $('loginForm').password;
+    const visible = input.type === 'text';
+    input.type = visible ? 'password' : 'text';
+    event.currentTarget.innerHTML = `<i class="fas ${visible ? 'fa-eye' : 'fa-eye-slash'}"></i>`;
+    event.currentTarget.setAttribute('aria-label', visible ? 'Afficher le mot de passe' : 'Masquer le mot de passe');
+});
+
+$('logoutButton').addEventListener('click', async (event) => {
+    await withLoading(event.currentTarget, () => api('/logout', { method: 'POST' }).catch(() => {}));
+    session.clear();
+    showLogin();
+    toast('Vous êtes déconnecté.', 'info');
+});
+
+whenSessionExpires(() => showLogin('Votre session a expiré. Reconnectez-vous pour continuer.'));
+
+// ---------- Navigation ----------
+
+function renderNav() {
+    let html = '';
+    let section;
+    for (const item of ROUTES.filter((r) => !r.hidden)) {
+        if (item.section !== section) {
+            section = item.section;
+            if (section) html += `<div class="nav-title">${escapeHtml(section)}</div>`;
+        }
+        html += `<a href="#${item.path}" data-path="${item.path}"><i class="fas ${item.icon}"></i> <span>${escapeHtml(item.title)}</span>${item.badge ? `<span class="nav-badge" data-badge="${item.badge}" hidden></span>` : ''}</a>`;
+    }
+    $('nav').innerHTML = html;
+}
+
+/** Le chiffre affiché à côté d'un lien du menu (0 : caché). */
+export function setBadge(name, count) {
+    document.querySelectorAll(`[data-badge="${name}"]`).forEach((badge) => {
+        badge.textContent = count;
+        badge.hidden = !count;
+    });
+}
+
+function match(path) {
+    for (const item of ROUTES) {
+        const names = [];
+        const pattern = new RegExp('^' + item.path.replace(/:([a-z]+)/g, (_, name) => { names.push(name); return '([^/]+)'; }) + '$');
+        const found = path.match(pattern);
+        if (found) return { item, params: Object.fromEntries(names.map((name, i) => [name, decodeURIComponent(found[i + 1])])) };
+    }
+    return null;
+}
+
+async function route() {
+    if (!state.account) return;
+    const path = location.hash.replace(/^#/, '') || '/';
+    const found = match(path) || match('/');
+    state.cleanup?.();
+    state.cleanup = null;
+    document.querySelectorAll('#nav a').forEach((a) => a.classList.toggle('active', a.dataset.path === found.item.path));
+    $('sidebar').classList.remove('open');
+    $('pageTitle').textContent = found.item.title;
+    $('topbarActions').replaceChildren();
+    const view = $('view');
+    view.innerHTML = '<div class="loading">Chargement…</div>';
+    window.scrollTo(0, 0);
+    try {
+        const module = await import(`./views/${found.item.view}.js`);
+        view.replaceChildren();
+        state.cleanup = await module.render(view, found.params, {
+            setTitle: (title) => { $('pageTitle').textContent = title; },
+            setActions: (...nodes) => $('topbarActions').replaceChildren(...nodes),
+            routes: ROUTES,
+        }) || null;
+    } catch (e) {
+        if (e instanceof ApiError && e.status === 401) return;
+        view.innerHTML = `<div class="card empty"><i class="fas fa-exclamation-triangle"></i>${escapeHtml(e.message || 'Cet écran n\'a pas pu être chargé.')}<p><button type="button" class="btn btn-ghost" id="retry">Réessayer</button></p></div>`;
+        $('retry').addEventListener('click', route);
+    }
+}
+
+window.addEventListener('hashchange', route);
+$('menuButton').addEventListener('click', () => $('sidebar').classList.toggle('open'));
+
+// ---------- Déconnexion après inactivité ----------
+// L'activité (clics, frappe) garde la session ouverte : un appel discret toutes les 4 minutes le dit au serveur.
+
+['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach((type) => document.addEventListener(type, () => {
+    state.lastActivity = Date.now();
+}, { passive: true }));
+
+$('stayButton').addEventListener('click', async (event) => {
+    await withLoading(event.currentTarget, () => api('/me').catch(() => {}));
+    state.lastActivity = state.lastPing = Date.now();
+    $('idleModal').hidden = true;
+});
+
+setInterval(async () => {
+    if (!state.account) return;
+    const now = Date.now();
+    const idle = now - state.lastActivity;
+    const limit = state.idleMinutes * 60000;
+    if (idle >= limit) {
+        await api('/logout', { method: 'POST' }).catch(() => {});
+        session.clear();
+        showLogin('Vous avez été déconnecté après une longue inactivité.');
+        return;
+    }
+    const left = limit - idle;
+    $('idleModal').hidden = left > 120000;
+    if (left <= 120000) {
+        const seconds = Math.ceil(left / 1000);
+        $('idleCountdown').textContent = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+    } else if (state.lastActivity > state.lastPing && now - state.lastPing > 4 * 60000) {
+        state.lastPing = now;
+        api('/me').catch(() => {});
+    }
+}, 1000);
+
+// ---------- Démarrage ----------
+
+(async () => {
+    if (!session.token()) return showLogin();
+    try {
+        await showApp(await api('/me'));
+    } catch (e) {
+        if (!(e instanceof ApiError) || e.status !== 401) {
+            showLogin(e.message);
+        }
+    }
+})();
