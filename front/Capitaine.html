@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="stylesheet" href="Css/Capitaine.css">
-</head>
+{!! $imageStyles !!}</head>
 
 <body>
 
@@ -40,7 +40,7 @@
 <header class="header" id="header">
     <nav class="navbar" id="navbar">
         <a href="index.html" class="logo" data-cursor>
-            <img src="Follio/Logo/MPassot.jfif" alt="Logo Mont Passot" class="logo-img">
+            <img src="{{ $img('logo') }}" alt="{{ $alt('logo') }}" class="logo-img">
         </a>
         <ul class="nav-links">
             <li><a href="Accueil.html" data-i18n="nav_home">{!! $t('nav_home') !!}</a></li>
@@ -125,7 +125,7 @@
     <div class="hero-history-visual">
         <div class="hero-portrait" data-cursor>
             <div class="hero-portrait-frame"></div>
-            <img src="Follio/Img/Capitaine/Capitaine.jfif" alt="Portrait du Capitaine Passot">
+            <img src="{{ $img('hero_1') }}" alt="{{ $alt('hero_1') }}">
             <div class="hero-portrait-caption" data-i18n="portrait_caption">{!! $t('portrait_caption') !!}</div>
         </div>
         <div class="hero-medal"><i class="fas fa-medal"></i></div>
@@ -149,9 +149,9 @@
                 <p data-i18n="intro_p2">{!! $t('intro_p2') !!}</p>
             </div>
             <div class="intro-history-visual reveal slide-right">
-                <div class="intro-img" data-cursor><img src="Follio/Img/Capitaine/Reine.jfif" alt="Portrait du Capitaine Passot"></div>
-                <div class="intro-img" data-cursor><img src="Follio/Img/Capitaine/Sakalava.jfif" alt="Bataille de Verdun"></div>
-                <div class="intro-img" data-cursor><img src="Follio/Img/Capitaine/Guerre.jfif" alt="Médaille Légion d'honneur"></div>
+                <div class="intro-img" data-cursor><img src="{{ $img('intro_1') }}" alt="{{ $alt('intro_1') }}"></div>
+                <div class="intro-img" data-cursor><img src="{{ $img('intro_2') }}" alt="{{ $alt('intro_2') }}"></div>
+                <div class="intro-img" data-cursor><img src="{{ $img('intro_3') }}" alt="{{ $alt('intro_3') }}"></div>
             </div>
         </div>
     </div>
@@ -253,7 +253,7 @@
         <div class="footer-grid">
             <div>
                 <div class="footer-logo">
-                    <img src="Follio/Logo/MPassot.jfif" alt="Logo Mont Passot" class="footer-logo-img">
+                    <img src="{{ $img('logo') }}" alt="{{ $alt('logo') }}" class="footer-logo-img">
                 </div>
                 <p class="footer-description" data-i18n="footer_desc">
                     {!! $t('footer_desc') !!}

@@ -53,7 +53,7 @@ body {
 body::before {
     content: "";
     position: fixed; inset: 0;
-    background-image: url('../Follio/Logo/MPassot.jfif');
+    background-image: var(--img-logo, url('../Follio/Logo/MPassot.jfif'));
     background-repeat: no-repeat; background-position: center; background-size: 60vmin;
     opacity: 0.035; pointer-events: none; z-index: 0; filter: grayscale(0.3);
 }
@@ -1035,7 +1035,7 @@ button { font-family: inherit; cursor: none; }
 ========================================================= */
 .cta-products {
     position: relative; padding: 160px 20px; text-align: center;
-    background: linear-gradient(rgba(13,31,26,.85), rgba(13,31,26,.95)), url("../Follio/Img/Produits/Vue\ 360.jpg") center / cover;
+    background: linear-gradient(rgba(13,31,26,.85), rgba(13,31,26,.95)), var(--img-cta, url("../Follio/Img/Produits/Vue\ 360.jpg")) center / cover;
     background-attachment: fixed; overflow: hidden;
 }
 .cta-products::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 0%, rgba(13,31,26,.8) 100%); pointer-events: none; }

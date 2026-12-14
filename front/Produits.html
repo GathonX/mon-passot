@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="stylesheet" href="Css/Produits.css">
-</head>
+{!! $imageStyles !!}</head>
 
 <body>
 
@@ -40,7 +40,7 @@
 <header class="header" id="header">
     <nav class="navbar" id="navbar">
         <a href="index.html" class="logo" data-cursor>
-            <img src="Follio/Logo/MPassot.jfif" alt="Logo Mont Passot" class="logo-img">
+            <img src="{{ $img('logo') }}" alt="{{ $alt('logo') }}" class="logo-img">
         </a>
         <ul class="nav-links">
             <li><a href="Accueil.html" data-i18n="nav_home">{!! $t('nav_home') !!}</a></li>
@@ -98,13 +98,13 @@
     <!-- Slides -->
     <div class="hero-slides">
         <div class="hero-slide active">
-            <img src="Follio/Img/Produits/Vue 360.jpg" alt="Vue panoramique Mont Passot">
+            <img src="{{ $img('hero_1') }}" alt="{{ $alt('hero_1') }}">
         </div>
         <div class="hero-slide">
-            <img src="Follio/Img/Produits/Pilonne.jpg" alt="Coucher de soleil Mont Passot">
+            <img src="{{ $img('hero_2') }}" alt="{{ $alt('hero_2') }}">
         </div>
         <div class="hero-slide">
-            <img src="Follio/Img/Produits/Vendeusse.jpg" alt="Artisanat local Mont Passot">
+            <img src="{{ $img('hero_3') }}" alt="{{ $alt('hero_3') }}">
         </div>
     </div>
 
@@ -173,7 +173,7 @@
     <div class="container">
         <article class="exp-card reveal">
             <div class="exp-visual" data-cursor>
-                <img src="Follio/Img/Produits/Vue de loin.jpg" alt="Vue Panoramique Mont Passot">
+                <img src="{{ $img('view_1') }}" alt="{{ $alt('view_1') }}">
                 <div class="exp-num"><b>01</b> <span data-i18n="exp_num">{!! $t('exp_num') !!}</span></div>
                 <div class="exp-tag" data-i18n="exp_tag_view">{!! $t('exp_tag_view') !!}</div>
             </div>
@@ -202,7 +202,7 @@
     <div class="container">
         <article class="exp-card reverse reveal">
             <div class="exp-visual" data-cursor>
-                <img src="Follio/Img/Produits/Produits.jpg" alt="Coucher de Soleil Mont Passot">
+                <img src="{{ $img('sunset_1') }}" alt="{{ $alt('sunset_1') }}">
                 <div class="exp-num"><b>02</b> <span data-i18n="exp_num">{!! $t('exp_num') !!}</span></div>
                 <div class="exp-tag" data-i18n="exp_tag_sunset">{!! $t('exp_tag_sunset') !!}</div>
             </div>
@@ -231,7 +231,7 @@
     <div class="container">
         <article class="exp-card reveal">
             <div class="exp-visual" data-cursor>
-                <img src="Follio/Img/Produits/Leotherodon.jpg" alt="Faune Mont Passot">
+                <img src="{{ $img('wildlife_1') }}" alt="{{ $alt('wildlife_1') }}">
                 <div class="exp-num"><b>03</b> <span data-i18n="exp_num">{!! $t('exp_num') !!}</span></div>
                 <div class="exp-tag" data-i18n="exp_tag_wildlife">{!! $t('exp_tag_wildlife') !!}</div>
             </div>
@@ -267,7 +267,7 @@
         <div class="artisanat-grid">
             <article class="art-card reveal reveal-delay-1" data-cursor>
                 <div class="art-img">
-                    <img src="Follio/Img/Produits/Sculpture.jpg" alt="Sculptures en bois">
+                    <img src="{{ $img('crafts_1') }}" alt="{{ $alt('crafts_1') }}">
                 </div>
                 <div class="art-body">
                     <h4 data-i18n="art1_title">{!! $t('art1_title') !!}</h4>
@@ -278,7 +278,7 @@
 
             <article class="art-card reveal reveal-delay-2" data-cursor>
                 <div class="art-img">
-                    <img src="Follio/Img/Produits/Madagascarjpg.jpg" alt="Bijoux faits main">
+                    <img src="{{ $img('crafts_2') }}" alt="{{ $alt('crafts_2') }}">
                 </div>
                 <div class="art-body">
                     <h4 data-i18n="art2_title">{!! $t('art2_title') !!}</h4>
@@ -289,7 +289,7 @@
 
             <article class="art-card reveal reveal-delay-3" data-cursor>
                 <div class="art-img">
-                    <img src="Follio/Img/Produits/Savoir faire.jpg" alt="Tissus traditionnels">
+                    <img src="{{ $img('crafts_3') }}" alt="{{ $alt('crafts_3') }}">
                 </div>
                 <div class="art-body">
                     <h4 data-i18n="art3_title">{!! $t('art3_title') !!}</h4>
@@ -315,7 +315,7 @@
         <div class="spot-grid">
             <!-- Carte visuelle -->
             <div class="spot-visual reveal">
-                <img src="Follio/Img/Produits/Vue terrasse.jpeg" alt="Terrasse du Spot au Mont Passot">
+                <img src="{{ $img('spot_1') }}" alt="{{ $alt('spot_1') }}">
                 <div class="spot-badge">
                     <i class="fas fa-cocktail"></i>
                     <div>
@@ -391,7 +391,7 @@
         <div class="footer-grid">
             <div>
                 <div class="footer-logo">
-                    <img src="Follio/Logo/MPassot.jfif" alt="Logo Mont Passot" class="footer-logo-img">
+                    <img src="{{ $img('logo') }}" alt="{{ $alt('logo') }}" class="footer-logo-img">
                 </div>
                 <p class="footer-description" data-i18n="footer_desc">
                     {!! $t('footer_desc') !!}

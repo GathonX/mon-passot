@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="stylesheet" href="Css/Nous.css">
-</head>
+{!! $imageStyles !!}</head>
 
 <body>
 
@@ -40,7 +40,7 @@
 <header class="header" id="header">
     <nav class="navbar" id="navbar">
         <a href="index.html" class="logo" data-cursor>
-            <img src="Follio/Logo/MPassot.jfif" alt="Logo Mont Passot" class="logo-img">
+            <img src="{{ $img('logo') }}" alt="{{ $alt('logo') }}" class="logo-img">
         </a>
         <ul class="nav-links">
             <li><a href="Accueil.html" data-i18n="nav_home">{!! $t('nav_home') !!}</a></li>
@@ -137,9 +137,9 @@
     <div class="container">
         <div class="mission-grid">
             <div class="mission-visual reveal slide-left">
-                <div class="mission-img" data-cursor><img src="Follio/Img/Nous/Teams.jpg" alt="Panorama Mont Passot"></div>
-                <div class="mission-img" data-cursor><img src="Follio/Img/Nous/Vue.jpg" alt="Lacs volcaniques"></div>
-                <div class="mission-img" data-cursor><img src="Follio/Img/Nous/Site.jpg" alt="Coucher de soleil"></div>
+                <div class="mission-img" data-cursor><img src="{{ $img('mission_1') }}" alt="{{ $alt('mission_1') }}"></div>
+                <div class="mission-img" data-cursor><img src="{{ $img('mission_2') }}" alt="{{ $alt('mission_2') }}"></div>
+                <div class="mission-img" data-cursor><img src="{{ $img('mission_3') }}" alt="{{ $alt('mission_3') }}"></div>
             </div>
             <div class="mission-text reveal slide-right">
                 <div class="section-label" data-i18n="mission_label">{!! $t('mission_label') !!}</div>
@@ -182,7 +182,7 @@
             <div class="about-card reveal reveal-delay-1" data-cursor>
                 <div class="about-card-img">
                     <span class="about-card-num">01</span>
-                    <img src="Follio/Img/Nous/Lac.jpg" alt="Panorama 360°">
+                    <img src="{{ $img('site_1') }}" alt="{{ $alt('site_1') }}">
                 </div>
                 <div class="about-card-body">
                     <h3 data-i18n="site_card1_title">{!! $t('site_card1_title') !!}</h3>
@@ -192,7 +192,7 @@
             <div class="about-card reveal reveal-delay-2" data-cursor>
                 <div class="about-card-img">
                     <span class="about-card-num">02</span>
-                    <img src="Follio/Img/Nous/Coline.jpg" alt="Lacs volcaniques">
+                    <img src="{{ $img('site_2') }}" alt="{{ $alt('site_2') }}">
                 </div>
                 <div class="about-card-body">
                     <h3 data-i18n="site_card2_title">{!! $t('site_card2_title') !!}</h3>
@@ -202,7 +202,7 @@
             <div class="about-card reveal reveal-delay-3" data-cursor>
                 <div class="about-card-img">
                     <span class="about-card-num">03</span>
-                    <img src="Follio/Img/Nous/Biodiversite.jpg" alt="Biodiversité">
+                    <img src="{{ $img('site_3') }}" alt="{{ $alt('site_3') }}">
                 </div>
                 <div class="about-card-body">
                     <h3 data-i18n="site_card3_title">{!! $t('site_card3_title') !!}</h3>
@@ -420,7 +420,7 @@
         <div class="footer-grid">
             <div>
                 <div class="footer-logo">
-                    <img src="Follio/Logo/MPassot.jfif" alt="Logo Mont Passot" class="footer-logo-img">
+                    <img src="{{ $img('logo') }}" alt="{{ $alt('logo') }}" class="footer-logo-img">
                 </div>
                 <p class="footer-description" data-i18n="footer_desc">
                     {!! $t('footer_desc') !!}

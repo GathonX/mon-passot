@@ -55,7 +55,7 @@ body::before {
     content: "";
     position: fixed;
     inset: 0;
-    background-image: url('../Follio/Logo/MPassot.jfif');
+    background-image: var(--img-logo, url('../Follio/Logo/MPassot.jfif'));
     background-repeat: no-repeat;
     background-position: center center;
     background-size: 60vmin;
@@ -463,7 +463,7 @@ button { font-family: inherit; cursor: none; }
     min-height: 70vh; display: flex; align-items: center; justify-content: center;
     text-align: center; position: relative; overflow: hidden;
     background: linear-gradient(rgba(13,31,26,.85), rgba(13,31,26,.92)),
-                url('../Follio/Img/Circuits/Hero.jpg') center / cover;
+                var(--img-hero, url('../Follio/Img/Circuits/Hero.jpg')) center / cover;
     padding: 180px 20px 100px;
 }
 .hero-circuits::before {

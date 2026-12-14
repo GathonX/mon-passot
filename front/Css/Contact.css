@@ -48,7 +48,7 @@ body {
 body::before {
     content: "";
     position: fixed; inset: 0;
-    background-image: url('../Follio/Logo/MPassot.jfif');
+    background-image: var(--img-logo, url('../Follio/Logo/MPassot.jfif'));
     background-repeat: no-repeat; background-position: center; background-size: 60vmin;
     opacity: 0.035; pointer-events: none; z-index: 0; filter: grayscale(0.3);
 }
@@ -328,7 +328,7 @@ button { font-family: inherit; cursor: none; }
     min-height: 50vh; display: flex; align-items: center; justify-content: center;
     text-align: center; position: relative; overflow: hidden;
     background: linear-gradient(rgba(13, 31, 26, 0.541), rgba(13, 31, 26, 0.671)),
-                url('../Follio/Img/Accueil/Capture.jpg') center / cover;
+                var(--img-hero, url('../Follio/Img/Accueil/Capture.jpg')) center / cover;
     padding: 180px 20px 80px;
 }
 .hero-contact::before {

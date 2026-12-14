@@ -11,7 +11,7 @@
 <!-- Font Awesome pour les icônes des circuits -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="stylesheet" href="Css/Circuits.css">
-</head>
+{!! $imageStyles !!}</head>
 
 <body>
 
@@ -41,7 +41,7 @@
 <header class="header" id="header">
     <nav class="navbar" id="navbar">
         <a href="index.html" class="logo" data-cursor>
-            <img src="Follio/Logo/MPassot.jfif" alt="Logo Mont Passot" class="logo-img">
+            <img src="{{ $img('logo') }}" alt="{{ $alt('logo') }}" class="logo-img">
         </a>
         <ul class="nav-links">
             <li><a href="Accueil.html" data-i18n="nav_home">{!! $t('nav_home') !!}</a></li>
@@ -132,13 +132,13 @@
                         </div>
                         <div class="circuit-gallery">
                             <div class="slides-container">
-                                <div class="slide active" style="background-image: url('./Follio/Img/Circuits/Crocodile.jpg');">
+                                <div class="slide active" style="background-image: url('{{ $img('antsamanavaka_1') }}');">
                                     <div class="slide-caption" data-i18n="circuit1_cap1">{!! $t('circuit1_cap1') !!}</div>
                                 </div>
-                                <div class="slide" style="background-image: url('./Follio/Img/Circuits/Traditionnel.jpg');">
+                                <div class="slide" style="background-image: url('{{ $img('antsamanavaka_2') }}');">
                                     <div class="slide-caption" data-i18n="circuit1_cap2">{!! $t('circuit1_cap2') !!}</div>
                                 </div>
-                                <div class="slide" style="background-image: url('./Follio/Img/Circuits/Vanille.jpg');">
+                                <div class="slide" style="background-image: url('{{ $img('antsamanavaka_3') }}');">
                                     <div class="slide-caption" data-i18n="circuit1_cap3">{!! $t('circuit1_cap3') !!}</div>
                                 </div>
                             </div>
@@ -183,13 +183,13 @@
                         </div>
                         <div class="circuit-gallery">
                             <div class="slides-container">
-                                <div class="slide active" style="background-image: url('./Follio/Img/Circuits/Vue\ Antsidihy.jpg');">
+                                <div class="slide active" style="background-image: url('{{ $img('antsidihy_1') }}');">
                                     <div class="slide-caption" data-i18n="circuit2_cap1">{!! $t('circuit2_cap1') !!}</div>
                                 </div>
-                                <div class="slide" style="background-image: url('./Follio/Img/Circuits/Pont\ Atsidihy.jpg');">
+                                <div class="slide" style="background-image: url('{{ $img('antsidihy_2') }}');">
                                     <div class="slide-caption" data-i18n="circuit2_cap2">{!! $t('circuit2_cap2') !!}</div>
                                 </div>
-                                <div class="slide" style="background-image: url('./Follio/Img/Circuits/Cascade\ hero.jpg');">
+                                <div class="slide" style="background-image: url('{{ $img('antsidihy_3') }}');">
                                     <div class="slide-caption" data-i18n="circuit2_cap3">{!! $t('circuit2_cap3') !!}</div>
                                 </div>
                             </div>
@@ -234,13 +234,13 @@
                         </div>
                         <div class="circuit-gallery">
                             <div class="slides-container">
-                                <div class="slide active" style="background-image: url('./Follio/Img/Circuits/Amparihibe.jpg');">
+                                <div class="slide active" style="background-image: url('{{ $img('amparihibe_1') }}');">
                                     <div class="slide-caption" data-i18n="circuit3_cap1">{!! $t('circuit3_cap1') !!}</div>
                                 </div>
-                                <div class="slide" style="background-image: url('./Follio/Img/Circuits/Amparihibe\ espece.jpg');">
+                                <div class="slide" style="background-image: url('{{ $img('amparihibe_2') }}');">
                                     <div class="slide-caption" data-i18n="circuit3_cap2">{!! $t('circuit3_cap2') !!}</div>
                                 </div>
-                                <div class="slide" style="background-image: url('./Follio/Img/Circuits/Visite.jpg');">
+                                <div class="slide" style="background-image: url('{{ $img('amparihibe_3') }}');">
                                     <div class="slide-caption" data-i18n="circuit3_cap3">{!! $t('circuit3_cap3') !!}</div>
                                 </div>
                             </div>
@@ -270,7 +270,7 @@
         <div class="footer-grid">
             <div>
                 <div class="footer-logo">
-                    <img src="Follio/Logo/MPassot.jfif" alt="Logo Mont Passot" class="footer-logo-img">
+                    <img src="{{ $img('logo') }}" alt="{{ $alt('logo') }}" class="footer-logo-img">
                 </div>
                 <p class="footer-description" data-i18n="footer_desc">
                     {!! $t('footer_desc') !!}

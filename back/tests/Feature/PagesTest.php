@@ -47,13 +47,14 @@ class PagesTest extends TestCase
     ];
 
     /**
-     * Erreurs du site d'origine corrigées par les coordonnées communes (table settings) :
-     * contact@montpassot.mg n'existe pas (le domaine n'a pas de serveur mail) et le lien
-     * téléphone du pied de page de Capitaine avait un chiffre en trop.
+     * Erreurs du site d'origine corrigées par les contenus communs : contact@montpassot.mg n'existe pas
+     * (le domaine n'a pas de serveur mail), le lien téléphone du pied de page de Capitaine avait un chiffre
+     * en trop, et la fenêtre « À découvrir » de l'Accueil reprend le texte alternatif de sa carte.
      */
     private const ORIGINAL_FIXES = [
         'mailto:contact@montpassot.mg' => 'mailto:montpassot@gmail.com',
         'tel:+261 32 03 316 563' => 'tel:+261 32 03 316 56',
+        '<img src="Follio/Img/Accueil/Altutide.jpg" alt="Découvrir">' => '<img src="Follio/Img/Accueil/Altutide.jpg" alt="À découvrir">',
     ];
 
     /**

@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="Css/Accueil.css">
-</head>
+{!! $imageStyles !!}</head>
 
 <body>
 
@@ -41,7 +41,7 @@
 <header class="header" id="header">
     <nav class="navbar" id="navbar">
         <a href="index.html" class="logo" data-cursor>
-            <img src="Follio/Logo/MPassot.jfif" alt="Logo Mont Passot" class="logo-img">
+            <img src="{{ $img('logo') }}" alt="{{ $alt('logo') }}" class="logo-img">
         </a>
         <ul class="nav-links">
             <li><a href="Accueil.html" data-i18n="nav_home">{!! $t('nav_home') !!}</a></li>
@@ -95,11 +95,11 @@
 <!-- HERO (IMAGE UNIQUEMENT) -->
 <section class="hero" id="hero">
     <div class="hero-carousel" id="heroCarousel">
-        <div class="hero-slide active" style="background-image: url('./Follio/Img/Hero/Couche.jpg');"></div>
-        <div class="hero-slide" style="background-image: url('./Follio/Img/Hero/Background.jpg');"></div>
-        <div class="hero-slide" style="background-image: url('./Follio/Img/Hero/Vanille.jpg');"></div>
-        <div class="hero-slide" style="background-image: url('./Follio/Img/Hero/Cascade.jpg');"></div>
-        <div class="hero-slide" style="background-image: url('./Follio/Img/Hero/Pilonne.jpg');"></div>
+        <div class="hero-slide active" style="background-image: url('{{ $img('hero_1') }}');"></div>
+        <div class="hero-slide" style="background-image: url('{{ $img('hero_2') }}');"></div>
+        <div class="hero-slide" style="background-image: url('{{ $img('hero_3') }}');"></div>
+        <div class="hero-slide" style="background-image: url('{{ $img('hero_4') }}');"></div>
+        <div class="hero-slide" style="background-image: url('{{ $img('hero_5') }}');"></div>
     </div>
 </section>
 
@@ -127,13 +127,13 @@
         <div class="reveal slide-left">
             <div class="intro-images">
                 <div class="intro-img" data-cursor>
-                    <img src="Follio/Img/Accueil/Panoramique.jpg" alt="Vue du Mont Passot">
+                    <img src="{{ $img('intro_1') }}" alt="{{ $alt('intro_1') }}">
                 </div>
                 <div class="intro-img" data-cursor>
-                    <img src="Follio/Img/Accueil/Ylanga.jpg" alt="Ylang">
+                    <img src="{{ $img('intro_2') }}" alt="{{ $alt('intro_2') }}">
                 </div>
                 <div class="intro-img" data-cursor>
-                    <img src="Follio/Img/Accueil/Panorama.jpg" alt="Panorama">
+                    <img src="{{ $img('intro_3') }}" alt="{{ $alt('intro_3') }}">
                 </div>
             </div>
         </div>
@@ -188,7 +188,7 @@
         </div>
         <div class="research-grid">
             <article class="research-card reveal reveal-delay-1" data-tilt data-cursor>
-                <img src="Follio/Img/Accueil/Vue 360.JPG" alt="Panorama">
+                <img src="{{ $img('discover_1') }}" alt="{{ $alt('discover_1') }}">
                 <div class="research-content">
                     <div class="research-code" data-i18n="research_code1">{!! $t('research_code1') !!}</div>
                     <h3 data-i18n="research_card1_title">{!! $t('research_card1_title') !!}</h3>
@@ -196,7 +196,7 @@
                 </div>
             </article>
             <article class="research-card reveal reveal-delay-2" data-tilt data-cursor>
-                <img src="Follio/Img/Accueil/Lac volcanique.jpg" alt="Lacs volcaniques">
+                <img src="{{ $img('discover_2') }}" alt="{{ $alt('discover_2') }}">
                 <div class="research-content">
                     <div class="research-code" data-i18n="research_code2">{!! $t('research_code2') !!}</div>
                     <h3 data-i18n="research_card2_title">{!! $t('research_card2_title') !!}</h3>
@@ -204,7 +204,7 @@
                 </div>
             </article>
             <article class="research-card reveal reveal-delay-3" data-tilt data-cursor>
-                <img src="Follio/Img/Accueil/Couche.jpg" alt="Coucher de soleil">
+                <img src="{{ $img('discover_3') }}" alt="{{ $alt('discover_3') }}">
                 <div class="research-content">
                     <div class="research-code" data-i18n="research_code3">{!! $t('research_code3') !!}</div>
                     <h3 data-i18n="research_card3_title">{!! $t('research_card3_title') !!}</h3>
@@ -212,7 +212,7 @@
                 </div>
             </article>
             <article class="research-card reveal reveal-delay-4" data-tilt data-cursor>
-                <img src="Follio/Img/Accueil/Flore.jpg" alt="Biodiversité">
+                <img src="{{ $img('discover_4') }}" alt="{{ $alt('discover_4') }}">
                 <div class="research-content">
                     <div class="research-code" data-i18n="research_code4">{!! $t('research_code4') !!}</div>
                     <h3 data-i18n="research_card4_title">{!! $t('research_card4_title') !!}</h3>
@@ -273,7 +273,7 @@
         <div class="musee-carousel-wrapper">
             <div class="musee-carousel" id="museeCarousel">
                 <div class="musee-card active" onclick="openModal('modal-presentation')" data-cursor>
-                    <img src="Follio/Img/Accueil/Randonne.jpg" alt="Présentation">
+                    <img src="{{ $img('cards_1') }}" alt="{{ $alt('cards_1') }}">
                     <div class="musee-base-content">
                         <h3 data-i18n="musee_card1_title">{!! $t('musee_card1_title') !!}</h3>
                         <span data-i18n="musee_card1_sub">{!! $t('musee_card1_sub') !!}</span>
@@ -284,7 +284,7 @@
                     </div>
                 </div>
                 <div class="musee-card next" onclick="openModal('modal-missions')" data-cursor>
-                    <img src="Follio/Img/Accueil/Lac volcanique.jpg" alt="Lacs">
+                    <img src="{{ $img('cards_2') }}" alt="{{ $alt('cards_2') }}">
                     <div class="musee-base-content">
                         <h3 data-i18n="musee_card2_title">{!! $t('musee_card2_title') !!}</h3>
                         <span data-i18n="musee_card2_sub">{!! $t('musee_card2_sub') !!}</span>
@@ -295,7 +295,7 @@
                     </div>
                 </div>
                 <div class="musee-card hidden-right" onclick="openModal('modal-chiffres')" data-cursor>
-                    <img src="Follio/Img/Accueil/Lac.jpg" alt="Chiffres">
+                    <img src="{{ $img('cards_3') }}" alt="{{ $alt('cards_3') }}">
                     <div class="musee-base-content">
                         <h3 data-i18n="musee_card3_title">{!! $t('musee_card3_title') !!}</h3>
                         <span data-i18n="musee_card3_sub">{!! $t('musee_card3_sub') !!}</span>
@@ -306,7 +306,7 @@
                     </div>
                 </div>
                 <div class="musee-card hidden-right" onclick="openModal('modal-decouvrir')" data-cursor>
-                    <img src="Follio/Img/Accueil/Altutide.jpg" alt="À découvrir">
+                    <img src="{{ $img('cards_4') }}" alt="{{ $alt('cards_4') }}">
                     <div class="musee-base-content">
                         <h3 data-i18n="musee_card4_title">{!! $t('musee_card4_title') !!}</h3>
                         <span data-i18n="musee_card4_sub">{!! $t('musee_card4_sub') !!}</span>
@@ -371,13 +371,13 @@
                 </div>
                 <div class="project-carousel" data-project-carousel>
                     <div class="project-slide active">
-                        <img src="Follio/Img/Accueil/Sun Set.jpg" alt="Coucher de soleil 1">
+                        <img src="{{ $img('activities_1') }}" alt="{{ $alt('activities_1') }}">
                     </div>
                     <div class="project-slide">
-                        <img src="Follio/Img/Accueil/Vue Passot.jpg" alt="Coucher de soleil 2">
+                        <img src="{{ $img('activities_2') }}" alt="{{ $alt('activities_2') }}">
                     </div>
                     <div class="project-slide">
-                        <img src="Follio/Img/Accueil/Nosy Altutude.jpg" alt="Coucher de soleil 3">
+                        <img src="{{ $img('activities_3') }}" alt="{{ $alt('activities_3') }}">
                     </div>
                     <span class="project-counter"><span class="cur">01</span>/03</span>
                     <button class="project-arrow prev" data-cursor>‹</button>
@@ -412,13 +412,13 @@
                 </div>
                 <div class="project-carousel" data-project-carousel>
                     <div class="project-slide active">
-                        <img src="Follio/Img/Accueil/Randonne.jpg" alt="Randonnée 1">
+                        <img src="{{ $img('activities_4') }}" alt="{{ $alt('activities_4') }}">
                     </div>
                     <div class="project-slide">
-                        <img src="Follio/Img/Accueil/Plonge cascade.jpg" alt="Randonnée 2">
+                        <img src="{{ $img('activities_5') }}" alt="{{ $alt('activities_5') }}">
                     </div>
                     <div class="project-slide">
-                        <img src="Follio/Img/Accueil/Guide local.jpg" alt="Randonnée 3">
+                        <img src="{{ $img('activities_6') }}" alt="{{ $alt('activities_6') }}">
                     </div>
                     <span class="project-counter"><span class="cur">01</span>/03</span>
                     <button class="project-arrow prev" data-cursor>‹</button>
@@ -459,7 +459,7 @@
             <div class="stations-carousel" id="stationsCarousel">
 
                 <article class="station active" data-cursor>
-                    <img src="Follio/Img/Accueil/Voiture.jpeg" alt="En voiture">
+                    <img src="{{ $img('access_1') }}" alt="{{ $alt('access_1') }}">
                     <div class="station-content">
                         <span data-i18n="station_sub">{!! $t('station_sub') !!}</span>
                         <h3 data-i18n="station1_title">{!! $t('station1_title') !!}</h3>
@@ -467,7 +467,7 @@
                 </article>
 
                 <article class="station next" data-cursor>
-                    <img src="Follio/Img/Accueil/Pied.jpg" alt="À pied">
+                    <img src="{{ $img('access_2') }}" alt="{{ $alt('access_2') }}">
                     <div class="station-content">
                         <span data-i18n="station_sub">{!! $t('station_sub') !!}</span>
                         <h3 data-i18n="station2_title">{!! $t('station2_title') !!}</h3>
@@ -475,7 +475,7 @@
                 </article>
 
                 <article class="station hidden-right" data-cursor>
-                    <img src="Follio/Img/Accueil/Quad.jpg" alt="En excursion">
+                    <img src="{{ $img('access_3') }}" alt="{{ $alt('access_3') }}">
                     <div class="station-content">
                         <span data-i18n="station_sub">{!! $t('station_sub') !!}</span>
                         <h3 data-i18n="station3_title">{!! $t('station3_title') !!}</h3>
@@ -520,12 +520,12 @@
             <h2 class="section-title" data-i18n="gallery_title">{!! $t('gallery_title') !!}</h2>
         </div>
         <div class="gallery-grid">
-            <div class="gallery-item reveal" data-cursor><img src="Follio/Img/Accueil/Panorama.jpg" alt="Panorama"></div>
-            <div class="gallery-item reveal" data-cursor><img src="Follio/Img/Accueil/Lac volcanique.jpg" alt="Lac"></div>
-            <div class="gallery-item reveal" data-cursor><img src="Follio/Img/Accueil/Couche.jpg" alt="Coucher de soleil"></div>
-            <div class="gallery-item reveal" data-cursor><img src="Follio/Img/Accueil/Vue 360.JPG" alt="Vue"></div>
-            <div class="gallery-item reveal" data-cursor><img src="Follio/Img/Accueil/Nature.jpg" alt="Nature"></div>
-            <div class="gallery-item reveal" data-cursor><img src="Follio/Img/Accueil/Randonne.jpg" alt="Sentier"></div>
+            <div class="gallery-item reveal" data-cursor><img src="{{ $img('gallery_1') }}" alt="{{ $alt('gallery_1') }}"></div>
+            <div class="gallery-item reveal" data-cursor><img src="{{ $img('gallery_2') }}" alt="{{ $alt('gallery_2') }}"></div>
+            <div class="gallery-item reveal" data-cursor><img src="{{ $img('gallery_3') }}" alt="{{ $alt('gallery_3') }}"></div>
+            <div class="gallery-item reveal" data-cursor><img src="{{ $img('gallery_4') }}" alt="{{ $alt('gallery_4') }}"></div>
+            <div class="gallery-item reveal" data-cursor><img src="{{ $img('gallery_5') }}" alt="{{ $alt('gallery_5') }}"></div>
+            <div class="gallery-item reveal" data-cursor><img src="{{ $img('gallery_6') }}" alt="{{ $alt('gallery_6') }}"></div>
         </div>
     </div>
 </section>
@@ -550,7 +550,7 @@
         <div class="footer-grid">
             <div>
                 <div class="footer-logo">
-                    <img src="Follio/Logo/MPassot.jfif" alt="Logo Mont Passot" class="footer-logo-img">
+                    <img src="{{ $img('logo') }}" alt="{{ $alt('logo') }}" class="footer-logo-img">
                 </div>
                 <p class="footer-description" data-i18n="footer_desc">
                     {!! $t('footer_desc') !!}
@@ -603,7 +603,7 @@
     <div class="modal-content">
         <button class="modal-close" onclick="closeModal(event)" data-cursor>×</button>
         <div class="modal-image">
-            <img src="Follio/Img/Accueil/Randonne.jpg" alt="Présentation">
+            <img src="{{ $img('cards_1') }}" alt="{{ $alt('cards_1') }}">
         </div>
         <div class="modal-text">
             <h2 data-i18n="modal1_title">{!! $t('modal1_title') !!}</h2>
@@ -618,7 +618,7 @@
     <div class="modal-content">
         <button class="modal-close" onclick="closeModal(event)" data-cursor>×</button>
         <div class="modal-image">
-            <img src="Follio/Img/Accueil/Lac volcanique.jpg" alt="Lacs">
+            <img src="{{ $img('cards_2') }}" alt="{{ $alt('cards_2') }}">
         </div>
         <div class="modal-text">
             <h2 data-i18n="modal2_title">{!! $t('modal2_title') !!}</h2>
@@ -636,7 +636,7 @@
     <div class="modal-content">
         <button class="modal-close" onclick="closeModal(event)" data-cursor>×</button>
         <div class="modal-image">
-            <img src="Follio/Img/Accueil/Lac.jpg" alt="Chiffres">
+            <img src="{{ $img('cards_3') }}" alt="{{ $alt('cards_3') }}">
         </div>
         <div class="modal-text">
             <h2 data-i18n="modal3_title">{!! $t('modal3_title') !!}</h2>
@@ -654,7 +654,7 @@
     <div class="modal-content">
         <button class="modal-close" onclick="closeModal(event)" data-cursor>×</button>
         <div class="modal-image">
-            <img src="Follio/Img/Accueil/Altutide.jpg" alt="Découvrir">
+            <img src="{{ $img('cards_4') }}" alt="{{ $alt('cards_4') }}">
         </div>
         <div class="modal-text">
             <h2 data-i18n="modal4_title">{!! $t('modal4_title') !!}</h2>

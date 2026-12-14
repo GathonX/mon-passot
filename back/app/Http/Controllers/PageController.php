@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Setting;
+use App\Support\PageImages;
 use App\Support\PageTexts;
 use Illuminate\Contracts\View\View;
 
@@ -36,18 +37,24 @@ class PageController extends Controller
     }
 
     /**
-     * La page avec ses textes : $t('clé') pour le HTML, $translations pour son menu des langues,
+     * La page avec ses textes : $t('clé') pour le HTML, $translations pour son menu des langues ;
+     * ses images : $img('clé') et $alt('clé'), $imageStyles pour les fonds définis dans sa feuille de style ;
      * et $site pour les coordonnées (téléphone, e-mail, réseaux sociaux).
      * Les textes d'une page sont rangés sous le nom de son fichier en minuscules (config/page_texts/accueil.php...).
      */
     private function render(string $file): View
     {
+        $page = strtolower($file);
         $site = Setting::current();
-        $texts = PageTexts::forPage(strtolower($file), ['{email}' => (string) $site->email]);
+        $texts = PageTexts::forPage($page, ['{email}' => (string) $site->email]);
+        $images = PageImages::forPage($page);
 
         return view($file, [
             't' => $texts->html(...),
             'translations' => $texts->dictionary(),
+            'img' => $images->src(...),
+            'alt' => $images->alt(...),
+            'imageStyles' => $images->styles(),
             'site' => $site,
         ]);
     }
