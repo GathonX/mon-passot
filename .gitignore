@@ -1,0 +1,13 @@
+# Secrets (mots de passe SMTP, clés) : jamais sur GitHub
+.env
+.env.*
+!.env.example
+
+# Archives et fichiers système
+*.zip
+.DS_Store
+Thumbs.db
+
+# Éditeurs
+.vscode/
+.idea/

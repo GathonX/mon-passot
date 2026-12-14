@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nosy Be – Hôtels & Mont Passot</title>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="Css/Index.css">
+</head>
+<body>
+
+<div id="map"></div>
+
+<!-- TOP NAV avec dropdown langues combiné -->
+<nav class="top-nav">
+    <a href="Accueil.html" data-i18n="nav_home">Accueil</a>
+    <a href="Nous.html" data-i18n="nav_about">Qui sommes-nous</a>
+    <a href="Circuits.html" data-i18n="nav_circuits">Circuits</a>
+    <a href="Produits.html" data-i18n="nav_products">Produits</a>
+    <a href="Capitaine.html" data-i18n="nav_history">Histoire</a>
+    <a href="Contact.html" data-i18n="nav_contact">Contact</a>
+
+    <!-- LANGUE DROPDOWN COMBINÉ -->
+    <div class="lang-dropdown" id="langDropdown">
+        <div class="lang-trigger" onclick="toggleLangDropdown()">
+            <span class="current-flag" id="currentFlag">
+                <svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg"><rect width="8" height="16" fill="#0055A4"/><rect x="8" width="8" height="16" fill="#FFFFFF"/><rect x="16" width="8" height="16" fill="#EF4135"/></svg>
+            </span>
+            <span class="arrow">▼</span>
+        </div>
+        <div class="lang-options" id="langOptions"></div>
+    </div>
+</nav>
+
+<!-- ROUTES MENU (z-index 1100 → au-dessus de la légende) -->
+<div class="routes-menu" id="routesMenu">
+    <div class="routes-button" onclick="toggleRoutes()">
+        <div class="hamburger"><span></span><span></span><span></span></div>
+        <span data-i18n="routes">Itinéraires</span>
+    </div>
+    <div class="routes-panel">
+        <h3 data-i18n="ourRoutes">Nos itinéraires</h3>
+
+        <a class="route-item active" data-route="hotelGrands" onclick="focusRoute('hotelGrands')">
+            <div class="ri-icon">🏨</div>
+            <div class="ri-info">
+                <b data-i18n="fromGrandHotels">Grands Hôtels</b>
+                <span data-i18n="grandHotelsMeta">~10 km · 20-28 min</span>
+            </div>
+        </a>
+
+        <a class="route-item" data-route="airport" onclick="focusRoute('airport')">
+            <div class="ri-icon">✈</div>
+            <div class="ri-info">
+                <b data-i18n="fromAirport">Depuis l'aéroport</b>
+                <span data-i18n="airportMeta">~12 km · 25-30 min</span>
+            </div>
+        </a>
+
+        <a class="route-item" data-route="port" onclick="focusRoute('port')">
+            <div class="ri-icon">⚓</div>
+            <div class="ri-info">
+                <b data-i18n="fromPort">Depuis le port</b>
+                <span data-i18n="portMeta">~10 km · 20-25 min</span>
+            </div>
+        </a>
+
+        <a class="route-item" data-route="tourism" onclick="focusRoute('tourism')">
+            <div class="ri-icon">ℹ</div>
+            <div class="ri-info">
+                <b data-i18n="fromTourism">Office du Tourisme</b>
+                <span data-i18n="tourismMeta">~9 km · 20-25 min</span>
+            </div>
+        </a>
+
+        <a class="route-item" data-route="centerville" onclick="focusRoute('centerville')">
+            <div class="ri-icon">🏙</div>
+            <div class="ri-info">
+                <b data-i18n="fromCenter">Centre-ville</b>
+                <span data-i18n="centerMeta">~10 km · 22-27 min</span>
+            </div>
+        </a>
+
+        <a class="route-item" data-route="both" onclick="focusRoute('both')">
+            <div class="ri-icon">◎</div>
+            <div class="ri-info">
+                <b data-i18n="bothRoutes">Voir tout</b>
+                <span data-i18n="bothMeta">Tous les itinéraires</span>
+            </div>
+        </a>
+    </div>
+</div>
+
+<!-- FLOATING ACTIONS -->
+<div class="floating-actions">
+    <button class="floating-btn txt" id="passotBtn" title="Voir le Mont Passot">⛰</button>
+    <button class="floating-btn txt" id="villeBtn" title="Voir les bâtiments de Hell-Ville">🏘</button>
+    <button class="floating-btn txt" id="vueBtn" title="Basculer 2D / 3D">2D</button>
+    <a href="#" class="floating-btn" id="resetBtn" title="Recentrer la carte">
+        <span>⌖</span>
+    </a>
+</div>
+
+<!-- LEGEND (déplacée en haut à gauche, sous le bouton Itinéraires) -->
+<div class="map-legend">
+    <h4 data-i18n="legend">Légende</h4>
+    <div class="legend-item">
+        <span class="legend-line hotel-route"></span>
+        <span data-i18n="legGrandHotels">Grands Hôtels → Mont Passot</span>
+    </div>
+    <div class="legend-item">
+        <span class="legend-line gold"></span>
+        <span data-i18n="legAirport">Aéroport → Mont Passot</span>
+    </div>
+    <div class="legend-item">
+        <span class="legend-line dashed"></span>
+        <span data-i18n="legPort">Port → Mont Passot</span>
+    </div>
+    <div class="legend-item">
+        <span class="legend-line hotel"></span>
+        <span data-i18n="legHotel">Hôtels → Mont Passot</span>
+    </div>
+    <div class="legend-item">
+        <span class="legend-line tourism"></span>
+        <span data-i18n="legTourism">Office Tourisme → Mont Passot</span>
+    </div>
+    <div class="legend-item">
+        <span class="legend-line centerville"></span>
+        <span data-i18n="legCenter">Centre-ville → Mont Passot</span>
+    </div>
+    <div class="legend-item">
+        <span class="legend-marker summit"></span>
+        <span data-i18n="legSummit">Mont Passot (329 m)</span>
+    </div>
+</div>
+
+<script src="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
+<script>
+// ============================================
+// SYSTÈME DE TRADUCTION
+// ============================================
+const translations = {
+    fr: {
+        nav_home: "Accueil", nav_about: "Qui sommes-nous", nav_circuits: "Circuits",
+        nav_products: "Produits", nav_history: "Histoire", nav_contact: "Contact",
+        routes: "Itinéraires", ourRoutes: "Nos itinéraires",
+        fromGrandHotels: "Grands Hôtels", grandHotelsMeta: "~10 km · 20-28 min",
+        fromAirport: "Depuis l'aéroport", airportMeta: "~12 km · 25-30 min",
+        fromPort: "Depuis le port", portMeta: "~10 km · 20-25 min",
+        fromHotel: "Depuis les hôtels", hotelMeta: "~8 km · 18-22 min",
+        fromTourism: "Office du Tourisme", tourismMeta: "~9 km · 20-25 min",
+        fromCenter: "Centre-ville", centerMeta: "~10 km · 22-27 min",
+        bothRoutes: "Voir tout", bothMeta: "Tous les itinéraires",
+        legend: "Légende",
+        legGrandHotels: "Grands Hôtels → Mont Passot",
+        legAirport: "Aéroport → Mont Passot", legPort: "Port → Mont Passot",
+        legHotel: "Hôtels → Mont Passot", legTourism: "Office Tourisme → Mont Passot",
+        legCenter: "Centre-ville → Mont Passot", legSummit: "Mont Passot (329 m)",
+        popupAirport: "Aéroport Fascène", popupPort: "Port d'Andoany (Hell-Ville)",
+        popupSummit: "Mont Passot", popupHotel: "Hôtels Nosy Be",
+        popupTourism: "Office du Tourisme", popupCenter: "Centre-ville Hell-Ville",
+        popupAirportMeta: "Point de départ · 25-30 min",
+        popupPortMeta: "Point de départ · 20-25 min",
+        popupSummitMeta: "Destination · 329 m d'altitude",
+        popupHotelMeta: "Point de départ · 18-22 min",
+        popupTourismMeta: "Point de départ · 20-25 min",
+        popupCenterMeta: "Point de départ · 22-27 min",
+        popupGrandHotels: "Grands Hôtels Nosy Be",
+        popupGrandHotelsMeta: "Point de départ · 20-28 min"
+    },
+    en: {
+        nav_home: "Home", nav_about: "About us", nav_circuits: "Tours",
+        nav_products: "Products", nav_history: "History", nav_contact: "Contact",
+        routes: "Routes", ourRoutes: "Our routes",
+        fromGrandHotels: "Grand Hotels", grandHotelsMeta: "~10 km · 20-28 min",
+        fromAirport: "From the airport", airportMeta: "~12 km · 25-30 min",
+        fromPort: "From the port", portMeta: "~10 km · 20-25 min",
+        fromHotel: "From hotels", hotelMeta: "~8 km · 18-22 min",
+        fromTourism: "Tourism Office", tourismMeta: "~9 km · 20-25 min",
+        fromCenter: "City center", centerMeta: "~10 km · 22-27 min",
+        bothRoutes: "See all", bothMeta: "All routes",
+        legend: "Legend",
+        legGrandHotels: "Grand Hotels → Mount Passot",
+        legAirport: "Airport → Mount Passot", legPort: "Port → Mount Passot",
+        legHotel: "Hotels → Mount Passot", legTourism: "Tourism Office → Mount Passot",
+        legCenter: "City center → Mount Passot", legSummit: "Mount Passot (329 m)",
+        popupAirport: "Fascène Airport", popupPort: "Port of Andoany (Hell-Ville)",
+        popupSummit: "Mount Passot", popupHotel: "Nosy Be Hotels",
+        popupTourism: "Tourism Office", popupCenter: "Hell-Ville City Center",
+        popupAirportMeta: "Starting point · 25-30 min",
+        popupPortMeta: "Starting point · 20-25 min",
+        popupSummitMeta: "Destination · 329 m altitude",
+        popupHotelMeta: "Starting point · 18-22 min",
+        popupTourismMeta: "Starting point · 20-25 min",
+        popupCenterMeta: "Starting point · 22-27 min",
+        popupGrandHotels: "Grand Hotels Nosy Be",
+        popupGrandHotelsMeta: "Starting point · 20-28 min"
+    },
+    pl: {
+        nav_home: "Strona główna", nav_about: "O nas", nav_circuits: "Wycieczki",
+        nav_products: "Produkty", nav_history: "Historia", nav_contact: "Kontakt",
+        routes: "Trasy", ourRoutes: "Nasze trasy",
+        fromGrandHotels: "Wielkie hotele", grandHotelsMeta: "~10 km · 20-28 min",
+        fromAirport: "Z lotniska", airportMeta: "~12 km · 25-30 min",
+        fromPort: "Z portu", portMeta: "~10 km · 20-25 min",
+        fromHotel: "Z hoteli", hotelMeta: "~8 km · 18-22 min",
+        fromTourism: "Biuro turystyczne", tourismMeta: "~9 km · 20-25 min",
+        fromCenter: "Centrum miasta", centerMeta: "~10 km · 22-27 min",
+        bothRoutes: "Pokaż wszystko", bothMeta: "Wszystkie trasy",
+        legend: "Legenda",
+        legGrandHotels: "Wielkie hotele → Mont Passot",
+        legAirport: "Lotnisko → Mont Passot", legPort: "Port → Mont Passot",
+        legHotel: "Hotele → Mont Passot", legTourism: "Biuro turystyczne → Mont Passot",
+        legCenter: "Centrum miasta → Mont Passot", legSummit: "Mont Passot (329 m)",
+        popupAirport: "Lotnisko Fascène", popupPort: "Port Andoany (Hell-Ville)",
+        popupSummit: "Mont Passot", popupHotel: "Hotele Nosy Be",
+        popupTourism: "Biuro turystyczne", popupCenter: "Centrum Hell-Ville",
+        popupAirportMeta: "Punkt startowy · 25-30 min",
+        popupPortMeta: "Punkt startowy · 20-25 min",
+        popupSummitMeta: "Cel · 329 m n.p.m.",
+        popupHotelMeta: "Punkt startowy · 18-22 min",
+        popupTourismMeta: "Punkt startowy · 20-25 min",
+        popupCenterMeta: "Punkt startowy · 22-27 min",
+        popupGrandHotels: "Wielkie hotele Nosy Be",
+        popupGrandHotelsMeta: "Punkt startowy · 20-28 min"
+    },
+    de: {
+        nav_home: "Startseite", nav_about: "Über uns", nav_circuits: "Touren",
+        nav_products: "Produkte", nav_history: "Geschichte", nav_contact: "Kontakt",
+        routes: "Routen", ourRoutes: "Unsere Routen",
+        fromGrandHotels: "Große Hotels", grandHotelsMeta: "~10 km · 20-28 min",
+        fromAirport: "Vom Flughafen", airportMeta: "~12 km · 25-30 min",
+        fromPort: "Vom Hafen", portMeta: "~10 km · 20-25 min",
+        fromHotel: "Von Hotels", hotelMeta: "~8 km · 18-22 min",
+        fromTourism: "Touristeninfo", tourismMeta: "~9 km · 20-25 min",
+        fromCenter: "Stadtzentrum", centerMeta: "~10 km · 22-27 min",
+        bothRoutes: "Alle anzeigen", bothMeta: "Alle Routen",
+        legend: "Legende",
+        legGrandHotels: "Große Hotels → Mont Passot",
+        legAirport: "Flughafen → Mont Passot", legPort: "Hafen → Mont Passot",
+        legHotel: "Hotels → Mont Passot", legTourism: "Touristeninfo → Mont Passot",
+        legCenter: "Stadtzentrum → Mont Passot", legSummit: "Mont Passot (329 m)",
+        popupAirport: "Flughafen Fascène", popupPort: "Hafen Andoany (Hell-Ville)",
+        popupSummit: "Mont Passot", popupHotel: "Hotels Nosy Be",
+        popupTourism: "Touristeninformation", popupCenter: "Stadtzentrum Hell-Ville",
+        popupAirportMeta: "Startpunkt · 25-30 min",
+        popupPortMeta: "Startpunkt · 20-25 min",
+        popupSummitMeta: "Ziel · 329 m Höhe",
+        popupHotelMeta: "Startpunkt · 18-22 min",
+        popupTourismMeta: "Startpunkt · 20-25 min",
+        popupCenterMeta: "Startpunkt · 22-27 min",
+        popupGrandHotels: "Große Hotels Nosy Be",
+        popupGrandHotelsMeta: "Startpunkt · 20-28 min"
+    },
+    it: {
+        nav_home: "Home", nav_about: "Chi siamo", nav_circuits: "Circuiti",
+        nav_products: "Prodotti", nav_history: "Storia", nav_contact: "Contatti",
+        routes: "Percorsi", ourRoutes: "I nostri percorsi",
+        fromGrandHotels: "Grandi Hotel", grandHotelsMeta: "~10 km · 20-28 min",
+        fromAirport: "Dall'aeroporto", airportMeta: "~12 km · 25-30 min",
+        fromPort: "Dal porto", portMeta: "~10 km · 20-25 min",
+        fromHotel: "Dagli hotel", hotelMeta: "~8 km · 18-22 min",
+        fromTourism: "Ufficio turistico", tourismMeta: "~9 km · 20-25 min",
+        fromCenter: "Centro città", centerMeta: "~10 km · 22-27 min",
+        bothRoutes: "Vedi tutto", bothMeta: "Tutti i percorsi",
+        legend: "Legenda",
+        legGrandHotels: "Grandi Hotel → Mont Passot",
+        legAirport: "Aeroporto → Mont Passot", legPort: "Porto → Mont Passot",
+        legHotel: "Hotel → Mont Passot", legTourism: "Ufficio turistico → Mont Passot",
+        legCenter: "Centro città → Mont Passot", legSummit: "Mont Passot (329 m)",
+        popupAirport: "Aeroporto Fascène", popupPort: "Porto di Andoany (Hell-Ville)",
+        popupSummit: "Mont Passot", popupHotel: "Hotel Nosy Be",
+        popupTourism: "Ufficio turistico", popupCenter: "Centro Hell-Ville",
+        popupAirportMeta: "Punto di partenza · 25-30 min",
+        popupPortMeta: "Punto di partenza · 20-25 min",
+        popupSummitMeta: "Destinazione · 329 m altitudine",
+        popupHotelMeta: "Punto di partenza · 18-22 min",
+        popupTourismMeta: "Punto di partenza · 20-25 min",
+        popupCenterMeta: "Punto di partenza · 22-27 min",
+        popupGrandHotels: "Grandi Hotel Nosy Be",
+        popupGrandHotelsMeta: "Punto di partenza · 20-28 min"
+    }
+};
+
+let currentLang = localStorage.getItem('nosybe-lang') || 'fr';
+
+const flags = {
+    fr: `<svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg"><rect width="8" height="16" fill="#0055A4"/><rect x="8" width="8" height="16" fill="#FFFFFF"/><rect x="16" width="8" height="16" fill="#EF4135"/></svg>`,
+    en: `<svg viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg"><clipPath id="t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#00247d"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#t)" stroke="#cf142b" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#cf142b" stroke-width="6"/></svg>`,
+    pl: `<svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="8" fill="#FFFFFF"/><rect y="8" width="24" height="8" fill="#DC143C"/></svg>`,
+    de: `<svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="5.33" fill="#000000"/><rect y="5.33" width="24" height="5.33" fill="#DD0000"/><rect y="10.66" width="24" height="5.34" fill="#FFCE00"/></svg>`,
+    it: `<svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg"><rect width="8" height="16" fill="#009246"/><rect x="8" width="8" height="16" fill="#FFFFFF"/><rect x="16" width="8" height="16" fill="#CE2B37"/></svg>`
+};
+
+const langNames = { fr: "Français", en: "English", pl: "Polski", de: "Deutsch", it: "Italiano" };
+const langOrder = ['fr', 'en', 'pl', 'de', 'it'];
+
+function buildLangOptions() {
+    const container = document.getElementById('langOptions');
+    container.innerHTML = langOrder.map(lang =>
+        `<div class="lang-option ${lang === currentLang ? 'active' : ''}" data-lang="${lang}" onclick="setLanguage('${lang}')">
+            <span class="flag-sm">${flags[lang]}</span>
+            <span class="lang-name">${langNames[lang]}</span>
+        </div>`
+    ).join('');
+}
+
+function updateCurrentFlag(lang) {
+    document.getElementById('currentFlag').innerHTML = flags[lang];
+}
+
+function applyLanguage(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang] && translations[lang][key]) {
+            el.textContent = translations[lang][key];
+        }
+    });
+    updateCurrentFlag(lang);
+    buildLangOptions();
+    localStorage.setItem('nosybe-lang', lang);
+    if (typeof refreshMapPopups === 'function') refreshMapPopups();
+}
+
+function setLanguage(lang) {
+    applyLanguage(lang);
+    document.getElementById('langDropdown').classList.remove('open');
+}
+
+function toggleLangDropdown() {
+    document.getElementById('langDropdown').classList.toggle('open');
+}
+
+document.addEventListener('click', function(e) {
+    const dd = document.getElementById('langDropdown');
+    if (dd && !dd.contains(e.target)) dd.classList.remove('open');
+});
+
+// ============================================
+// CARTE 3D (MapLibre) — SATELLITE, RELIEF, BÂTIMENTS
+// ============================================
+const ll = p => [p[1], p[0]];   // [lat, lng] → [lng, lat]
+
+const map = new maplibregl.Map({
+    container: 'map',
+    center: [48.26, -13.35], zoom: 11.5, pitch: 55, bearing: -15, maxPitch: 75,
+    style: {
+        version: 8,
+        sources: {
+            satellite: { type: 'raster', tileSize: 256, maxzoom: 18,
+                tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
+                attribution: 'Tiles © Esri' },
+            relief: { type: 'raster-dem', tileSize: 256, maxzoom: 14, encoding: 'terrarium',
+                tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
+                attribution: 'Relief : Terrain Tiles' },
+            osm: { type: 'vector', url: 'https://tiles.openfreemap.org/planet' }
+        },
+        layers: [{ id: 'satellite', type: 'raster', source: 'satellite' }],
+        terrain: { source: 'relief', exaggeration: 1.5 },
+        sky: { 'sky-color': '#7ab8e6', 'horizon-color': '#dcebf5' }
+    }
+});
+map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'bottom-left');
+
+// ============================================
+// COORDONNÉES DES POINTS CLÉS
+// ============================================
+const points = {
+    airport:    [-13.3121, 48.3148],
+    port:       [-13.4055, 48.2785],
+    summit:     [-13.3236, 48.2539],
+    hotel:      [-13.3350, 48.2950],
+    tourism:    [-13.3900, 48.2800],
+    centerville:[-13.3950, 48.2820],
+    grandHotel1:[-13.3983, 48.2080],
+    grandHotel2:[-13.3600, 48.2000],
+    grandHotel3:[-13.3900, 48.2070]
+};
+
+// ============================================
+// TRACÉS DES ITINÉRAIRES
+// ============================================
+const routeAirport = [
+    [-13.3121, 48.3148], [-13.3200, 48.3050], [-13.3350, 48.2900],
+    [-13.3400, 48.2750], [-13.3320, 48.2650], [-13.3236, 48.2539]
+];
+const routePort = [
+    [-13.4055, 48.2785], [-13.3950, 48.2830], [-13.3800, 48.2800],
+    [-13.3600, 48.2700], [-13.3400, 48.2600], [-13.3236, 48.2539]
+];
+const routeHotel = [
+    [-13.3350, 48.2950], [-13.3280, 48.2800], [-13.3320, 48.2680], [-13.3236, 48.2539]
+];
+const routeTourism = [
+    [-13.3900, 48.2800], [-13.3800, 48.2820], [-13.3600, 48.2720],
+    [-13.3400, 48.2620], [-13.3236, 48.2539]
+];
+const routeCenterville = [
+    [-13.3950, 48.2820], [-13.3850, 48.2850], [-13.3650, 48.2750],
+    [-13.3450, 48.2650], [-13.3236, 48.2539]
+];
+const routeGrandHotels = [
+    [-13.3983, 48.2080], [-13.3900, 48.2070], [-13.3600, 48.2000],
+    [-13.3420, 48.2150], [-13.3300, 48.2380], [-13.3236, 48.2539]
+];
+
+// ============================================
+// ITINÉRAIRES + BÂTIMENTS
+// ============================================
+const routes = {
+    hotelGrands: { coords: routeGrandHotels, color: '#ff6b6b', dash: [1.2, 0.8] },
+    airport:     { coords: routeAirport, color: '#ffd700' },
+    port:        { coords: routePort, color: '#d4a017', dash: [2, 1.6] },
+    hotel:       { coords: routeHotel, color: '#7ec8e3', dash: [2.4, 1.2] },
+    tourism:     { coords: routeTourism, color: '#c084fc', dash: [1.6, 1.2] },
+    centerville: { coords: routeCenterville, color: '#f472b6', dash: [2.8, 1.4] }
+};
+
+function styleRoute(id, width, opacity) {
+    if (!map.getLayer(id)) return;
+    map.setPaintProperty(id, 'line-width', width);
+    map.setPaintProperty(id, 'line-opacity', opacity);
+}
+
+map.on('load', () => {
+    map.addLayer({
+        id: 'batiments', type: 'fill-extrusion', source: 'osm', 'source-layer': 'building', minzoom: 13,
+        filter: ['!=', ['get', 'hide_3d'], true],
+        paint: {
+            'fill-extrusion-color': '#f1e6cf',
+            'fill-extrusion-height': ['coalesce', ['get', 'render_height'], 5],
+            'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0],
+            'fill-extrusion-opacity': 0.9
+        }
+    });
+    Object.entries(routes).forEach(([id, r]) => {
+        map.addSource(id, { type: 'geojson', data: { type: 'Feature', properties: {},
+            geometry: { type: 'LineString', coordinates: r.coords.map(ll) } } });
+        const paint = { 'line-color': r.color, 'line-width': 5, 'line-opacity': 0.95 };
+        if (r.dash) paint['line-dasharray'] = r.dash;
+        map.addLayer({ id, type: 'line', source: id, layout: { 'line-join': 'round' }, paint });
+    });
+    fitTo([...Object.values(routes).flatMap(r => r.coords), ...hotelsNord.map(x => x.pos)]);
+    showPopup(markerSummit);
+    document.getElementById('routesMenu').classList.add('active');
+});
+
+function fitTo(coords) {
+    const b = new maplibregl.LngLatBounds();
+    coords.forEach(p => b.extend(ll(p)));
+    map.fitBounds(b, { padding: Math.min(80, innerWidth / 10), pitch: 55, bearing: -15 });
+}
+
+// ============================================
+// MARQUEURS
+// ============================================
+const allMarkers = [];
+function createMarker(latlng, type, label, iconChar, popupTitle, popupMeta) {
+    const el = document.createElement('div');
+    el.className = 'custom-marker';
+    el.innerHTML = `<div class="marker-pin m-${type}"><i>${iconChar}</i><div class="marker-label">${label}</div></div>`;
+    const popup = new maplibregl.Popup({ offset: 22 })
+        .setHTML(`<div class="popup-title">${popupTitle}</div><div class="popup-meta">${popupMeta}</div>`);
+    const m = new maplibregl.Marker({ element: el }).setLngLat(ll(latlng)).setPopup(popup).addTo(map);
+    allMarkers.push(m);
+    return m;
+}
+function showPopup(m) {
+    allMarkers.forEach(x => x.getPopup().remove());
+    m.togglePopup();
+}
+
+const markerGrandHotels = createMarker(points.grandHotel1, 'hotel', 'GRANDS HÔTELS', '🏨',
+    translations[currentLang].popupGrandHotels, translations[currentLang].popupGrandHotelsMeta);
+const markerAirport = createMarker(points.airport, 'airport', 'AÉROPORT', '✈',
+    translations[currentLang].popupAirport, translations[currentLang].popupAirportMeta);
+const markerPort = createMarker(points.port, 'port', 'PORT', '⚓',
+    translations[currentLang].popupPort, translations[currentLang].popupPortMeta);
+const markerSummit = createMarker(points.summit, 'summit', 'MONT PASSOT', '⛰',
+    translations[currentLang].popupSummit, translations[currentLang].popupSummitMeta);
+const markerHotel = createMarker(points.hotel, 'hotel', 'HÔTELS', '🏨',
+    translations[currentLang].popupHotel, translations[currentLang].popupHotelMeta);
+const markerTourism = createMarker(points.tourism, 'tourism', 'TOURISME', 'ℹ',
+    translations[currentLang].popupTourism, translations[currentLang].popupTourismMeta);
+const markerCenterville = createMarker(points.centerville, 'centerville', 'CENTRE-VILLE', '🏙',
+    translations[currentLang].popupCenter, translations[currentLang].popupCenterMeta);
+
+const grandHotelMarkers = [
+    createMarker(points.grandHotel1, 'hotel', 'AMBATOLOAKA', '🏨', 'Grand Hotel Ambatoloaka', 'Hôtel · Ambatoloaka'),
+    createMarker(points.grandHotel2, 'hotel', 'DZAMANDZAR', '🏨', 'Grand Hotel Dzamandzar', 'Hôtel · Dzamandzar'),
+    createMarker(points.grandHotel3, 'hotel', 'MADIROKELY', '🏨', 'Grand Hotel Madirokely', 'Hôtel · Madirokely')
+];
+
+// ============================================
+// HÔTELS ANDILANA ET BEFOTAKA
+// ============================================
+const hotelsNord = [
+    { pos: [-13.248651, 48.190940], label: 'ANDILANA', nom: 'Andilana Beach Resort', lieu: 'Andilana' },
+    { pos: [-13.240932, 48.253521], label: 'ANJIAMARANGO', nom: 'Anjiamarango Beach Resort', lieu: 'Befotaka' },
+    { pos: [-13.280480, 48.246479], label: 'HOME', nom: 'Home The Residence', lieu: 'Befotaka Bay' },
+    { pos: [-13.266600, 48.262700], label: 'LONG BEACH', nom: 'Long Beach Resort', lieu: 'Ampasindava, Befotaka Bay' }
+];
+hotelsNord.forEach(x => createMarker(x.pos, 'hotel', x.label, '🏨', x.nom, `Hôtel · ${x.lieu}`));
+
+// ============================================
+// FOCUS
+// ============================================
+const routeMarkers = { hotelGrands: markerGrandHotels, airport: markerAirport, port: markerPort,
+    hotel: markerHotel, tourism: markerTourism, centerville: markerCenterville };
+
+function focusRoute(route) {
+    document.querySelectorAll('.route-item').forEach(r => r.classList.toggle('active', r.dataset.route === route));
+    if (route === 'both') {
+        Object.keys(routes).forEach(id => styleRoute(id, 4, 0.85));
+        fitTo([...Object.values(routes).flatMap(r => r.coords), ...hotelsNord.map(x => x.pos)]);
+    } else if (routes[route]) {
+        Object.keys(routes).forEach(id => styleRoute(id, id === route ? 6 : 3, id === route ? 1 : 0.3));
+        fitTo(routes[route].coords);
+        showPopup(routeMarkers[route]);
+    }
+}
+
+function toggleRoutes() {
+    document.getElementById('routesMenu').classList.toggle('active');
+}
+
+map.on('click', function() {
+    document.getElementById('routesMenu').classList.remove('active');
+});
+
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        document.getElementById('routesMenu').classList.remove('active');
+        document.getElementById('langDropdown').classList.remove('open');
+    }
+});
+
+// ============================================
+// BOUTONS
+// ============================================
+document.getElementById('resetBtn').addEventListener('click', e => {
+    e.preventDefault();
+    focusRoute('both');
+});
+document.getElementById('passotBtn').onclick = () =>
+    map.flyTo({ center: ll(points.summit), zoom: 15, pitch: 70, bearing: -40, duration: 3500 });
+document.getElementById('villeBtn').onclick = () =>
+    map.flyTo({ center: [48.2755, -13.4050], zoom: 16.5, pitch: 60, duration: 3500 });
+document.getElementById('vueBtn').onclick = e => {
+    const to3d = map.getPitch() < 10;
+    map.easeTo({ pitch: to3d ? 60 : 0, bearing: to3d ? -15 : 0 });
+    e.target.textContent = to3d ? '2D' : '3D';
+};
+
+// ============================================
+// REFRESH POPUPS
+// ============================================
+function refreshMapPopups() {
+    const t = translations[currentLang];
+    markerGrandHotels.getPopup().setHTML(`<div class="popup-title">${t.popupGrandHotels}</div><div class="popup-meta">${t.popupGrandHotelsMeta}</div>`);
+    markerAirport.getPopup().setHTML(`<div class="popup-title">${t.popupAirport}</div><div class="popup-meta">${t.popupAirportMeta}</div>`);
+    markerPort.getPopup().setHTML(`<div class="popup-title">${t.popupPort}</div><div class="popup-meta">${t.popupPortMeta}</div>`);
+    markerSummit.getPopup().setHTML(`<div class="popup-title">${t.popupSummit}</div><div class="popup-meta">${t.popupSummitMeta}</div>`);
+    markerHotel.getPopup().setHTML(`<div class="popup-title">${t.popupHotel}</div><div class="popup-meta">${t.popupHotelMeta}</div>`);
+    markerTourism.getPopup().setHTML(`<div class="popup-title">${t.popupTourism}</div><div class="popup-meta">${t.popupTourismMeta}</div>`);
+    markerCenterville.getPopup().setHTML(`<div class="popup-title">${t.popupCenter}</div><div class="popup-meta">${t.popupCenterMeta}</div>`);
+    const names = ['Ambatoloaka', 'Dzamandzar', 'Madirokely'];
+    grandHotelMarkers.forEach((m, i) => {
+        m.getPopup().setHTML(`<div class="popup-title">Grand Hotel ${names[i]}</div><div class="popup-meta">Hôtel · Nosy Be</div>`);
+    });
+}
+
+// ============================================
+// INIT
+// ============================================
+document.addEventListener('DOMContentLoaded', () => {
+    applyLanguage(currentLang);
+    buildLangOptions();
+});
+
+</script>
+
+</body>
+</html>

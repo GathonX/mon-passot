@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Capitaine Pierre Passot — Histoire du héros de l'infanterie française et du Mont Passot à Nosy Be, Madagascar.">
+<title>Capitaine Pierre Passot — Histoire | Mont Passot, Nosy Be</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="Css/Capitaine.css">
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+    <div class="loader-logo" id="loaderLogo"></div>
+    <div class="loader-bar"></div>
+    <div class="loader-sub">Initialisation</div>
+</div>
+
+<!-- CURSEUR -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- GRAIN -->
+<div class="grain"></div>
+
+<!-- SCROLL PROGRESS -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- BOUTON RETOUR -->
+<button class="back-hand-btn" id="backHandBtn" data-cursor aria-label="Retour en haut">
+    <span class="arrow-combo"><span>↑</span><span>↑</span><span>↑</span></span>
+</button>
+
+<!-- HEADER -->
+<header class="header" id="header">
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="logo" data-cursor>
+            <img src="Follio/Logo/MPassot.jfif" alt="Logo Mont Passot" class="logo-img">
+        </a>
+        <ul class="nav-links">
+            <li><a href="Accueil.html" data-i18n="nav_home">Accueil</a></li>
+            <li><a href="Nous.html" data-i18n="nav_about">Qui sommes-nous</a></li>
+            <li><a href="Circuits.html" data-i18n="nav_circuits">Circuits</a></li>
+            <li><a href="Produits.html" data-i18n="nav_products">Produits</a></li>
+            <li><a href="Capitaine.html" class="active" data-i18n="nav_history">Histoire</a></li>
+            <li><a href="Contact.html" data-i18n="nav_contact">Contact</a></li>
+        </ul>
+        
+        <!-- SÉLECTEUR DE LANGUE (MENU DÉROULANT) -->
+        <div class="lang-dropdown" id="langDropdown">
+            <button class="lang-dropdown-btn" id="langDropdownBtn" data-cursor>
+                <img id="currentFlagImg" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'><rect width='3' height='2' fill='%23fff'/><rect width='1' height='2' fill='%230055A4'/><rect x='2' width='1' height='2' fill='%23EF4135'/></svg>" alt="FR" class="current-flag">
+                <span class="current-lang-text" id="currentLangText">FR</span>
+                <span class="arrow-down">▼</span>
+            </button>
+            <div class="lang-dropdown-menu" id="langDropdownMenu">
+                <button class="lang-option active" data-lang="fr" data-cursor>
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'><rect width='3' height='2' fill='%23fff'/><rect width='1' height='2' fill='%230055A4'/><rect x='2' width='1' height='2' fill='%23EF4135'/></svg>" alt="FR" class="flag-icon">
+                    Français
+                </button>
+                <button class="lang-option" data-lang="en" data-cursor>
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'><clipPath id='t'><path d='M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z'/></clipPath><path d='M0,0 v30 h60 v-30 z' fill='%2300247d'/><path d='M0,0 L60,30 M60,0 L0,30' stroke='%23fff' stroke-width='6'/><path d='M0,0 L60,30 M60,0 L0,30' clip-path='url(%23t)' stroke='%23cf142b' stroke-width='4'/><path d='M30,0 v30 M0,15 h60' stroke='%23fff' stroke-width='10'/><path d='M30,0 v30 M0,15 h60' stroke='%23cf142b' stroke-width='6'/></svg>" alt="EN" class="flag-icon">
+                    English
+                </button>
+                <button class="lang-option" data-lang="pl" data-cursor>
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'><rect width='3' height='1' fill='%23fff'/><rect y='1' width='3' height='1' fill='%23DC143C'/></svg>" alt="PL" class="flag-icon">
+                    Polski
+                </button>
+                <button class="lang-option" data-lang="it" data-cursor>
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'><rect width='3' height='2' fill='%23fff'/><rect width='1' height='2' fill='%23009246'/><rect x='2' width='1' height='2' fill='%23CE2B37'/></svg>" alt="IT" class="flag-icon">
+                    Italiano
+                </button>
+                <button class="lang-option" data-lang="de" data-cursor>
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'><rect width='3' height='0.66' fill='%23000'/><rect y='0.66' width='3' height='0.66' fill='%23DD0000'/><rect y='1.33' width='3' height='0.67' fill='%23FFCE00'/></svg>" alt="DE" class="flag-icon">
+                    Deutsch
+                </button>
+            </div>
+        </div>
+
+        <a href="Circuits.html" class="nav-button" data-cursor data-magnetic>
+            <span class="new-tag">NEW</span> ACTIVITÉS & VISITES
+        </a>
+        <button class="menu-toggle" id="menuToggle">☰</button>
+    </nav>
+</header>
+
+<main>
+
+<!-- ============================================================
+     HERO HISTOIRE
+============================================================ -->
+<section class="hero-history" id="hero">
+    <div class="hero-history-text">
+        <div class="section-label" data-i18n="hero_label">Capitaine Pierre Passot</div>
+        <h1>
+            <span data-i18n="hero_title1">Héros de</span><br>
+            <span class="italic" data-i18n="hero_title2">l'infanterie</span><br>
+            <span data-i18n="hero_title3">française.</span>
+        </h1>
+        <div class="hero-history-sub" data-i18n="hero_sub">1890 — 1960 · Lorraine, France</div>
+        <p class="hero-history-quote" data-i18n="hero_quote">« Le courage n'est pas l'absence de peur, mais la capacité de la vaincre. »</p>
+        <div class="hero-history-meta">
+            <div class="hero-history-meta-item">
+                <i class="fas fa-flag" aria-hidden="true"></i>
+                <b>1914</b>
+                <span data-i18n="meta_ww1">Front de guerre</span>
+            </div>
+            <div class="hero-history-meta-item">
+                <i class="fas fa-shield-alt" aria-hidden="true"></i>
+                <b>1916</b>
+                <span data-i18n="meta_verdun">Verdun</span>
+            </div>
+            <div class="hero-history-meta-item">
+                <i class="fas fa-house" aria-hidden="true"></i>
+                <b>1935</b>
+                <span data-i18n="meta_retire">Retraite</span>
+            </div>
+        </div>
+    </div>
+    <div class="hero-history-visual">
+        <div class="hero-portrait" data-cursor>
+            <div class="hero-portrait-frame"></div>
+            <img src="Follio/Img/Capitaine/Capitaine.jfif" alt="Portrait du Capitaine Passot">
+            <div class="hero-portrait-caption" data-i18n="portrait_caption">Portrait officiel · Capitaine Passot</div>
+        </div>
+        <div class="hero-medal"><i class="fas fa-medal"></i></div>
+    </div>
+    <a href="#histoire" class="hero-scroll" data-cursor aria-label="Scroll">
+        <span class="hero-scroll-line"></span>
+        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+    </a>
+</section>
+
+<!-- ============================================================
+     INTRO
+============================================================ -->
+<section class="intro-history" id="histoire">
+    <div class="container">
+        <div class="intro-history-grid">
+            <div class="intro-history-text reveal slide-left">
+                <div class="section-label" data-i18n="intro_label">Un héros national</div>
+                <h2 class="section-title" data-i18n="intro_title">Une figure légendaire.</h2>
+                <p data-i18n="intro_p1">Le Capitaine Pierre Passot est une figure légendaire de l'infanterie française, connu pour son courage, son leadership et son dévouement à la patrie. Né en <span class="highlight">1890</span> dans un petit village de Lorraine, il a marqué l'histoire militaire française par ses actions héroïques durant la Première Guerre mondiale.</p>
+                <p data-i18n="intro_p2">Descendant d'une longue lignée de militaires, Passot incarne les valeurs de l'armée française : honneur, discipline et sacrifice. Son nom est aujourd'hui associé à l'un des sites les plus emblématiques de Nosy Be, le <span class="highlight">Mont Passot</span>, en hommage à son courage et à son leadership.</p>
+            </div>
+            <div class="intro-history-visual reveal slide-right">
+                <div class="intro-img" data-cursor><img src="Follio/Img/Capitaine/Reine.jfif" alt="Portrait du Capitaine Passot"></div>
+                <div class="intro-img" data-cursor><img src="Follio/Img/Capitaine/Sakalava.jfif" alt="Bataille de Verdun"></div>
+                <div class="intro-img" data-cursor><img src="Follio/Img/Capitaine/Guerre.jfif" alt="Médaille Légion d'honneur"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     TIMELINE MILITAIRE
+============================================================ -->
+<section class="ww-section" id="ww">
+    <div class="container">
+        <div class="section-ornament" aria-hidden="true"><span></span><i class="fas fa-star"></i><span></span></div>
+        <div class="ww-head reveal">
+            <div class="section-label" data-i18n="ww_label">Première Guerre mondiale</div>
+            <h2 class="section-title" data-i18n="ww_title">Les grandes batailles.</h2>
+            <p data-i18n="ww_text">Lorsque la Première Guerre mondiale éclate en 1914, le Capitaine Passot est envoyé sur le front. Il participe à plusieurs batailles décisives.</p>
+        </div>
+
+        <div class="ww-timeline">
+            <div class="ww-timeline-item reveal reveal-delay-1" data-cursor>
+                <div class="ww-year-badge">1914</div>
+                <h3 data-i18n="ww1_title">Bataille de la Marne</h3>
+                <p data-i18n="ww1_text">Mène une contre-offensive décisive qui permet de stopper l'avancée allemande.</p>
+            </div>
+            <div class="ww-timeline-item reveal reveal-delay-2" data-cursor>
+                <div class="ww-year-badge">1915</div>
+                <h3 data-i18n="ww2_title">Bataille d'Artois</h3>
+                <p data-i18n="ww2_text">Dirige une compagnie lors de l'offensive de Champagne, sauvant plusieurs unités encerclées.</p>
+            </div>
+            <div class="ww-timeline-item reveal reveal-delay-3" data-cursor>
+                <div class="ww-year-badge">1916</div>
+                <h3 data-i18n="ww3_title">Bataille de Verdun</h3>
+                <p data-i18n="ww3_text">Mène une contre-attaque audacieuse qui permet de reprendre le fort de Douaumont.</p>
+            </div>
+        </div>
+
+        <div class="ww-highlight reveal">
+            <div class="ww-highlight-icon"><i class="fas fa-shield-alt"></i></div>
+            <div>
+                <h3 data-i18n="ww_highlight_title">Verdun, 1916</h3>
+                <p data-i18n="ww_highlight_text">Son courage et sa stratégie sur le champ de bataille lui valent de nombreuses distinctions, dont la <span class="highlight">Légion d'honneur</span> et la <span class="highlight">Croix de Guerre</span> avec palmes. En 1916, lors de la Bataille de Verdun, il mène une contre-attaque audacieuse qui permet de reprendre un poste stratégique perdu par les forces françaises. Cette action héroïque est encore enseignée dans les écoles militaires aujourd'hui.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     CITATION
+============================================================ -->
+<section class="quote-section">
+    <div class="quote-inner reveal">
+        <div class="quote-mark">“</div>
+        <p class="quote-text" data-i18n="quote_text">Un officier ne doit pas seulement commander, il doit inspirer. Son courage doit être contagieux, sa détermination inébranlable. Voilà ce qu'était le Capitaine Passot.</p>
+        <p class="quote-author" data-i18n="quote_author">Général Philippe Pétain · 1919</p>
+    </div>
+</section>
+
+<!-- ============================================================
+     HÉRITAGE
+============================================================ -->
+<section class="legacy" id="legacy">
+    <div class="container">
+        <div class="section-ornament" aria-hidden="true"><span></span><i class="fas fa-star"></i><span></span></div>
+        <div class="legacy-head reveal">
+            <div class="section-label" data-i18n="legacy_label">Héritage & postérité</div>
+            <h2 class="section-title" data-i18n="legacy_title">Un nom, trois hommages.</h2>
+            <p data-i18n="legacy_text">Après la guerre, Pierre Passot continue de servir dans l'armée, où il forme de jeunes officiers. Il prend sa retraite en <span class="highlight">1935</span> avec le grade de Colonel. Il décède en <span class="highlight">1960</span>, mais son héritage perdure à travers les récits de ses exploits et les valeurs qu'il a incarnées : courage, discipline et amour de la patrie.</p>
+        </div>
+
+        <div class="legacy-grid">
+            <div class="legacy-card reveal reveal-delay-1" data-cursor>
+                <div class="legacy-icon"><i class="fas fa-mountain"></i></div>
+                <h3 data-i18n="legacy1_title">Le Mont Passot</h3>
+                <p data-i18n="legacy1_text">Point culminant de Nosy Be nommé en son honneur, à 329 mètres d'altitude.</p>
+            </div>
+            <div class="legacy-card reveal reveal-delay-2" data-cursor>
+                <div class="legacy-icon"><i class="fas fa-monument"></i></div>
+                <h3 data-i18n="legacy2_title">Monuments</h3>
+                <p data-i18n="legacy2_text">Plusieurs monuments en France et à Madagascar célèbrent sa mémoire.</p>
+            </div>
+            <div class="legacy-card reveal reveal-delay-3" data-cursor>
+                <div class="legacy-icon"><i class="fas fa-book"></i></div>
+                <h3 data-i18n="legacy3_title">Enseignement</h3>
+                <p data-i18n="legacy3_text">Ses tactiques militaires sont encore enseignées dans les écoles militaires.</p>
+            </div>
+        </div>
+
+        <div class="legacy-closing reveal">
+            <i class="fas fa-quote-left legacy-closing-icon" aria-hidden="true"></i>
+            <p data-i18n="legacy_closing">Aujourd'hui, une rue de son village natal porte son nom en son honneur. À Nosy Be, le <span class="highlight">Mont Passot</span> se dresse comme un hommage permanent à ce héros militaire dont le courage et le leadership continuent d'inspirer les générations futures.</p>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-logo">
+                    <img src="Follio/Logo/MPassot.jfif" alt="Logo Mont Passot" class="footer-logo-img">
+                </div>
+                <p class="footer-description" data-i18n="footer_desc">
+                    Mont Passot — Site naturel et panoramique de Nosy Be, Madagascar. Panorama exceptionnel sur l'océan Indien et les lacs volcaniques.
+                </p>
+                <div class="footer-social">
+                    <a href="https://web.facebook.com/profile.php?id=100090406984299" target="_blank" data-cursor aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/montpassot12/" target="_blank" data-cursor aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 data-i18n="footer_nav">Navigation</h4>
+                <ul>
+                    <li><a href="index.html" data-cursor data-i18n="footer_nav1">Découvrir</a></li>
+                    <li><a href="Circuits.html" data-cursor data-i18n="footer_nav2">Circuits</a></li>
+                    <li><a href="Produits.html" data-cursor data-i18n="footer_nav3">Produits</a></li>
+                    <li><a href="Capitaine.html" data-cursor data-i18n="footer_nav4">Histoire</a></li>
+                    <li><a href="Circuits.html" data-cursor data-i18n="footer_nav5">Activités</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 data-i18n="footer_chapters">Chapitres</h4>
+                <ul>
+                    <li><a href="#hero" data-cursor data-i18n="hero_label">Capitaine Passot</a></li>
+                    <li><a href="#histoire" data-cursor data-i18n="intro_label">Un héros national</a></li>
+                    <li><a href="#ww" data-cursor data-i18n="ww_label">Première Guerre mondiale</a></li>
+                    <li><a href="#legacy" data-cursor data-i18n="legacy_label">Héritage & postérité</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 data-i18n="footer_contact">Contact</h4>
+                <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i> <span data-i18n="footer_contact_loc">Nosy Be, Madagascar</span></div>
+                <div class="footer-contact-item"><i class="fas fa-phone"></i> <a href="tel:+261 32 03 316 563">+261 32 03 316 56</a></div>
+                <div class="footer-contact-item"><i class="fas fa-envelope"></i> <a href="mailto:montpassot@gmail.com">montpassot@gmail.com</a></div>
+            </div>
+        </div>
+        <div class="footer-logos">
+            <h4 data-i18n="footer_partners">Nos partenaires</h4>
+            <div class="footer-logos-grid">
+                <img src="Follio/Logo/Commune.jpg" alt="Logo partenaire 1">
+                <img src="Follio/Logo/ORTNB.png" alt="Logo partenaire 2">
+                <img src="Follio/Logo/CLBA.jfif" alt="Logo partenaire 3">
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2023 Mont Passot — Nosy Be, Madagascar Fait Avec Afy Center</span>
+            <span data-i18n="footer_bottom">Tu connais maintenant Passot.</span>
+        </div>
+    </div>
+</footer>
+
+<script>
+/* =========================================================
+   TRADUCTION MULTILINGUE
+========================================================= */
+const translations = {
+    fr: {
+        nav_home: "Accueil", nav_about: "Qui sommes-nous", nav_circuits: "Circuits", nav_products: "Produits", nav_history: "Histoire", nav_contact: "Contact",
+        hero_label: "Capitaine Pierre Passot",
+        hero_title1: "Héros de", hero_title2: "l'infanterie", hero_title3: "française.",
+        hero_sub: "1890 — 1960 · Lorraine, France",
+        hero_quote: "« Le courage n'est pas l'absence de peur, mais la capacité de la vaincre. »",
+        meta_ww1: "Front de guerre", meta_verdun: "Verdun", meta_retire: "Retraite",
+        portrait_caption: "Portrait officiel · Capitaine Passot",
+        intro_label: "Un héros national",
+        intro_title: "Une figure légendaire.",
+        intro_p1: "Le Capitaine Pierre Passot est une figure légendaire de l'infanterie française, connu pour son courage, son leadership et son dévouement à la patrie. Né en <span class='highlight'>1890</span> dans un petit village de Lorraine, il a marqué l'histoire militaire française par ses actions héroïques durant la Première Guerre mondiale.",
+        intro_p2: "Descendant d'une longue lignée de militaires, Passot incarne les valeurs de l'armée française : honneur, discipline et sacrifice. Son nom est aujourd'hui associé à l'un des sites les plus emblématiques de Nosy Be, le <span class='highlight'>Mont Passot</span>, en hommage à son courage et à son leadership.",
+        ww_label: "Première Guerre mondiale",
+        ww_title: "Les grandes batailles.",
+        ww_text: "Lorsque la Première Guerre mondiale éclate en 1914, le Capitaine Passot est envoyé sur le front. Il participe à plusieurs batailles décisives.",
+        ww1_title: "Bataille de la Marne", ww1_text: "Mène une contre-offensive décisive qui permet de stopper l'avancée allemande.",
+        ww2_title: "Bataille d'Artois", ww2_text: "Dirige une compagnie lors de l'offensive de Champagne, sauvant plusieurs unités encerclées.",
+        ww3_title: "Bataille de Verdun", ww3_text: "Mène une contre-attaque audacieuse qui permet de reprendre le fort de Douaumont.",
+        ww_highlight_title: "Verdun, 1916",
+        ww_highlight_text: "Son courage et sa stratégie sur le champ de bataille lui valent de nombreuses distinctions, dont la <span class='highlight'>Légion d'honneur</span> et la <span class='highlight'>Croix de Guerre</span> avec palmes. En 1916, lors de la Bataille de Verdun, il mène une contre-attaque audacieuse qui permet de reprendre un poste stratégique perdu par les forces françaises. Cette action héroïque est encore enseignée dans les écoles militaires aujourd'hui.",
+        quote_text: "Un officier ne doit pas seulement commander, il doit inspirer. Son courage doit être contagieux, sa détermination inébranlable. Voilà ce qu'était le Capitaine Passot.",
+        quote_author: "Général Philippe Pétain · 1919",
+        legacy_label: "Héritage & postérité",
+        legacy_title: "Un nom, trois hommages.",
+        legacy_text: "Après la guerre, Pierre Passot continue de servir dans l'armée, où il forme de jeunes officiers. Il prend sa retraite en <span class='highlight'>1935</span> avec le grade de Colonel. Il décède en <span class='highlight'>1960</span>, mais son héritage perdure à travers les récits de ses exploits et les valeurs qu'il a incarnées : courage, discipline et amour de la patrie.",
+        legacy1_title: "Le Mont Passot", legacy1_text: "Point culminant de Nosy Be nommé en son honneur, à 329 mètres d'altitude.",
+        legacy2_title: "Monuments", legacy2_text: "Plusieurs monuments en France et à Madagascar célèbrent sa mémoire.",
+        legacy3_title: "Enseignement", legacy3_text: "Ses tactiques militaires sont encore enseignées dans les écoles militaires.",
+        legacy_closing: "Aujourd'hui, une rue de son village natal porte son nom en son honneur. À Nosy Be, le <span class='highlight'>Mont Passot</span> se dresse comme un hommage permanent à ce héros militaire dont le courage et le leadership continuent d'inspirer les générations futures.",
+        footer_desc: "Mont Passot — Site naturel et panoramique de Nosy Be, Madagascar. Panorama exceptionnel sur l'océan Indien et les lacs volcaniques.",
+        footer_nav: "Navigation", footer_nav1: "Découvrir", footer_nav2: "Circuits", footer_nav3: "Produits", footer_nav4: "Histoire", footer_nav5: "Activités",
+        footer_chapters: "Chapitres", footer_contact: "Contact", footer_contact_loc: "Nosy Be, Madagascar", footer_partners: "Nos partenaires",
+        footer_bottom: "Tu connais maintenant Passot."
+    },
+    en: {
+        nav_home: "Home", nav_about: "About us", nav_circuits: "Tours", nav_products: "Products", nav_history: "History", nav_contact: "Contact",
+        hero_label: "Captain Pierre Passot",
+        hero_title1: "Hero of", hero_title2: "the French", hero_title3: "infantry.",
+        hero_sub: "1890 — 1960 · Lorraine, France",
+        hero_quote: "« Courage is not the absence of fear, but the ability to overcome it. »",
+        meta_ww1: "War front", meta_verdun: "Verdun", meta_retire: "Retirement",
+        portrait_caption: "Official portrait · Captain Passot",
+        intro_label: "A national hero",
+        intro_title: "A legendary figure.",
+        intro_p1: "Captain Pierre Passot is a legendary figure of the French infantry, known for his courage, leadership and dedication to the fatherland. Born in <span class='highlight'>1890</span> in a small village in Lorraine, he marked French military history with his heroic actions during the First World War.",
+        intro_p2: "Descendant of a long line of soldiers, Passot embodies the values of the French army: honor, discipline and sacrifice. His name is now associated with one of the most emblematic sites of Nosy Be, <span class='highlight'>Mount Passot</span>, in tribute to his courage and leadership.",
+        ww_label: "First World War",
+        ww_title: "The great battles.",
+        ww_text: "When the First World War broke out in 1914, Captain Passot was sent to the front. He took part in several decisive battles.",
+        ww1_title: "Battle of the Marne", ww1_text: "Led a decisive counter-offensive that stopped the German advance.",
+        ww2_title: "Battle of Artois", ww2_text: "Commanded a company during the Champagne offensive, saving several encircled units.",
+        ww3_title: "Battle of Verdun", ww3_text: "Led a daring counter-attack that recaptured Fort Douaumont.",
+        ww_highlight_title: "Verdun, 1916",
+        ww_highlight_text: "His courage and strategy on the battlefield earned him many distinctions, including the <span class='highlight'>Legion of Honor</span> and the <span class='highlight'>Croix de Guerre</span> with palms. In 1916, during the Battle of Verdun, he led a daring counter-attack that recaptured a strategic post lost by French forces. This heroic action is still taught in military schools today.",
+        quote_text: "An officer must not only command, he must inspire. His courage must be contagious, his determination unwavering. That was Captain Passot.",
+        quote_author: "General Philippe Pétain · 1919",
+        legacy_label: "Legacy & posterity",
+        legacy_title: "One name, three tributes.",
+        legacy_text: "After the war, Pierre Passot continued to serve in the army, where he trained young officers. He retired in <span class='highlight'>1935</span> with the rank of Colonel. He died in <span class='highlight'>1960</span>, but his legacy lives on through the stories of his exploits and the values he embodied: courage, discipline and love of the fatherland.",
+        legacy1_title: "Mount Passot", legacy1_text: "Highest point of Nosy Be named in his honor, at 329 meters altitude.",
+        legacy2_title: "Monuments", legacy2_text: "Several monuments in France and Madagascar celebrate his memory.",
+        legacy3_title: "Teaching", legacy3_text: "His military tactics are still taught in military schools.",
+        legacy_closing: "Today, a street in his native village bears his name in his honor. In Nosy Be, <span class='highlight'>Mount Passot</span> stands as a permanent tribute to this military hero whose courage and leadership continue to inspire future generations.",
+        footer_desc: "Mount Passot — Natural and panoramic site of Nosy Be, Madagascar. Exceptional panorama over the Indian Ocean and volcanic lakes.",
+        footer_nav: "Navigation", footer_nav1: "Discover", footer_nav2: "Tours", footer_nav3: "Products", footer_nav4: "History", footer_nav5: "Activities",
+        footer_chapters: "Chapters", footer_contact: "Contact", footer_contact_loc: "Nosy Be, Madagascar", footer_partners: "Our partners",
+        footer_bottom: "Now you know Passot."
+    },
+    pl: {
+        nav_home: "Strona główna", nav_about: "O nas", nav_circuits: "Wycieczki", nav_products: "Produkty", nav_history: "Historia", nav_contact: "Kontakt",
+        hero_label: "Kapitan Pierre Passot",
+        hero_title1: "Bohater", hero_title2: "francuskiej", hero_title3: "piechoty.",
+        hero_sub: "1890 — 1960 · Lotaryngia, Francja",
+        hero_quote: "« Odwaga to nie brak strachu, lecz zdolność jego pokonania. »",
+        meta_ww1: "Front wojenny", meta_verdun: "Verdun", meta_retire: "Emerytura",
+        portrait_caption: "Oficjalny portret · Kapitan Passot",
+        intro_label: "Bohater narodowy",
+        intro_title: "Legendarna postać.",
+        intro_p1: "Kapitan Pierre Passot to legendarna postać francuskiej piechoty, znana z odwagi, przywództwa i oddania ojczyźnie. Urodzony w <span class='highlight'>1890</span> roku w małej wiosce w Lotaryngii, zapisał się w historii wojskowości francuskiej dzięki bohaterskim czynom podczas I wojny światowej.",
+        intro_p2: "Potomek długiego rodu wojskowych, Passot uosabia wartości armii francuskiej: honor, dyscyplinę i poświęcenie. Jego imię jest dziś związane z jednym z najbardziej emblematycznych miejsc Nosy Be, <span class='highlight'>Mont Passot</span>, w hołdzie za odwagę i przywództwo.",
+        ww_label: "I wojna światowa",
+        ww_title: "Wielkie bitwy.",
+        ww_text: "Gdy w 1914 roku wybuchła I wojna światowa, kapitan Passot został wysłany na front. Brał udział w kilku decydujących bitwach.",
+        ww1_title: "Bitwa nad Marną", ww1_text: "Poprowadził decydującą kontrofensywę, która zatrzymała niemiecką ofensywę.",
+        ww2_title: "Bitwa pod Artois", ww2_text: "Dowodził kompanią podczas ofensywy w Szampanii, ratując kilka okrążonych jednostek.",
+        ww3_title: "Bitwa pod Verdun", ww3_text: "Poprowadził śmiałą kontratak, która odbiła fort Douaumont.",
+        ww_highlight_title: "Verdun, 1916",
+        ww_highlight_text: "Jego odwaga i strategia na polu bitwy przyniosły mu wiele odznaczeń, w tym <span class='highlight'>Legię Honorową</span> i <span class='highlight'>Croix de Guerre</span> z palmami. W 1916 roku podczas bitwy pod Verdun poprowadził śmiały kontratak, który odbił strategiczny punkt utracony przez wojska francuskie. Ten bohaterski czyn jest do dziś nauczany w szkołach wojskowych.",
+        quote_text: "Oficer nie może tylko dowodzić, musi inspirować. Jego odwaga musi być zaraźliwa, a determinacja niezłomna. Taki był kapitan Passot.",
+        quote_author: "Generał Philippe Pétain · 1919",
+        legacy_label: "Dziedzictwo i potomność",
+        legacy_title: "Jedno imię, trzy hołdy.",
+        legacy_text: "Po wojnie Pierre Passot nadal służył w armii, gdzie szkolił młodych oficerów. Przeszedł na emeryturę w <span class='highlight'>1935</span> roku w stopniu pułkownika. Zmarł w <span class='highlight'>1960</span> roku, ale jego dziedzictwo trwa poprzez opowieści o jego wyczynach i wartości, które uosabiał: odwaga, dyscyplina i miłość do ojczyzny.",
+        legacy1_title: "Mont Passot", legacy1_text: "Najwyższy punkt Nosy Be nazwany na jego cześć, na wysokości 329 metrów.",
+        legacy2_title: "Pomniki", legacy2_text: "Kilka pomników we Francji i na Madagaskarze upamiętnia jego pamięć.",
+        legacy3_title: "Nauczanie", legacy3_text: "Jego taktyki wojskowe są wciąż nauczane w szkołach wojskowych.",
+        legacy_closing: "Dziś ulica w jego rodzinnej wiosce nosi jego imię na jego cześć. Na Nosy Be <span class='highlight'>Mont Passot</span> wznosi się jako stały hołd dla tego wojskowego bohatera, którego odwaga i przywództwo wciąż inspirują przyszłe pokolenia.",
+        footer_desc: "Mont Passot — Naturalne i panoramiczne miejsce Nosy Be, Madagaskar. Wyjątkowa panorama Oceanu Indyjskiego i jezior wulkanicznych.",
+        footer_nav: "Nawigacja", footer_nav1: "Odkryj", footer_nav2: "Wycieczki", footer_nav3: "Produkty", footer_nav4: "Historia", footer_nav5: "Atrakcje",
+        footer_chapters: "Rozdziały", footer_contact: "Kontakt", footer_contact_loc: "Nosy Be, Madagaskar", footer_partners: "Nasi partnerzy",
+        footer_bottom: "Teraz znasz Passot."
+    },
+    it: {
+        nav_home: "Home", nav_about: "Chi siamo", nav_circuits: "Circuiti", nav_products: "Prodotti", nav_history: "Storia", nav_contact: "Contatti",
+        hero_label: "Capitano Pierre Passot",
+        hero_title1: "Eroe della", hero_title2: "fanteria", hero_title3: "francese.",
+        hero_sub: "1890 — 1960 · Lorena, Francia",
+        hero_quote: "« Il coraggio non è l'assenza di paura, ma la capacità di vincerla. »",
+        meta_ww1: "Fronte di guerra", meta_verdun: "Verdun", meta_retire: "Pensione",
+        portrait_caption: "Ritratto ufficiale · Capitano Passot",
+        intro_label: "Un eroe nazionale",
+        intro_title: "Una figura leggendaria.",
+        intro_p1: "Il Capitano Pierre Passot è una figura leggendaria della fanteria francese, noto per il suo coraggio, la sua leadership e la sua dedizione alla patria. Nato nel <span class='highlight'>1890</span> in un piccolo villaggio della Lorena, ha segnato la storia militare francese con le sue azioni eroiche durante la Prima Guerra Mondiale.",
+        intro_p2: "Discendente di una lunga stirpe di militari, Passot incarna i valori dell'esercito francese: onore, disciplina e sacrificio. Il suo nome è oggi associato a uno dei siti più emblematici di Nosy Be, il <span class='highlight'>Monte Passot</span>, in omaggio al suo coraggio e alla sua leadership.",
+        ww_label: "Prima Guerra Mondiale",
+        ww_title: "Le grandi battaglie.",
+        ww_text: "Quando scoppiò la Prima Guerra Mondiale nel 1914, il Capitano Passot fu inviato al fronte. Partecipò a diverse battaglie decisive.",
+        ww1_title: "Battaglia della Marna", ww1_text: "Guidò un contrattacco decisivo che fermò l'avanzata tedesca.",
+        ww2_title: "Battaglia d'Artois", ww2_text: "Comandò una compagnia durante l'offensiva di Champagne, salvando diverse unità accerchiate.",
+        ww3_title: "Battaglia di Verdun", ww3_text: "Guidò un audace contrattacco che riconquistò il forte di Douaumont.",
+        ww_highlight_title: "Verdun, 1916",
+        ww_highlight_text: "Il suo coraggio e la sua strategia sul campo di battaglia gli valsero numerose onorificenze, tra cui la <span class='highlight'>Legion d'Onore</span> e la <span class='highlight'>Croix de Guerre</span> con palme. Nel 1916, durante la Battaglia di Verdun, guidò un audace contrattacco che riconquistò un posto strategico perso dalle forze francesi. Questa azione eroica è ancora insegnata nelle scuole militari oggi.",
+        quote_text: "Un ufficiale non deve solo comandare, deve ispirare. Il suo coraggio deve essere contagioso, la sua determinazione incrollabile. Questo era il Capitano Passot.",
+        quote_author: "Generale Philippe Pétain · 1919",
+        legacy_label: "Eredità e posterità",
+        legacy_title: "Un nome, tre omaggi.",
+        legacy_text: "Dopo la guerra, Pierre Passot continuò a servire nell'esercito, dove formava giovani ufficiali. Andò in pensione nel <span class='highlight'>1935</span> con il grado di Colonnello. Morì nel <span class='highlight'>1960</span>, ma la sua eredità perdura attraverso i racconti delle sue imprese e i valori che incarnava: coraggio, disciplina e amore per la patria.",
+        legacy1_title: "Il Monte Passot", legacy1_text: "Punto più alto di Nosy Be nominato in suo onore, a 329 metri di altitudine.",
+        legacy2_title: "Monumenti", legacy2_text: "Diversi monumenti in Francia e in Madagascar celebrano la sua memoria.",
+        legacy3_title: "Insegnamento", legacy3_text: "Le sue tattiche militari sono ancora insegnate nelle scuole militari.",
+        legacy_closing: "Oggi, una strada del suo villaggio natale porta il suo nome in suo onore. A Nosy Be, il <span class='highlight'>Monte Passot</span> si erge come un omaggio permanente a questo eroe militare il cui coraggio e leadership continuano a ispirare le generazioni future.",
+        footer_desc: "Monte Passot — Sito naturale e panoramico di Nosy Be, Madagascar. Panorama eccezionale sull'Oceano Indiano e sui laghi vulcanici.",
+        footer_nav: "Navigazione", footer_nav1: "Scopri", footer_nav2: "Circuiti", footer_nav3: "Prodotti", footer_nav4: "Storia", footer_nav5: "Attività",
+        footer_chapters: "Capitoli", footer_contact: "Contatti", footer_contact_loc: "Nosy Be, Madagascar", footer_partners: "I nostri partner",
+        footer_bottom: "Ora conosci Passot."
+    },
+    de: {
+        nav_home: "Startseite", nav_about: "Über uns", nav_circuits: "Touren", nav_products: "Produkte", nav_history: "Geschichte", nav_contact: "Kontakt",
+        hero_label: "Hauptmann Pierre Passot",
+        hero_title1: "Held der", hero_title2: "französischen", hero_title3: "Infanterie.",
+        hero_sub: "1890 — 1960 · Lothringen, Frankreich",
+        hero_quote: "« Mut ist nicht die Abwesenheit von Angst, sondern die Fähigkeit, sie zu überwinden. »",
+        meta_ww1: "Kriegsfront", meta_verdun: "Verdun", meta_retire: "Ruhestand",
+        portrait_caption: "Offizielles Porträt · Hauptmann Passot",
+        intro_label: "Ein Nationalheld",
+        intro_title: "Eine legendäre Figur.",
+        intro_p1: "Hauptmann Pierre Passot ist eine legendäre Figur der französischen Infanterie, bekannt für seinen Mut, seine Führungsstärke und seine Hingabe an das Vaterland. Geboren <span class='highlight'>1890</span> in einem kleinen Dorf in Lothringen, prägte er die französische Militärgeschichte durch seine heldenhaften Taten während des Ersten Weltkriegs.",
+        intro_p2: "Als Nachkomme einer langen Militärfamilie verkörpert Passot die Werte der französischen Armee: Ehre, Disziplin und Opferbereitschaft. Sein Name ist heute mit einem der emblematischsten Orte von Nosy Be verbunden, dem <span class='highlight'>Mont Passot</span>, als Hommage an seinen Mut und seine Führungsstärke.",
+        ww_label: "Erster Weltkrieg",
+        ww_title: "Die großen Schlachten.",
+        ww_text: "Als der Erste Weltkrieg 1914 ausbrach, wurde Hauptmann Passot an die Front geschickt. Er nahm an mehreren entscheidenden Schlachten teil.",
+        ww1_title: "Schlacht an der Marne", ww1_text: "Führte eine entscheidende Gegenoffensive, die den deutschen Vormarsch stoppte.",
+        ww2_title: "Schlacht von Artois", ww2_text: "Befehlte eine Kompanie während der Champagne-Offensive und rettete mehrere eingeschlossene Einheiten.",
+        ww3_title: "Schlacht von Verdun", ww3_text: "Führte einen gewagten Gegenangriff, der das Fort Douaumont zurückeroberte.",
+        ww_highlight_title: "Verdun, 1916",
+        ww_highlight_text: "Sein Mut und seine Strategie auf dem Schlachtfeld brachten ihm zahlreiche Auszeichnungen ein, darunter die <span class='highlight'>Ehrenlegion</span> und das <span class='highlight'>Croix de Guerre</span> mit Palmen. 1916 führte er während der Schlacht von Verdun einen gewagten Gegenangriff, der einen von französischen Streitkräften verlorenen strategischen Posten zurückeroberte. Diese heldenhafte Tat wird noch heute an Militärschulen gelehrt.",
+        quote_text: "Ein Offizier darf nicht nur befehlen, er muss inspirieren. Sein Mut muss ansteckend sein, seine Entschlossenheit unerschütterlich. Das war Hauptmann Passot.",
+        quote_author: "General Philippe Pétain · 1919",
+        legacy_label: "Vermächtnis & Nachwelt",
+        legacy_title: "Ein Name, drei Ehrungen.",
+        legacy_text: "Nach dem Krieg diente Pierre Passot weiter in der Armee, wo er junge Offiziere ausbildete. Er ging <span class='highlight'>1935</span> im Rang eines Obersten in den Ruhestand. Er starb <span class='highlight'>1960</span>, aber sein Vermächtnis lebt durch die Geschichten seiner Taten und die Werte, die er verkörperte, weiter: Mut, Disziplin und Liebe zum Vaterland.",
+        legacy1_title: "Der Mont Passot", legacy1_text: "Höchster Punkt von Nosy Be, ihm zu Ehren benannt, auf 329 Metern Höhe.",
+        legacy2_title: "Denkmäler", legacy2_text: "Mehrere Denkmäler in Frankreich und Madagaskar ehren sein Andenken.",
+        legacy3_title: "Lehre", legacy3_text: "Seine militärischen Taktiken werden noch heute an Militärschulen gelehrt.",
+        legacy_closing: "Heute trägt eine Straße in seinem Heimatdorf seinen Namen zu seinen Ehren. In Nosy Be steht der <span class='highlight'>Mont Passot</span> als dauerhafte Hommage an diesen militärischen Helden, dessen Mut und Führungsstärke weiterhin zukünftige Generationen inspirieren.",
+        footer_desc: "Mont Passot — Natur- und Panoramaort von Nosy Be, Madagaskar. Außergewöhnliches Panorama über den Indischen Ozean und die Vulkansseen.",
+        footer_nav: "Navigation", footer_nav1: "Entdecken", footer_nav2: "Touren", footer_nav3: "Produkte", footer_nav4: "Geschichte", footer_nav5: "Aktivitäten",
+        footer_chapters: "Kapitel", footer_contact: "Kontakt", footer_contact_loc: "Nosy Be, Madagaskar", footer_partners: "Unsere Partner",
+        footer_bottom: "Jetzt kennst du Passot."
+    }
+};
+
+/* =========================================================
+   FONCTION DE TRADUCTION & DROPDOWN
+========================================================= */
+function setLanguage(lang) {
+    const dict = translations[lang];
+    if (!dict) return;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.innerHTML = dict[key];
+    });
+    
+    // Mise à jour du drapeau et du texte dans le bouton
+    const flagUrls = {
+        fr: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'><rect width='3' height='2' fill='%23fff'/><rect width='1' height='2' fill='%230055A4'/><rect x='2' width='1' height='2' fill='%23EF4135'/></svg>",
+        en: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'><clipPath id='t'><path d='M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z'/></clipPath><path d='M0,0 v30 h60 v-30 z' fill='%2300247d'/><path d='M0,0 L60,30 M60,0 L0,30' stroke='%23fff' stroke-width='6'/><path d='M0,0 L60,30 M60,0 L0,30' clip-path='url(%23t)' stroke='%23cf142b' stroke-width='4'/><path d='M30,0 v30 M0,15 h60' stroke='%23fff' stroke-width='10'/><path d='M30,0 v30 M0,15 h60' stroke='%23cf142b' stroke-width='6'/></svg>",
+        pl: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'><rect width='3' height='1' fill='%23fff'/><rect y='1' width='3' height='1' fill='%23DC143C'/></svg>",
+        it: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'><rect width='3' height='2' fill='%23fff'/><rect width='1' height='2' fill='%23009246'/><rect x='2' width='1' height='2' fill='%23CE2B37'/></svg>",
+        de: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'><rect width='3' height='0.66' fill='%23000'/><rect y='0.66' width='3' height='0.66' fill='%23DD0000'/><rect y='1.33' width='3' height='0.67' fill='%23FFCE00'/></svg>"
+    };
+    const langTexts = { fr: 'FR', en: 'EN', pl: 'PL', it: 'IT', de: 'DE' };
+    
+    document.getElementById('currentFlagImg').src = flagUrls[lang];
+    document.getElementById('currentLangText').textContent = langTexts[lang];
+
+    document.querySelectorAll('.lang-option').forEach(opt => {
+        opt.classList.toggle('active', opt.dataset.lang === lang);
+    });
+    document.getElementById('langDropdown').classList.remove('open');
+    document.documentElement.lang = lang;
+}
+
+const langDropdown = document.getElementById('langDropdown');
+const langDropdownBtn = document.getElementById('langDropdownBtn');
+
+langDropdownBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    langDropdown.classList.toggle('open');
+});
+
+document.querySelectorAll('.lang-option').forEach(opt => {
+    opt.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setLanguage(opt.dataset.lang);
+    });
+});
+
+document.addEventListener('click', () => {
+    langDropdown.classList.remove('open');
+});
+
+/* =========================================================
+   LOADER
+========================================================= */
+(function() {
+    const loader = document.getElementById('loader');
+    const logo = document.getElementById('loaderLogo');
+    const text = 'PASSOT';
+    [...text].forEach((c, i) => {
+        const s = document.createElement('span');
+        s.textContent = c === ' ' ? '\u00A0' : c;
+        s.style.animationDelay = (i * 0.08) + 's';
+        logo.appendChild(s);
+    });
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            loader.classList.add('done');
+            document.body.style.overflow = '';
+        }, 1600);
+    });
+    document.body.style.overflow = 'hidden';
+})();
+
+/* =========================================================
+   CURSEUR
+========================================================= */
+(function() {
+    if (matchMedia('(pointer: coarse)').matches) return;
+    const dot = document.getElementById('cursorDot');
+    const ring = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    window.addEventListener('mousemove', e => {
+        mx = e.clientX; my = e.clientY;
+        dot.style.transform = `translate(${mx}px, ${my}px) translate(-50%, -50%)`;
+    });
+    function animate() {
+        rx += (mx - rx) * 0.15;
+        ry += (my - ry) * 0.15;
+        ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%)`;
+        requestAnimationFrame(animate);
+    }
+    animate();
+    document.querySelectorAll('a, button, [data-cursor], .intro-img, .legacy-card, .ww-timeline-item, .hero-portrait, .lang-option, .lang-dropdown-btn').forEach(el => {
+        el.addEventListener('mouseenter', () => { ring.classList.add('hover'); dot.classList.add('hover'); });
+        el.addEventListener('mouseleave', () => { ring.classList.remove('hover'); dot.classList.remove('hover'); });
+    });
+    document.querySelectorAll('.nav-button').forEach(el => {
+        el.addEventListener('mouseenter', () => ring.classList.add('square'));
+        el.addEventListener('mouseleave', () => ring.classList.remove('square'));
+    });
+})();
+
+/* =========================================================
+   SCROLL + RETOUR
+========================================================= */
+const scrollProgress = document.getElementById('scrollProgress');
+const backHandBtn = document.getElementById('backHandBtn');
+window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const p = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+    scrollProgress.style.width = p + '%';
+    if (window.scrollY > 400) backHandBtn.classList.add('visible');
+    else backHandBtn.classList.remove('visible');
+}, { passive: true });
+backHandBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+/* =========================================================
+   HEADER + MENU
+========================================================= */
+const header = document.getElementById('header');
+const navbar = document.getElementById('navbar');
+const menuToggle = document.getElementById('menuToggle');
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+}, { passive: true });
+menuToggle.addEventListener('click', () => navbar.classList.toggle('mobile-open'));
+document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => navbar.classList.remove('mobile-open'));
+});
+
+/* =========================================================
+   REVEAL
+========================================================= */
+const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            revealObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal, .slide-left, .slide-right').forEach(el => revealObserver.observe(el));
+
+/* =========================================================
+   SMOOTH SCROLL
+========================================================= */
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target && this.getAttribute('href') !== '#') {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    });
+});
+</script>
+
+</body>
+</html>

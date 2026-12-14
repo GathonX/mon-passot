@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Contactez l'équipe du Mont Passot à Nosy Be, Madagascar. Une question, un projet de visite ou une demande de partenariat ? Écrivez-nous.">
+<title>Contact — Mont Passot, Nosy Be</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="Css/Contact.css">
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+    <div class="loader-logo" id="loaderLogo"></div>
+    <div class="loader-bar"></div>
+    <div class="loader-sub">Initialisation</div>
+</div>
+
+<!-- CURSEUR -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- GRAIN -->
+<div class="grain"></div>
+
+<!-- SCROLL PROGRESS -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- BOUTON RETOUR -->
+<button class="back-hand-btn" id="backHandBtn" data-cursor aria-label="Retour en haut">
+    <span class="arrow-combo"><span>↑</span><span>↑</span><span>↑</span></span>
+</button>
+
+<!-- HEADER -->
+<header class="header" id="header">
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="logo" data-cursor>
+            <img src="Follio/Logo/MPassot.jfif" alt="Logo Mont Passot" class="logo-img">
+        </a>
+        <ul class="nav-links">
+            <li><a href="Accueil.html" data-i18n="nav_home">Accueil</a></li>
+            <li><a href="Nous.html" data-i18n="nav_about">Qui sommes-nous</a></li>
+            <li><a href="Circuits.html" data-i18n="nav_circuits">Circuits</a></li>
+            <li><a href="Produits.html" data-i18n="nav_products">Produits</a></li>
+            <li><a href="Capitaine.html" data-i18n="nav_history">Histoire</a></li>
+            <li><a href="Contact.html" class="active" data-i18n="nav_contact">Contact</a></li>
+        </ul>
+        
+        <!-- SÉLECTEUR DE LANGUE (MENU DÉROULANT) -->
+        <div class="lang-dropdown" id="langDropdown">
+            <button class="lang-dropdown-btn" id="langDropdownBtn" data-cursor>
+                <img id="currentFlagImg" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'><rect width='3' height='2' fill='%23fff'/><rect width='1' height='2' fill='%230055A4'/><rect x='2' width='1' height='2' fill='%23EF4135'/></svg>" alt="FR" class="current-flag">
+                <span class="current-lang-text" id="currentLangText">FR</span>
+                <span class="arrow-down">▼</span>
+            </button>
+            <div class="lang-dropdown-menu" id="langDropdownMenu">
+                <button class="lang-option active" data-lang="fr" data-cursor>
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'><rect width='3' height='2' fill='%23fff'/><rect width='1' height='2' fill='%230055A4'/><rect x='2' width='1' height='2' fill='%23EF4135'/></svg>" alt="FR" class="flag-icon">
+                    Français
+                </button>
+                <button class="lang-option" data-lang="en" data-cursor>
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'><clipPath id='t'><path d='M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z'/></clipPath><path d='M0,0 v30 h60 v-30 z' fill='%2300247d'/><path d='M0,0 L60,30 M60,0 L0,30' stroke='%23fff' stroke-width='6'/><path d='M0,0 L60,30 M60,0 L0,30' clip-path='url(%23t)' stroke='%23cf142b' stroke-width='4'/><path d='M30,0 v30 M0,15 h60' stroke='%23fff' stroke-width='10'/><path d='M30,0 v30 M0,15 h60' stroke='%23cf142b' stroke-width='6'/></svg>" alt="EN" class="flag-icon">
+                    English
+                </button>
+                <button class="lang-option" data-lang="pl" data-cursor>
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'><rect width='3' height='1' fill='%23fff'/><rect y='1' width='3' height='1' fill='%23DC143C'/></svg>" alt="PL" class="flag-icon">
+                    Polski
+                </button>
+                <button class="lang-option" data-lang="it" data-cursor>
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'><rect width='3' height='2' fill='%23fff'/><rect width='1' height='2' fill='%23009246'/><rect x='2' width='1' height='2' fill='%23CE2B37'/></svg>" alt="IT" class="flag-icon">
+                    Italiano
+                </button>
+                <button class="lang-option" data-lang="de" data-cursor>
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'><rect width='3' height='0.66' fill='%23000'/><rect y='0.66' width='3' height='0.66' fill='%23DD0000'/><rect y='1.33' width='3' height='0.67' fill='%23FFCE00'/></svg>" alt="DE" class="flag-icon">
+                    Deutsch
+                </button>
+            </div>
+        </div>
+
+        <a href="Circuits.html" class="nav-button" data-cursor data-magnetic>
+            <span class="new-tag">NEW</span> ACTIVITÉS & VISITES
+        </a>
+        <button class="menu-toggle" id="menuToggle">☰</button>
+    </nav>
+</header>
+
+<main>
+
+<!-- ============================================================
+     HERO CONTACT
+============================================================ -->
+<section class="hero-contact">
+    <div class="hero-contact-content">
+        <div class="section-label" data-i18n="contact_label">Contactez-nous</div>
+    </div>
+</section>
+
+<!-- ============================================================
+     CONTACT SECTION
+============================================================ -->
+<section class="contact-section">
+    <div class="container">
+        <div class="contact-grid">
+            
+            <!-- Infos de contact -->
+            <div class="contact-info reveal slide-left">
+                <h3 data-i18n="contact_info_title">Nos coordonnées</h3>
+                
+                <div class="contact-info-item" data-cursor>
+                    <div class="contact-info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="contact-info-text">
+                        <b data-i18n="contact_info_loc_label">Adresse</b>
+                        <p data-i18n="contact_info_loc">Mont Passot Tsararivotra, Nosy Be<br>Madagascar</p>
+                    </div>
+                </div>
+
+                <div class="contact-info-item" data-cursor>
+                    <div class="contact-info-icon"><i class="fas fa-phone"></i></div>
+                    <div class="contact-info-text">
+                        <b data-i18n="contact_info_phone_label">Téléphone</b>
+                        <a href="tel:+261 32 03 316 56">+261 32 03 316 56</a>
+                    </div>
+                </div>
+
+                <div class="contact-info-item" data-cursor>
+                    <div class="contact-info-icon"><i class="fas fa-envelope"></i></div>
+                    <div class="contact-info-text">
+                        <b data-i18n="contact_info_mail_label">Email</b>
+                        <a href="mailto:montpassot@gmail.com">montpassot@gmail.com</a>
+                    </div>
+                </div>
+
+                <div class="contact-info-item" data-cursor>
+                    <div class="contact-info-icon"><i class="fas fa-clock"></i></div>
+                    <div class="contact-info-text">
+                        <b data-i18n="contact_info_hours_label">Horaires</b>
+                        <p data-i18n="contact_info_hours">Lun - Ven : 8h00 - 17h00<br>Sam : 8h00 - 12h00</p>
+                    </div>
+                </div>
+
+                <div class="contact-socials">
+                    <a href="https://web.facebook.com/profile.php?id=100090406984299" target="_blank" data-cursor aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/montpassot12/" target="_blank" data-cursor aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="mailto:contact@montpassot.mg" data-cursor aria-label="Email"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+
+            <!-- Formulaire -->
+            <div class="contact-form-wrapper reveal slide-right">
+                <h3 data-i18n="form_title">Envoyez-nous un message</h3>
+                <p data-i18n="form_sub">Tous les champs marqués d'un * sont obligatoires.</p>
+                
+                <form action="send_email.php" method="POST" id="contactForm" class="js-ajax-form" data-form-type="contact" novalidate>
+                    <div class="form-group">
+                        <label for="name" data-i18n="form_name">Nom complet *</label>
+                        <input type="text" id="name" name="name" class="form-control" placeholder="Votre nom" autocomplete="name" minlength="2" maxlength="100" required aria-describedby="name-error">
+                        <small class="field-error" id="name-error" aria-live="polite"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" data-i18n="form_email">Adresse email *</label>
+                        <input type="email" id="email" name="email" class="form-control" placeholder="vous@exemple.com" autocomplete="email" maxlength="150" required aria-describedby="email-error">
+                        <small class="field-error" id="email-error" aria-live="polite"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject" data-i18n="form_subject">Sujet *</label>
+                        <input type="text" id="subject" name="subject" class="form-control" placeholder="Objet de votre message" minlength="2" maxlength="150" required aria-describedby="subject-error">
+                        <small class="field-error" id="subject-error" aria-live="polite"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message" data-i18n="form_message">Votre message *</label>
+                        <textarea id="message" name="message" class="form-control" placeholder="Décrivez votre demande..." minlength="10" maxlength="5000" required aria-describedby="message-error"></textarea>
+                        <small class="field-error" id="message-error" aria-live="polite"></small>
+                    </div>
+
+                    <!-- Anti-robot : champ invisible, laissé vide par les humains -->
+                    <div class="form-hp" aria-hidden="true">
+                        <label for="website">Website</label>
+                        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                    </div>
+
+                    <button type="submit" class="form-submit-btn" data-cursor>
+                        <span class="btn-state btn-idle"><span data-i18n="form_btn">Envoyer le message</span> <i class="fas fa-paper-plane"></i></span>
+                        <span class="btn-state btn-loading"><i class="fas fa-spinner fa-spin"></i> <span data-i18n="form_sending">Envoi en cours…</span></span>
+                        <span class="btn-state btn-success"><i class="fas fa-check"></i> <span data-i18n="form_sent">Message envoyé !</span></span>
+                        <span class="btn-state btn-error"><i class="fas fa-exclamation-triangle"></i> <span data-i18n="form_failed">Échec de l'envoi</span></span>
+                    </button>
+
+                    <div class="form-status" role="status" aria-live="polite" hidden>
+                        <i class="form-status-icon fas"></i>
+                        <span class="form-status-text"></span>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     MAP SECTION (Google Maps)
+============================================================ -->
+<section class="map-section">
+    <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3875.979679932084!2d48.25391231535673!3d-13.32357399099429!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zTW9udCBQYXNzb3Q!5e0!3m2!1sfr!2smg!4v1620000000000!5m2!1sfr!2smg" 
+        allowfullscreen="" 
+        loading="lazy">
+    </iframe>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-logo">
+                    <img src="Follio/Logo/MPassot.jfif" alt="Logo Mont Passot" class="footer-logo-img">
+                </div>
+                <p class="footer-description" data-i18n="footer_desc">
+                    Mont Passot — Site naturel et panoramique de Nosy Be, Madagascar. Panorama exceptionnel sur l'océan Indien et les lacs volcaniques.
+                </p>
+                <div class="footer-social">
+                    <a href="https://web.facebook.com/profile.php?id=100090406984299" target="_blank" data-cursor aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/montpassot12/" target="_blank" data-cursor aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 data-i18n="footer_nav">Navigation</h4>
+                <ul>
+                    <li><a href="index.html" data-cursor data-i18n="footer_nav1">Découvrir</a></li>
+                    <li><a href="Circuits.html" data-cursor data-i18n="footer_nav2">Circuits</a></li>
+                    <li><a href="Produits.html" data-cursor data-i18n="footer_nav3">Produits</a></li>
+                    <li><a href="Capitaine.html" data-cursor data-i18n="footer_nav4">Histoire</a></li>
+                    <li><a href="Circuits.html" data-cursor data-i18n="footer_nav5">Activités</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 data-i18n="footer_contact">Contact</h4>
+                <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i> <span data-i18n="footer_contact_loc">Nosy Be, Madagascar</span></div>
+                <div class="footer-contact-item"><i class="fas fa-phone"></i> <a href="tel:+261 32 03 316 56">+261 32 03 316 56</a></div>
+                <div class="footer-contact-item"><i class="fas fa-envelope"></i> <a href="mailto:montpassot@gmail.com">montpassot@gmail.com</a></div>
+            </div>
+        </div>
+        <div class="footer-logos">
+            <h4 data-i18n="footer_partners">Nos partenaires</h4>
+            <div class="footer-logos-grid">
+                <img src="Follio/Logo/Commune.jpg" alt="Logo partenaire 1">
+                <img src="Follio/Logo/ORTNB.png" alt="Logo partenaire 2">
+                <img src="Follio/Logo/CLBA.jfif" alt="Logo partenaire 3">
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2023 Mont Passot — Nosy Be, Madagascar Fait Avec Afy Center</span>
+            <span>Madagascar • Indian Ocean</span>
+        </div>
+    </div>
+</footer>
+
+<script>
+/* =========================================================
+   TRADUCTION MULTILINGUE
+========================================================= */
+const translations = {
+    fr: {
+        nav_home: "Accueil", nav_about: "Qui sommes-nous", nav_circuits: "Circuits", nav_products: "Produits", nav_history: "Histoire", nav_contact: "Contact",
+        contact_label: "Contactez-nous",
+        contact_title1: "Parlons de", contact_title2: "votre projet.",
+        contact_sub: "Une question, une demande de partenariat ou simplement envie de nous écrire ? Remplissez le formulaire ci-dessous, notre équipe vous répondra dans les plus brefs délais.",
+        contact_info_title: "Nos coordonnées",
+        contact_info_loc_label: "Adresse", contact_info_loc: "Mont Passot, Nosy Be<br>Madagascar",
+        contact_info_phone_label: "Téléphone", contact_info_mail_label: "Email",
+        contact_info_hours_label: "Horaires", contact_info_hours: "Lun - Ven : 8h00 - 17h00<br>Sam : 8h00 - 12h00",
+        form_title: "Envoyez-nous un message",
+        form_sub: "Tous les champs marqués d'un * sont obligatoires.",
+        form_name: "Nom complet *", form_email: "Adresse email *", form_subject: "Sujet *", form_message: "Votre message *",
+        form_btn: "Envoyer le message",
+        form_sending: "Envoi en cours…",
+        form_sent: "Message envoyé !",
+        form_failed: "Échec de l'envoi",
+        msg_success: "Merci ! Votre message a bien été envoyé. Notre équipe vous répondra très vite.",
+        msg_fix: "Veuillez corriger les champs en rouge.",
+        err_required: "Ce champ est obligatoire.",
+        err_email: "Adresse email invalide (ex. : vous@exemple.com).",
+        err_too_short: "Trop court : {min} caractères minimum.",
+        err_too_long: "Trop long : {max} caractères maximum.",
+        msg_network: "Connexion impossible. Vérifiez votre connexion internet puis réessayez.",
+        msg_timeout: "Le serveur met trop de temps à répondre. Réessayez dans un instant.",
+        msg_rate: "Trop de messages envoyés. Réessayez dans quelques minutes.",
+        msg_server: "L'envoi a échoué. Réessayez ou écrivez-nous à montpassot@gmail.com.",
+        footer_desc: "Mont Passot — Site naturel et panoramique de Nosy Be, Madagascar. Panorama exceptionnel sur l'océan Indien et les lacs volcaniques.",
+        footer_nav: "Navigation", footer_nav1: "Découvrir", footer_nav2: "Circuits", footer_nav3: "Produits", footer_nav4: "Histoire", footer_nav5: "Activités",
+        footer_contact: "Contact", footer_contact_loc: "Nosy Be, Madagascar", footer_partners: "Nos partenaires"
+    },
+    en: {
+        nav_home: "Home", nav_about: "About us", nav_circuits: "Tours", nav_products: "Products", nav_history: "History", nav_contact: "Contact",
+        contact_label: "Contact us",
+        contact_title1: "Let's talk about", contact_title2: "your project.",
+        contact_sub: "A question, a partnership request or simply want to write to us? Fill out the form below, our team will get back to you as soon as possible.",
+        contact_info_title: "Our contact details",
+        contact_info_loc_label: "Address", contact_info_loc: "Mount Passot, Nosy Be<br>Madagascar",
+        contact_info_phone_label: "Phone", contact_info_mail_label: "Email",
+        contact_info_hours_label: "Hours", contact_info_hours: "Mon - Fri: 8:00 AM - 5:00 PM<br>Sat: 8:00 AM - 12:00 PM",
+        form_title: "Send us a message",
+        form_sub: "All fields marked with * are required.",
+        form_name: "Full name *", form_email: "Email address *", form_subject: "Subject *", form_message: "Your message *",
+        form_btn: "Send message",
+        form_sending: "Sending…",
+        form_sent: "Message sent!",
+        form_failed: "Sending failed",
+        msg_success: "Thank you! Your message has been sent. Our team will get back to you shortly.",
+        msg_fix: "Please correct the fields in red.",
+        err_required: "This field is required.",
+        err_email: "Invalid email address (e.g. you@example.com).",
+        err_too_short: "Too short: at least {min} characters.",
+        err_too_long: "Too long: {max} characters maximum.",
+        msg_network: "Unable to connect. Check your internet connection and try again.",
+        msg_timeout: "The server is taking too long to respond. Please try again in a moment.",
+        msg_rate: "Too many messages sent. Please try again in a few minutes.",
+        msg_server: "Sending failed. Please try again or write to us at montpassot@gmail.com.",
+        footer_desc: "Mount Passot — Natural and panoramic site of Nosy Be, Madagascar. Exceptional panorama over the Indian Ocean and volcanic lakes.",
+        footer_nav: "Navigation", footer_nav1: "Discover", footer_nav2: "Tours", footer_nav3: "Products", footer_nav4: "History", footer_nav5: "Activities",
+        footer_contact: "Contact", footer_contact_loc: "Nosy Be, Madagascar", footer_partners: "Our partners"
+    },
+    pl: {
+        nav_home: "Strona główna", nav_about: "O nas", nav_circuits: "Wycieczki", nav_products: "Produkty", nav_history: "Historia", nav_contact: "Kontakt",
+        contact_label: "Skontaktuj się z nami",
+        contact_title1: "Porozmawiajmy o", contact_title2: "Twoim projekcie.",
+        contact_sub: "Masz pytanie, prośbę o partnerstwo lub po prostu chcesz do nas napisać? Wypełnij poniższy formularz, nasz zespół odpowie tak szybko, jak to możliwe.",
+        contact_info_title: "Nasze dane kontaktowe",
+        contact_info_loc_label: "Adres", contact_info_loc: "Mont Passot, Nosy Be<br>Madagaskar",
+        contact_info_phone_label: "Telefon", contact_info_mail_label: "E-mail",
+        contact_info_hours_label: "Godziny", contact_info_hours: "Pon - Pt: 8:00 - 17:00<br>Sob: 8:00 - 12:00",
+        form_title: "Wyślij nam wiadomość",
+        form_sub: "Wszystkie pola oznaczone * są wymagane.",
+        form_name: "Imię i nazwisko *", form_email: "Adres e-mail *", form_subject: "Temat *", form_message: "Twoja wiadomość *",
+        form_btn: "Wyślij wiadomość",
+        form_sending: "Wysyłanie…",
+        form_sent: "Wiadomość wysłana!",
+        form_failed: "Błąd wysyłania",
+        msg_success: "Dziękujemy! Twoja wiadomość została wysłana. Nasz zespół wkrótce odpowie.",
+        msg_fix: "Popraw pola zaznaczone na czerwono.",
+        err_required: "To pole jest wymagane.",
+        err_email: "Nieprawidłowy adres e-mail (np. ty@przyklad.pl).",
+        err_too_short: "Za krótko: minimum {min} znaków.",
+        err_too_long: "Za długo: maksimum {max} znaków.",
+        msg_network: "Brak połączenia. Sprawdź połączenie z internetem i spróbuj ponownie.",
+        msg_timeout: "Serwer odpowiada zbyt długo. Spróbuj ponownie za chwilę.",
+        msg_rate: "Wysłano zbyt wiele wiadomości. Spróbuj ponownie za kilka minut.",
+        msg_server: "Wysyłanie nie powiodło się. Spróbuj ponownie lub napisz do nas: montpassot@gmail.com.",
+        footer_desc: "Mont Passot — Naturalne i panoramiczne miejsce Nosy Be, Madagaskar. Wyjątkowa panorama Oceanu Indyjskiego i jezior wulkanicznych.",
+        footer_nav: "Nawigacja", footer_nav1: "Odkryj", footer_nav2: "Wycieczki", footer_nav3: "Produkty", footer_nav4: "Historia", footer_nav5: "Atrakcje",
+        footer_contact: "Kontakt", footer_contact_loc: "Nosy Be, Madagaskar", footer_partners: "Nasi partnerzy"
+    },
+    it: {
+        nav_home: "Home", nav_about: "Chi siamo", nav_circuits: "Circuiti", nav_products: "Prodotti", nav_history: "Storia", nav_contact: "Contatti",
+        contact_label: "Contattaci",
+        contact_title1: "Parliamo del", contact_title2: "tuo progetto.",
+        contact_sub: "Una domanda, una richiesta di partnership o semplicemente voglia di scriverci? Compila il modulo sottostante, il nostro team ti risponderà il prima possibile.",
+        contact_info_title: "I nostri contatti",
+        contact_info_loc_label: "Indirizzo", contact_info_loc: "Monte Passot, Nosy Be<br>Madagascar",
+        contact_info_phone_label: "Telefono", contact_info_mail_label: "Email",
+        contact_info_hours_label: "Orari", contact_info_hours: "Lun - Ven: 8:00 - 17:00<br>Sab: 8:00 - 12:00",
+        form_title: "Inviaci un messaggio",
+        form_sub: "Tutti i campi contrassegnati con * sono obbligatori.",
+        form_name: "Nome completo *", form_email: "Indirizzo email *", form_subject: "Oggetto *", form_message: "Il tuo messaggio *",
+        form_btn: "Invia messaggio",
+        form_sending: "Invio in corso…",
+        form_sent: "Messaggio inviato!",
+        form_failed: "Invio non riuscito",
+        msg_success: "Grazie! Il tuo messaggio è stato inviato. Il nostro team ti risponderà al più presto.",
+        msg_fix: "Correggi i campi evidenziati in rosso.",
+        err_required: "Questo campo è obbligatorio.",
+        err_email: "Indirizzo email non valido (es. tu@esempio.com).",
+        err_too_short: "Troppo corto: minimo {min} caratteri.",
+        err_too_long: "Troppo lungo: massimo {max} caratteri.",
+        msg_network: "Connessione impossibile. Controlla la connessione internet e riprova.",
+        msg_timeout: "Il server impiega troppo tempo a rispondere. Riprova tra un momento.",
+        msg_rate: "Troppi messaggi inviati. Riprova tra qualche minuto.",
+        msg_server: "Invio non riuscito. Riprova o scrivici a montpassot@gmail.com.",
+        footer_desc: "Monte Passot — Sito naturale e panoramico di Nosy Be, Madagascar. Panorama eccezionale sull'Oceano Indiano e sui laghi vulcanici.",
+        footer_nav: "Navigazione", footer_nav1: "Scopri", footer_nav2: "Circuiti", footer_nav3: "Prodotti", footer_nav4: "Storia", footer_nav5: "Attività",
+        footer_contact: "Contatti", footer_contact_loc: "Nosy Be, Madagascar", footer_partners: "I nostri partner"
+    },
+    de: {
+        nav_home: "Startseite", nav_about: "Über uns", nav_circuits: "Touren", nav_products: "Produkte", nav_history: "Geschichte", nav_contact: "Kontakt",
+        contact_label: "Kontaktieren Sie uns",
+        contact_title1: "Sprechen wir über", contact_title2: "Ihr Projekt.",
+        contact_sub: "Eine Frage, eine Partnerschaftsanfrage oder einfach Lust, uns zu schreiben? Füllen Sie das Formular unten aus, unser Team wird Ihnen so schnell wie möglich antworten.",
+        contact_info_title: "Unsere Kontaktdaten",
+        contact_info_loc_label: "Adresse", contact_info_loc: "Mont Passot, Nosy Be<br>Madagaskar",
+        contact_info_phone_label: "Telefon", contact_info_mail_label: "E-Mail",
+        contact_info_hours_label: "Öffnungszeiten", contact_info_hours: "Mo - Fr: 8:00 - 17:00<br>Sa: 8:00 - 12:00",
+        form_title: "Senden Sie uns eine Nachricht",
+        form_sub: "Alle mit * gekennzeichneten Felder sind erforderlich.",
+        form_name: "Vollständiger Name *", form_email: "E-Mail-Adresse *", form_subject: "Betreff *", form_message: "Ihre Nachricht *",
+        form_btn: "Nachricht senden",
+        form_sending: "Wird gesendet…",
+        form_sent: "Nachricht gesendet!",
+        form_failed: "Senden fehlgeschlagen",
+        msg_success: "Vielen Dank! Ihre Nachricht wurde gesendet. Unser Team antwortet Ihnen in Kürze.",
+        msg_fix: "Bitte korrigieren Sie die rot markierten Felder.",
+        err_required: "Dieses Feld ist erforderlich.",
+        err_email: "Ungültige E-Mail-Adresse (z. B. sie@beispiel.de).",
+        err_too_short: "Zu kurz: mindestens {min} Zeichen.",
+        err_too_long: "Zu lang: maximal {max} Zeichen.",
+        msg_network: "Keine Verbindung. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.",
+        msg_timeout: "Der Server antwortet zu langsam. Bitte versuchen Sie es gleich noch einmal.",
+        msg_rate: "Zu viele Nachrichten gesendet. Bitte versuchen Sie es in einigen Minuten erneut.",
+        msg_server: "Senden fehlgeschlagen. Versuchen Sie es erneut oder schreiben Sie uns an montpassot@gmail.com.",
+        footer_desc: "Mont Passot — Natur- und Panoramaort von Nosy Be, Madagaskar. Außergewöhnliches Panorama über den Indischen Ozean und die Vulkansseen.",
+        footer_nav: "Navigation", footer_nav1: "Entdecken", footer_nav2: "Touren", footer_nav3: "Produkte", footer_nav4: "Geschichte", footer_nav5: "Aktivitäten",
+        footer_contact: "Kontakt", footer_contact_loc: "Nosy Be, Madagaskar", footer_partners: "Unsere Partner"
+    }
+};
+
+/* =========================================================
+   FONCTION DE TRADUCTION & DROPDOWN
+========================================================= */
+function setLanguage(lang) {
+    const dict = translations[lang];
+    if (!dict) return;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.innerHTML = dict[key];
+    });
+    
+    // Mise à jour du drapeau et du texte dans le bouton
+    const flagUrls = {
+        fr: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'><rect width='3' height='2' fill='%23fff'/><rect width='1' height='2' fill='%230055A4'/><rect x='2' width='1' height='2' fill='%23EF4135'/></svg>",
+        en: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'><clipPath id='t'><path d='M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z'/></clipPath><path d='M0,0 v30 h60 v-30 z' fill='%2300247d'/><path d='M0,0 L60,30 M60,0 L0,30' stroke='%23fff' stroke-width='6'/><path d='M0,0 L60,30 M60,0 L0,30' clip-path='url(%23t)' stroke='%23cf142b' stroke-width='4'/><path d='M30,0 v30 M0,15 h60' stroke='%23fff' stroke-width='10'/><path d='M30,0 v30 M0,15 h60' stroke='%23cf142b' stroke-width='6'/></svg>",
+        pl: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'><rect width='3' height='1' fill='%23fff'/><rect y='1' width='3' height='1' fill='%23DC143C'/></svg>",
+        it: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'><rect width='3' height='2' fill='%23fff'/><rect width='1' height='2' fill='%23009246'/><rect x='2' width='1' height='2' fill='%23CE2B37'/></svg>",
+        de: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'><rect width='3' height='0.66' fill='%23000'/><rect y='0.66' width='3' height='0.66' fill='%23DD0000'/><rect y='1.33' width='3' height='0.67' fill='%23FFCE00'/></svg>"
+    };
+    const langTexts = { fr: 'FR', en: 'EN', pl: 'PL', it: 'IT', de: 'DE' };
+    
+    document.getElementById('currentFlagImg').src = flagUrls[lang];
+    document.getElementById('currentLangText').textContent = langTexts[lang];
+
+    document.querySelectorAll('.lang-option').forEach(opt => {
+        opt.classList.toggle('active', opt.dataset.lang === lang);
+    });
+    document.getElementById('langDropdown').classList.remove('open');
+    document.documentElement.lang = lang;
+}
+
+const langDropdown = document.getElementById('langDropdown');
+const langDropdownBtn = document.getElementById('langDropdownBtn');
+
+langDropdownBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    langDropdown.classList.toggle('open');
+});
+
+document.querySelectorAll('.lang-option').forEach(opt => {
+    opt.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setLanguage(opt.dataset.lang);
+    });
+});
+
+document.addEventListener('click', () => {
+    langDropdown.classList.remove('open');
+});
+
+/* =========================================================
+   LOADER
+========================================================= */
+(function() {
+    const loader = document.getElementById('loader');
+    const logo = document.getElementById('loaderLogo');
+    const text = 'CONTACT';
+    [...text].forEach((c, i) => {
+        const s = document.createElement('span');
+        s.textContent = c === ' ' ? '\u00A0' : c;
+        s.style.animationDelay = (i * 0.08) + 's';
+        logo.appendChild(s);
+    });
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            loader.classList.add('done');
+            document.body.style.overflow = '';
+        }, 1600);
+    });
+    document.body.style.overflow = 'hidden';
+})();
+
+/* =========================================================
+   CURSEUR
+========================================================= */
+(function() {
+    if (matchMedia('(pointer: coarse)').matches) return;
+    const dot = document.getElementById('cursorDot');
+    const ring = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    window.addEventListener('mousemove', e => {
+        mx = e.clientX; my = e.clientY;
+        dot.style.transform = `translate(${mx}px, ${my}px) translate(-50%, -50%)`;
+    });
+    function animate() {
+        rx += (mx - rx) * 0.15;
+        ry += (my - ry) * 0.15;
+        ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%)`;
+        requestAnimationFrame(animate);
+    }
+    animate();
+    document.querySelectorAll('a, button, [data-cursor], .contact-info-item, .lang-option, .lang-dropdown-btn').forEach(el => {
+        el.addEventListener('mouseenter', () => { ring.classList.add('hover'); dot.classList.add('hover'); });
+        el.addEventListener('mouseleave', () => { ring.classList.remove('hover'); dot.classList.remove('hover'); });
+    });
+    document.querySelectorAll('.nav-button, .form-submit-btn').forEach(el => {
+        el.addEventListener('mouseenter', () => ring.classList.add('square'));
+        el.addEventListener('mouseleave', () => ring.classList.remove('square'));
+    });
+})();
+
+/* =========================================================
+   SCROLL + RETOUR
+========================================================= */
+const scrollProgress = document.getElementById('scrollProgress');
+const backHandBtn = document.getElementById('backHandBtn');
+window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const p = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+    scrollProgress.style.width = p + '%';
+    if (window.scrollY > 400) backHandBtn.classList.add('visible');
+    else backHandBtn.classList.remove('visible');
+}, { passive: true });
+backHandBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+/* =========================================================
+   HEADER + MENU
+========================================================= */
+const header = document.getElementById('header');
+const navbar = document.getElementById('navbar');
+const menuToggle = document.getElementById('menuToggle');
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+}, { passive: true });
+menuToggle.addEventListener('click', () => navbar.classList.toggle('mobile-open'));
+document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => navbar.classList.remove('mobile-open'));
+});
+
+/* =========================================================
+   REVEAL
+========================================================= */
+const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            revealObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal, .slide-left, .slide-right').forEach(el => revealObserver.observe(el));
+
+/* =========================================================
+   FORMULAIRES : validation + envoi réel (send_email.php)
+   Tout <form class="js-ajax-form" data-form-type="..."> est géré ici.
+========================================================= */
+(function () {
+    // send_email.php est à la racine du site, à côté du dossier frontend/
+    const SEND_URL = location.pathname.indexOf('/frontend/') !== -1 ? '../send_email.php' : 'send_email.php';
+    const TIMEOUT_MS = 20000;
+    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    function t(key, vars) {
+        const lang = document.documentElement.lang || 'fr';
+        let s = (translations[lang] && translations[lang][key]) || translations.fr[key] || key;
+        if (vars) Object.keys(vars).forEach(k => { s = s.replace('{' + k + '}', vars[k]); });
+        return s;
+    }
+
+    function getError(field) {
+        const v = field.value.trim();
+        if (field.required && !v) return 'required';
+        if (!v) return '';
+        if (field.type === 'email' && !EMAIL_RE.test(v)) return 'email';
+        const min = parseInt(field.getAttribute('minlength'), 10);
+        const max = parseInt(field.getAttribute('maxlength'), 10);
+        if (min && v.length < min) return 'too_short';
+        if (max && v.length > max) return 'too_long';
+        return '';
+    }
+
+    function showFieldError(field, code) {
+        const box = field.closest('.form-group') && field.closest('.form-group').querySelector('.field-error');
+        field.dataset.errorCode = code || '';
+        if (code) {
+            field.classList.add('is-invalid');
+            field.classList.remove('is-valid');
+            field.setAttribute('aria-invalid', 'true');
+            if (box) {
+                box.textContent = t('err_' + code, { min: field.getAttribute('minlength'), max: field.getAttribute('maxlength') });
+                box.classList.add('show');
+            }
+        } else {
+            field.classList.remove('is-invalid');
+            field.removeAttribute('aria-invalid');
+            field.classList.toggle('is-valid', field.value.trim() !== '');
+            if (box) { box.textContent = ''; box.classList.remove('show'); }
+        }
+    }
+
+    function setStatus(form, type, key) {
+        const box = form.querySelector('.form-status');
+        if (!box) return;
+        if (!type) { box.hidden = true; box.className = 'form-status'; box.dataset.key = ''; return; }
+        box.className = 'form-status is-' + type;
+        box.dataset.key = key;
+        box.querySelector('.form-status-icon').className = 'form-status-icon fas ' + (type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle');
+        box.querySelector('.form-status-text').textContent = t(key);
+        box.hidden = false;
+        box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function setButton(btn, state) {
+        btn.classList.remove('is-loading', 'is-success', 'is-error');
+        if (state) btn.classList.add('is-' + state);
+        btn.disabled = state === 'loading';
+        btn.setAttribute('aria-busy', state === 'loading' ? 'true' : 'false');
+    }
+
+    function shake(el) {
+        el.classList.remove('shake');
+        void el.offsetWidth;
+        el.classList.add('shake');
+    }
+
+    document.querySelectorAll('form.js-ajax-form').forEach(form => {
+        const btn = form.querySelector('[type="submit"]');
+        const fields = Array.from(form.querySelectorAll('.form-control'));
+        let resetTimer = null;
+
+        // Validation au fil de la saisie
+        fields.forEach(field => {
+            field.addEventListener('blur', () => {
+                if (field.value.trim() !== '' || field.dataset.touched) showFieldError(field, getError(field));
+                field.dataset.touched = '1';
+            });
+            field.addEventListener('input', () => {
+                if (field.dataset.errorCode) showFieldError(field, getError(field));
+                const status = form.querySelector('.form-status');
+                if (status && !status.hidden && (status.classList.contains('is-success') || !fields.some(f => f.dataset.errorCode))) {
+                    setStatus(form, null);
+                }
+            });
+        });
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (form.dataset.sending === '1') return;
+            clearTimeout(resetTimer);
+
+            // 1. Vérification côté navigateur
+            let firstInvalid = null;
+            fields.forEach(field => {
+                const code = getError(field);
+                showFieldError(field, code);
+                if (code && !firstInvalid) firstInvalid = field;
+            });
+            if (firstInvalid) {
+                setButton(btn, null);
+                setStatus(form, 'error', 'msg_fix');
+                shake(btn);
+                firstInvalid.focus();
+                return;
+            }
+
+            // 2. Envoi
+            const payload = { form_type: form.dataset.formType || 'contact', lang: document.documentElement.lang || 'fr' };
+            new FormData(form).forEach((value, key) => { payload[key] = typeof value === 'string' ? value.trim() : value; });
+
+            form.dataset.sending = '1';
+            setStatus(form, null);
+            setButton(btn, 'loading');
+            fields.forEach(f => { f.readOnly = true; });
+
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+            let ok = false, key = 'msg_server', serverErrors = null;
+
+            try {
+                const res = await fetch(SEND_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify(payload),
+                    signal: controller.signal
+                });
+                let data = null;
+                try { data = await res.json(); } catch (_) { /* réponse non JSON */ }
+
+                if (res.ok && data && data.success) { ok = true; key = 'msg_success'; }
+                else if (data && data.code === 'validation') { key = 'msg_fix'; serverErrors = data.errors || {}; }
+                else if (data && data.code === 'rate_limited') { key = 'msg_rate'; }
+
+                if (!data) console.warn('[Formulaire] Réponse invalide (HTTP ' + res.status + ') : send_email.php est-il bien en ligne à ' + SEND_URL + ' ?');
+                if (data && data.debug) console.warn('[Formulaire] Détail :', data.debug);
+            } catch (err) {
+                key = err.name === 'AbortError' ? 'msg_timeout' : 'msg_network';
+                console.warn('[Formulaire]', err);
+            } finally {
+                clearTimeout(timer);
+                fields.forEach(f => { f.readOnly = false; });
+                form.dataset.sending = '';
+            }
+
+            // 3. Résultat
+            if (ok) {
+                setButton(btn, 'success');
+                setStatus(form, 'success', key);
+                form.reset();
+                fields.forEach(f => { delete f.dataset.touched; showFieldError(f, ''); });
+                resetTimer = setTimeout(() => setButton(btn, null), 4000);
+            } else {
+                let firstServerError = null;
+                if (serverErrors) {
+                    Object.keys(serverErrors).forEach(name => {
+                        const field = form.elements[name];
+                        if (field && field.classList && field.classList.contains('form-control')) {
+                            showFieldError(field, serverErrors[name]);
+                            if (!firstServerError) firstServerError = field;
+                        }
+                    });
+                }
+                setButton(btn, 'error');
+                setStatus(form, 'error', key);
+                shake(btn);
+                if (firstServerError) firstServerError.focus();
+                resetTimer = setTimeout(() => setButton(btn, null), 3500);
+            }
+        });
+
+        // Changement de langue : on retraduit les messages affichés
+        document.querySelectorAll('.lang-option').forEach(opt => {
+            opt.addEventListener('click', () => setTimeout(() => {
+                fields.forEach(f => { if (f.dataset.errorCode) showFieldError(f, f.dataset.errorCode); });
+                const status = form.querySelector('.form-status');
+                if (status && !status.hidden && status.dataset.key) {
+                    status.querySelector('.form-status-text').textContent = t(status.dataset.key);
+                }
+            }, 0));
+        });
+    });
+})();
+
+/* =========================================================
+   SMOOTH SCROLL
+========================================================= */
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target && this.getAttribute('href') !== '#') {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    });
+});
+</script>
+
+</body>
+</html>
