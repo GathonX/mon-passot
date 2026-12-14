@@ -10,7 +10,7 @@ return [
     'label' => 'Accueil',
     'texts' => [
         'marquee1' => [
-            'group' => 'MARQUEE',
+            'group' => 'Bandeau défilant',
             'fr' => 'Panorama 360°',
             'en' => '360° Panorama',
             'pl' => 'Panorama 360°',
@@ -18,7 +18,7 @@ return [
             'de' => '360°-Panorama',
         ],
         'marquee2' => [
-            'group' => 'MARQUEE',
+            'group' => 'Bandeau défilant',
             'fr' => 'Lacs volcaniques',
             'en' => 'Volcanic lakes',
             'pl' => 'Jeziora wulkaniczne',
@@ -26,7 +26,7 @@ return [
             'de' => 'Vulkansseen',
         ],
         'marquee3' => [
-            'group' => 'MARQUEE',
+            'group' => 'Bandeau défilant',
             'fr' => 'Coucher de soleil',
             'en' => 'Sunset',
             'pl' => 'Zachód słońca',
@@ -34,7 +34,7 @@ return [
             'de' => 'Sonnenuntergang',
         ],
         'marquee4' => [
-            'group' => 'MARQUEE',
+            'group' => 'Bandeau défilant',
             'fr' => 'Randonnée',
             'en' => 'Hiking',
             'pl' => 'Wędrówki',
@@ -42,7 +42,7 @@ return [
             'de' => 'Wanderung',
         ],
         'marquee5' => [
-            'group' => 'MARQUEE',
+            'group' => 'Bandeau défilant',
             'fr' => 'Biodiversité',
             'en' => 'Biodiversity',
             'pl' => 'Bioróżnorodność',
@@ -50,7 +50,7 @@ return [
             'de' => 'Biodiversität',
         ],
         'marquee6' => [
-            'group' => 'MARQUEE',
+            'group' => 'Bandeau défilant',
             'fr' => 'Photographie',
             'en' => 'Photography',
             'pl' => 'Fotografia',
@@ -58,7 +58,7 @@ return [
             'de' => 'Fotografie',
         ],
         'intro_label' => [
-            'group' => 'INTRO',
+            'group' => 'Introduction',
             'fr' => 'Notre site',
             'en' => 'Our site',
             'pl' => 'Nasze miejsce',
@@ -66,7 +66,7 @@ return [
             'de' => 'Unser Ort',
         ],
         'intro_title1' => [
-            'group' => 'INTRO',
+            'group' => 'Introduction',
             'fr' => 'Un panorama',
             'en' => 'An exceptional',
             'pl' => 'Wyjątkowa',
@@ -74,7 +74,7 @@ return [
             'de' => 'Ein außergewöhnliches',
         ],
         'intro_title2' => [
-            'group' => 'INTRO',
+            'group' => 'Introduction',
             'fr' => 'exceptionnel',
             'en' => 'panorama',
             'pl' => 'panorama',
@@ -82,7 +82,7 @@ return [
             'de' => 'Panorama',
         ],
         'intro_title3' => [
-            'group' => 'INTRO',
+            'group' => 'Introduction',
             'fr' => 'sur l\'océan Indien.',
             'en' => 'over the Indian Ocean.',
             'pl' => 'nad Oceanem Indyjskim.',
@@ -90,7 +90,7 @@ return [
             'de' => 'über dem Indischen Ozean.',
         ],
         'intro_text1' => [
-            'group' => 'INTRO',
+            'group' => 'Introduction',
             'fr' => 'Le Mont Passot est le point culminant de Nosy Be, offrant une vue à 360° sur l\'île, ses lacs volcaniques et l\'océan Indien. Un lieu incontournable pour les amoureux de nature et de photographie.',
             'en' => 'Mount Passot is the highest point of Nosy Be, offering a 360° view over the island, its volcanic lakes and the Indian Ocean. A must-see for nature and photography lovers.',
             'pl' => 'Mont Passot to najwyższy punkt Nosy Be, oferujący widok 360° na wyspę, jej wulkaniczne jeziora i Ocean Indyjski. Miejsce obowiązkowe dla miłośników natury i fotografii.',
@@ -98,7 +98,7 @@ return [
             'de' => 'Der Mont Passot ist der höchste Punkt von Nosy Be und bietet eine 360°-Aussicht auf die Insel, ihre Vulkansseen und den Indischen Ozean. Ein Muss für Natur- und Fotografieliebhaber.',
         ],
         'intro_text2' => [
-            'group' => 'INTRO',
+            'group' => 'Introduction',
             'fr' => 'Accessible en véhicule ou à pied, le site accueille visiteurs et chercheurs pour admirer les couchers de soleil spectaculaires et découvrir la biodiversité unique de Nosy Be.',
             'en' => 'Accessible by car or on foot, the site welcomes visitors and researchers to admire spectacular sunsets and discover the unique biodiversity of Nosy Be.',
             'pl' => 'Dostępne samochodem lub pieszo, miejsce to przyciąga turystów i badaczy, którzy podziwiają spektakularne zachody słońca i odkrywają wyjątkową bioróżnorodność Nosy Be.',
@@ -106,7 +106,7 @@ return [
             'de' => 'Mit dem Auto oder zu Fuß erreichbar, empfängt der Ort Besucher und Forscher, die spektakuläre Sonnenuntergänge bewundern und die einzigartige Biodiversität von Nosy Be entdecken möchten.',
         ],
         'intro_btn' => [
-            'group' => 'INTRO',
+            'group' => 'Introduction',
             'fr' => 'Découvrir l\'histoire',
             'en' => 'Discover the history',
             'pl' => 'Poznaj historię',
@@ -114,7 +114,7 @@ return [
             'de' => 'Geschichte entdecken',
         ],
         'video_label' => [
-            'group' => 'VIDEO SECTION',
+            'group' => 'Vidéo',
             'fr' => 'En vidéo',
             'en' => 'On video',
             'pl' => 'Na wideo',
@@ -122,7 +122,7 @@ return [
             'de' => 'Im Video',
         ],
         'video_title' => [
-            'group' => 'VIDEO SECTION',
+            'group' => 'Vidéo',
             'fr' => 'Le Mont Passot en images',
             'en' => 'Mount Passot in pictures',
             'pl' => 'Mont Passot na zdjęciach',
@@ -130,7 +130,7 @@ return [
             'de' => 'Der Mont Passot in Bildern',
         ],
         'video_caption' => [
-            'group' => 'VIDEO SECTION',
+            'group' => 'Vidéo',
             'fr' => 'Découvrez le panorama du Mont Passot en vidéo',
             'en' => 'Discover the panorama of Mount Passot in video',
             'pl' => 'Odkryj panoramę Mont Passot na wideo',
@@ -138,7 +138,7 @@ return [
             'de' => 'Entdecken Sie das Panorama des Mont Passot im Video',
         ],
         'research_label' => [
-            'group' => 'DÉCOUVRIR',
+            'group' => 'Découvrir',
             'fr' => 'Points d\'intérêt',
             'en' => 'Points of interest',
             'pl' => 'Punkty zainteresowania',
@@ -146,7 +146,7 @@ return [
             'de' => 'Sehenswürdigkeiten',
         ],
         'research_title' => [
-            'group' => 'DÉCOUVRIR',
+            'group' => 'Découvrir',
             'fr' => 'Ce qu\'il faut voir',
             'en' => 'What to see',
             'pl' => 'Co warto zobaczyć',
@@ -154,7 +154,7 @@ return [
             'de' => 'Was man sehen sollte',
         ],
         'research_sub' => [
-            'group' => 'DÉCOUVRIR',
+            'group' => 'Découvrir',
             'fr' => 'Quatre raisons de visiter le Mont Passot, entre nature, panorama et biodiversité.',
             'en' => 'Four reasons to visit Mount Passot, between nature, panorama and biodiversity.',
             'pl' => 'Cztery powody, by odwiedzić Mont Passot: natura, panorama i bioróżnorodność.',
@@ -162,7 +162,7 @@ return [
             'de' => 'Vier Gründe, den Mont Passot zu besuchen: Natur, Panorama und Biodiversität.',
         ],
         'research_code1' => [
-            'group' => 'DÉCOUVRIR',
+            'group' => 'Découvrir',
             'fr' => 'POINT 01',
             'en' => 'POINT 01',
             'pl' => 'PUNKT 01',
@@ -170,7 +170,7 @@ return [
             'de' => 'PUNKT 01',
         ],
         'research_card1_title' => [
-            'group' => 'DÉCOUVRIR',
+            'group' => 'Découvrir',
             'fr' => 'Panorama 360°',
             'en' => '360° Panorama',
             'pl' => 'Panorama 360°',
@@ -178,7 +178,7 @@ return [
             'de' => '360°-Panorama',
         ],
         'research_card1_text' => [
-            'group' => 'DÉCOUVRIR',
+            'group' => 'Découvrir',
             'fr' => 'Vue à couper le souffle sur Nosy Be, les îles voisines et l\'océan Indien.',
             'en' => 'Breathtaking view over Nosy Be, the neighboring islands and the Indian Ocean.',
             'pl' => 'Zapierający dech w piersiach widok na Nosy Be, sąsiednie wyspy i Ocean Indyjski.',
@@ -186,7 +186,7 @@ return [
             'de' => 'Atemberaubende Aussicht auf Nosy Be, die Nachbarinseln und den Indischen Ozean.',
         ],
         'research_code2' => [
-            'group' => 'DÉCOUVRIR',
+            'group' => 'Découvrir',
             'fr' => 'POINT 02',
             'en' => 'POINT 02',
             'pl' => 'PUNKT 02',
@@ -194,7 +194,7 @@ return [
             'de' => 'PUNKT 02',
         ],
         'research_card2_title' => [
-            'group' => 'DÉCOUVRIR',
+            'group' => 'Découvrir',
             'fr' => 'Lacs volcaniques',
             'en' => 'Volcanic lakes',
             'pl' => 'Jeziora wulkaniczne',
@@ -202,7 +202,7 @@ return [
             'de' => 'Vulkansseen',
         ],
         'research_card2_text' => [
-            'group' => 'DÉCOUVRIR',
+            'group' => 'Découvrir',
             'fr' => 'Découvrez les lacs sacrés et les formations volcaniques uniques du site.',
             'en' => 'Discover the sacred lakes and unique volcanic formations of the site.',
             'pl' => 'Odkryj święte jeziora i unikalne formacje wulkaniczne tego miejsca.',
@@ -210,7 +210,7 @@ return [
             'de' => 'Entdecken Sie die heiligen Seen und einzigartigen vulkanischen Formationen des Ortes.',
         ],
         'research_code3' => [
-            'group' => 'DÉCOUVRIR',
+            'group' => 'Découvrir',
             'fr' => 'POINT 03',
             'en' => 'POINT 03',
             'pl' => 'PUNKT 03',
@@ -218,7 +218,7 @@ return [
             'de' => 'PUNKT 03',
         ],
         'research_card3_title' => [
-            'group' => 'DÉCOUVRIR',
+            'group' => 'Découvrir',
             'fr' => 'Coucher de soleil',
             'en' => 'Sunset',
             'pl' => 'Zachód słońca',
@@ -226,7 +226,7 @@ return [
             'de' => 'Sonnenuntergang',
         ],
         'research_card3_text' => [
-            'group' => 'DÉCOUVRIR',
+            'group' => 'Découvrir',
             'fr' => 'Le meilleur spot de Nosy Be pour admirer les couchers de soleil.',
             'en' => 'The best spot in Nosy Be to admire sunsets.',
             'pl' => 'Najlepsze miejsce na Nosy Be do podziwiania zachodów słońca.',
@@ -234,7 +234,7 @@ return [
             'de' => 'Der beste Ort auf Nosy Be, um Sonnenuntergänge zu bewundern.',
         ],
         'research_code4' => [
-            'group' => 'DÉCOUVRIR',
+            'group' => 'Découvrir',
             'fr' => 'POINT 04',
             'en' => 'POINT 04',
             'pl' => 'PUNKT 04',
@@ -242,7 +242,7 @@ return [
             'de' => 'PUNKT 04',
         ],
         'research_card4_title' => [
-            'group' => 'DÉCOUVRIR',
+            'group' => 'Découvrir',
             'fr' => 'Biodiversité',
             'en' => 'Biodiversity',
             'pl' => 'Bioróżnorodność',
@@ -250,7 +250,7 @@ return [
             'de' => 'Biodiversität',
         ],
         'research_card4_text' => [
-            'group' => 'DÉCOUVRIR',
+            'group' => 'Découvrir',
             'fr' => 'Flore et faune endémiques, oiseaux et panoramas naturels préservés.',
             'en' => 'Endemic flora and fauna, birds and preserved natural panoramas.',
             'pl' => 'Endemiczna flora i fauna, ptaki i zachowane naturalne panoramy.',
@@ -258,7 +258,7 @@ return [
             'de' => 'Endemische Flora und Fauna, Vögel und erhaltene natürliche Panoramen.',
         ],
         'history_label' => [
-            'group' => 'HISTOIRE',
+            'group' => 'Histoire',
             'fr' => 'Notre histoire',
             'en' => 'Our history',
             'pl' => 'Nasza historia',
@@ -266,7 +266,7 @@ return [
             'de' => 'Unsere Geschichte',
         ],
         'history_title' => [
-            'group' => 'HISTOIRE',
+            'group' => 'Histoire',
             'fr' => 'Un site chargé d\'histoire',
             'en' => 'A site rich in history',
             'pl' => 'Miejsce pełne historii',
@@ -274,7 +274,7 @@ return [
             'de' => 'Ein geschichtsträchtiger Ort',
         ],
         'history_sub' => [
-            'group' => 'HISTOIRE',
+            'group' => 'Histoire',
             'fr' => 'Le Mont Passot est un lieu emblématique de Nosy Be, à la fois site naturel protégé, point de vue incontournable et témoin de l\'histoire volcanique de l\'île.',
             'en' => 'Mount Passot is an emblematic place of Nosy Be, both a protected natural site, an essential viewpoint and a witness to the volcanic history of the island.',
             'pl' => 'Mont Passot to emblematyczne miejsce Nosy Be: chroniony obszar przyrodniczy, obowiązkowy punkt widokowy i świadek wulkanicznej historii wyspy.',
@@ -282,7 +282,7 @@ return [
             'de' => 'Der Mont Passot ist ein emblematischer Ort von Nosy Be: geschütztes Naturgebiet, unverzichtbarer Aussichtspunkt und Zeuge der vulkanischen Geschichte der Insel.',
         ],
         'history_year1' => [
-            'group' => 'HISTOIRE',
+            'group' => 'Histoire',
             'fr' => 'Origines',
             'en' => 'Origins',
             'pl' => 'Początki',
@@ -290,7 +290,7 @@ return [
             'de' => 'Ursprünge',
         ],
         'history_h1' => [
-            'group' => 'HISTOIRE',
+            'group' => 'Histoire',
             'fr' => 'Un volcan ancien',
             'en' => 'An ancient volcano',
             'pl' => 'Starożytny wulkan',
@@ -298,7 +298,7 @@ return [
             'de' => 'Ein alter Vulkan',
         ],
         'history_p1' => [
-            'group' => 'HISTOIRE',
+            'group' => 'Histoire',
             'fr' => 'Le Mont Passot est un ancien volcan dont les lacs occupent aujourd\'hui les cratères. Son sommet, à 329 mètres, constitue le point culminant de Nosy Be.',
             'en' => 'Mount Passot is an ancient volcano whose lakes now occupy the craters. Its summit, at 329 meters, is the highest point of Nosy Be.',
             'pl' => 'Mont Passot to starożytny wulkan, którego kratery zajmują dziś jeziora. Jego szczyt na wysokości 329 metrów jest najwyższym punktem Nosy Be.',
@@ -306,7 +306,7 @@ return [
             'de' => 'Der Mont Passot ist ein alter Vulkan, dessen Krater heute Seen beherbergen. Sein Gipfel auf 329 Metern ist der höchste Punkt von Nosy Be.',
         ],
         'history_year2' => [
-            'group' => 'HISTOIRE',
+            'group' => 'Histoire',
             'fr' => 'Aujourd\'hui',
             'en' => 'Today',
             'pl' => 'Dziś',
@@ -314,7 +314,7 @@ return [
             'de' => 'Heute',
         ],
         'history_h2' => [
-            'group' => 'HISTOIRE',
+            'group' => 'Histoire',
             'fr' => 'Un site touristique majeur',
             'en' => 'A major tourist site',
             'pl' => 'Główne miejsce turystyczne',
@@ -322,7 +322,7 @@ return [
             'de' => 'Ein bedeutender touristischer Ort',
         ],
         'history_p2' => [
-            'group' => 'HISTOIRE',
+            'group' => 'Histoire',
             'fr' => 'Le Mont Passot est aujourd\'hui l\'un des sites les plus visités de Nosy Be, apprécié pour ses panoramas et ses couchers de soleil spectaculaires.',
             'en' => 'Mount Passot is now one of the most visited sites in Nosy Be, appreciated for its panoramas and spectacular sunsets.',
             'pl' => 'Mont Passot jest dziś jednym z najczęściej odwiedzanych miejsc na Nosy Be, cenionym za panoramy i spektakularne zachody słońca.',
@@ -330,7 +330,7 @@ return [
             'de' => 'Der Mont Passot ist heute einer der meistbesuchten Orte von Nosy Be, geschätzt für seine Panoramen und spektakulären Sonnenuntergänge.',
         ],
         'history_year3' => [
-            'group' => 'HISTOIRE',
+            'group' => 'Histoire',
             'fr' => 'Préservation',
             'en' => 'Preservation',
             'pl' => 'Ochrona',
@@ -338,7 +338,7 @@ return [
             'de' => 'Erhaltung',
         ],
         'history_h3' => [
-            'group' => 'HISTOIRE',
+            'group' => 'Histoire',
             'fr' => 'Un patrimoine à protéger',
             'en' => 'A heritage to protect',
             'pl' => 'Dziedzictwo do ochrony',
@@ -346,7 +346,7 @@ return [
             'de' => 'Ein zu schützendes Erbe',
         ],
         'history_p3' => [
-            'group' => 'HISTOIRE',
+            'group' => 'Histoire',
             'fr' => 'Le site fait l\'objet d\'actions de préservation pour maintenir son intégrité naturelle et permettre aux générations futures d\'en profiter.',
             'en' => 'The site is subject to preservation actions to maintain its natural integrity and allow future generations to enjoy it.',
             'pl' => 'Miejsce objęte jest działaniami ochronnymi, aby zachować jego naturalną integralność i umożliwić przyszłym pokoleniom korzystanie z niego.',
@@ -354,7 +354,7 @@ return [
             'de' => 'Der Ort ist Gegenstand von Erhaltungsmaßnahmen, um seine natürliche Integrität zu bewahren und zukünftigen Generationen die Nutzung zu ermöglichen.',
         ],
         'musee_label' => [
-            'group' => 'GALERIE',
+            'group' => 'Cartes à découvrir',
             'fr' => 'Patrimoine naturel',
             'en' => 'Natural heritage',
             'pl' => 'Dziedzictwo przyrodnicze',
@@ -362,7 +362,7 @@ return [
             'de' => 'Naturerbe',
         ],
         'musee_title' => [
-            'group' => 'GALERIE',
+            'group' => 'Cartes à découvrir',
             'fr' => 'Galerie du Mont Passot',
             'en' => 'Mount Passot Gallery',
             'pl' => 'Galeria Mont Passot',
@@ -370,7 +370,7 @@ return [
             'de' => 'Galerie des Mont Passot',
         ],
         'musee_sub' => [
-            'group' => 'GALERIE',
+            'group' => 'Cartes à découvrir',
             'fr' => 'Découvrez en images la beauté du Mont Passot, ses lacs, ses panoramas et ses couchers de soleil.',
             'en' => 'Discover in images the beauty of Mount Passot, its lakes, panoramas and sunsets.',
             'pl' => 'Odkryj na zdjęciach piękno Mont Passot, jego jeziora, panoramy i zachody słońca.',
@@ -378,7 +378,7 @@ return [
             'de' => 'Entdecken Sie in Bildern die Schönheit des Mont Passot, seine Seen, Panoramen und Sonnenuntergänge.',
         ],
         'musee_card1_title' => [
-            'group' => 'GALERIE',
+            'group' => 'Cartes à découvrir',
             'fr' => 'Présentation',
             'en' => 'Presentation',
             'pl' => 'Prezentacja',
@@ -386,7 +386,7 @@ return [
             'de' => 'Präsentation',
         ],
         'musee_card1_sub' => [
-            'group' => 'GALERIE',
+            'group' => 'Cartes à découvrir',
             'fr' => 'Le site',
             'en' => 'The site',
             'pl' => 'To miejsce',
@@ -394,7 +394,7 @@ return [
             'de' => 'Der Ort',
         ],
         'musee_card1_text' => [
-            'group' => 'GALERIE',
+            'group' => 'Cartes à découvrir',
             'fr' => 'Le Mont Passot, point culminant de Nosy Be, offre un panorama unique sur l\'océan Indien et les lacs volcaniques.',
             'en' => 'Mount Passot, the highest point of Nosy Be, offers a unique panorama over the Indian Ocean and volcanic lakes.',
             'pl' => 'Mont Passot, najwyższy punkt Nosy Be, oferuje wyjątkową panoramę Oceanu Indyjskiego i jezior wulkanicznych.',
@@ -402,7 +402,7 @@ return [
             'de' => 'Der Mont Passot, höchster Punkt von Nosy Be, bietet ein einzigartiges Panorama über den Indischen Ozean und die Vulkansseen.',
         ],
         'musee_card_btn' => [
-            'group' => 'GALERIE',
+            'group' => 'Cartes à découvrir',
             'fr' => 'En savoir plus',
             'en' => 'Learn more',
             'pl' => 'Dowiedz się więcej',
@@ -410,7 +410,7 @@ return [
             'de' => 'Mehr erfahren',
         ],
         'musee_card2_title' => [
-            'group' => 'GALERIE',
+            'group' => 'Cartes à découvrir',
             'fr' => 'Les lacs',
             'en' => 'The lakes',
             'pl' => 'Jeziora',
@@ -418,7 +418,7 @@ return [
             'de' => 'Die Seen',
         ],
         'musee_card2_sub' => [
-            'group' => 'GALERIE',
+            'group' => 'Cartes à découvrir',
             'fr' => 'Volcanisme',
             'en' => 'Volcanism',
             'pl' => 'Wulkanizm',
@@ -426,7 +426,7 @@ return [
             'de' => 'Vulkanismus',
         ],
         'musee_card2_text' => [
-            'group' => 'GALERIE',
+            'group' => 'Cartes à découvrir',
             'fr' => 'Les lacs volcaniques du Mont Passot sont des formations naturelles uniques, témoins de l\'activité volcanique passée.',
             'en' => 'The volcanic lakes of Mount Passot are unique natural formations, witnesses of past volcanic activity.',
             'pl' => 'Jeziora wulkaniczne Mont Passot to unikalne formacje naturalne, świadkowie przeszłej aktywności wulkanicznej.',
@@ -434,7 +434,7 @@ return [
             'de' => 'Die Vulkansseen des Mont Passot sind einzigartige natürliche Formationen und Zeugen vergangener vulkanischer Aktivität.',
         ],
         'musee_card3_title' => [
-            'group' => 'GALERIE',
+            'group' => 'Cartes à découvrir',
             'fr' => 'Chiffres clés',
             'en' => 'Key figures',
             'pl' => 'Kluczowe liczby',
@@ -442,7 +442,7 @@ return [
             'de' => 'Zahlen & Fakten',
         ],
         'musee_card3_sub' => [
-            'group' => 'GALERIE',
+            'group' => 'Cartes à découvrir',
             'fr' => '329 m d\'altitude',
             'en' => '329 m altitude',
             'pl' => '329 m wysokości',
@@ -450,7 +450,7 @@ return [
             'de' => '329 m Höhe',
         ],
         'musee_card3_text' => [
-            'group' => 'GALERIE',
+            'group' => 'Cartes à découvrir',
             'fr' => '329 mètres d\'altitude, point culminant de Nosy Be, vue à 360° sur l\'île et l\'océan.',
             'en' => '329 meters altitude, highest point of Nosy Be, 360° view over the island and ocean.',
             'pl' => '329 metrów wysokości, najwyższy punkt Nosy Be, widok 360° na wyspę i ocean.',
@@ -458,7 +458,7 @@ return [
             'de' => '329 Meter Höhe, höchster Punkt von Nosy Be, 360°-Aussicht auf die Insel und den Ozean.',
         ],
         'musee_card4_title' => [
-            'group' => 'GALERIE',
+            'group' => 'Cartes à découvrir',
             'fr' => 'À découvrir',
             'en' => 'To discover',
             'pl' => 'Do odkrycia',
@@ -466,7 +466,7 @@ return [
             'de' => 'Zu entdecken',
         ],
         'musee_card4_sub' => [
-            'group' => 'GALERIE',
+            'group' => 'Cartes à découvrir',
             'fr' => 'Activités',
             'en' => 'Activities',
             'pl' => 'Aktywności',
@@ -474,7 +474,7 @@ return [
             'de' => 'Aktivitäten',
         ],
         'musee_card4_text' => [
-            'group' => 'GALERIE',
+            'group' => 'Cartes à découvrir',
             'fr' => 'Randonnée, photographie, observation des oiseaux, coucher de soleil : de nombreuses activités vous attendent.',
             'en' => 'Hiking, photography, bird watching, sunset: many activities await you.',
             'pl' => 'Wędrówki, fotografia, obserwacja ptaków, zachód słońca: czeka na Ciebie wiele atrakcji.',
@@ -482,7 +482,7 @@ return [
             'de' => 'Wandern, Fotografie, Vogelbeobachtung, Sonnenuntergang: viele Aktivitäten erwarten Sie.',
         ],
         'info_hours_title' => [
-            'group' => 'GALERIE',
+            'group' => 'Cartes à découvrir',
             'fr' => 'Horaires d\'ouverture',
             'en' => 'Opening hours',
             'pl' => 'Godziny otwarcia',
@@ -490,7 +490,7 @@ return [
             'de' => 'Öffnungszeiten',
         ],
         'info_hours_p1' => [
-            'group' => 'GALERIE',
+            'group' => 'Cartes à découvrir',
             'fr' => '<strong>Accès :</strong> Tous les jours',
             'en' => '<strong>Access:</strong> Every day',
             'pl' => '<strong>Dostęp:</strong> Codziennie',
@@ -498,7 +498,7 @@ return [
             'de' => '<strong>Zugang:</strong> Täglich',
         ],
         'info_hours_p2' => [
-            'group' => 'GALERIE',
+            'group' => 'Cartes à découvrir',
             'fr' => '<strong>Meilleur moment :</strong> Coucher du soleil',
             'en' => '<strong>Best time:</strong> Sunset',
             'pl' => '<strong>Najlepszy czas:</strong> Zachód słońca',
@@ -506,7 +506,7 @@ return [
             'de' => '<strong>Beste Zeit:</strong> Sonnenuntergang',
         ],
         'info_hours_note' => [
-            'group' => 'GALERIE',
+            'group' => 'Cartes à découvrir',
             'fr' => 'Il est recommandé de venir tôt le matin ou en fin d\'après-midi pour profiter du meilleur panorama.',
             'en' => 'It is recommended to come early morning or late afternoon to enjoy the best panorama.',
             'pl' => 'Zaleca się przyjście wczesnym rankiem lub późnym popołudniem, aby cieszyć się najlepszą panoramą.',
@@ -514,7 +514,7 @@ return [
             'de' => 'Es wird empfohlen, früh morgens oder am späten Nachmittag zu kommen, um das beste Panorama zu genießen.',
         ],
         'info_access_title' => [
-            'group' => 'GALERIE',
+            'group' => 'Cartes à découvrir',
             'fr' => 'Accès',
             'en' => 'Access',
             'pl' => 'Dostęp',
@@ -522,7 +522,7 @@ return [
             'de' => 'Zugang',
         ],
         'info_access_p1' => [
-            'group' => 'GALERIE',
+            'group' => 'Cartes à découvrir',
             'fr' => '<strong>En voiture :</strong> Route goudronnée jusqu\'au sommet',
             'en' => '<strong>By car:</strong> Paved road to the summit',
             'pl' => '<strong>Samochodem:</strong> Asfaltowa droga na szczyt',
@@ -530,7 +530,7 @@ return [
             'de' => '<strong>Mit dem Auto:</strong> Asphaltierte Straße bis zum Gipfel',
         ],
         'info_access_p2' => [
-            'group' => 'GALERIE',
+            'group' => 'Cartes à découvrir',
             'fr' => '<strong>À pied :</strong> Sentier de randonnée accessible',
             'en' => '<strong>On foot:</strong> Accessible hiking trail',
             'pl' => '<strong>Pieszo:</strong> Dostępny szlak turystyczny',
@@ -538,7 +538,7 @@ return [
             'de' => '<strong>Zu Fuß:</strong> Zugänglicher Wanderweg',
         ],
         'info_access_li1' => [
-            'group' => 'GALERIE',
+            'group' => 'Cartes à découvrir',
             'fr' => 'Prévoir de l\'eau',
             'en' => 'Bring water',
             'pl' => 'Zabierz wodę',
@@ -546,7 +546,7 @@ return [
             'de' => 'Wasser mitnehmen',
         ],
         'info_access_li2' => [
-            'group' => 'GALERIE',
+            'group' => 'Cartes à découvrir',
             'fr' => 'Chaussures de marche conseillées',
             'en' => 'Walking shoes recommended',
             'pl' => 'Zalecane buty do wędrówek',
@@ -554,7 +554,7 @@ return [
             'de' => 'Wanderschuhe empfohlen',
         ],
         'info_access_li3' => [
-            'group' => 'GALERIE',
+            'group' => 'Cartes à découvrir',
             'fr' => 'Appareil photo recommandé',
             'en' => 'Camera recommended',
             'pl' => 'Zalecany aparat fotograficzny',
@@ -562,7 +562,7 @@ return [
             'de' => 'Kamera empfohlen',
         ],
         'info_rules_title' => [
-            'group' => 'GALERIE',
+            'group' => 'Cartes à découvrir',
             'fr' => 'Règlement du site',
             'en' => 'Site rules',
             'pl' => 'Regulamin miejsca',
@@ -570,7 +570,7 @@ return [
             'de' => 'Regeln des Ortes',
         ],
         'info_rules_li1' => [
-            'group' => 'GALERIE',
+            'group' => 'Cartes à découvrir',
             'fr' => 'Respecter la nature et les sentiers balisés',
             'en' => 'Respect nature and marked trails',
             'pl' => 'Szanuj przyrodę i oznaczone szlaki',
@@ -578,7 +578,7 @@ return [
             'de' => 'Respektieren Sie die Natur und markierte Wege',
         ],
         'info_rules_li2' => [
-            'group' => 'GALERIE',
+            'group' => 'Cartes à découvrir',
             'fr' => 'Ne pas laisser de déchets sur place',
             'en' => 'Do not leave waste on site',
             'pl' => 'Nie zostawiaj śmieci',
@@ -586,7 +586,7 @@ return [
             'de' => 'Lassen Sie keinen Müll zurück',
         ],
         'info_rules_li3' => [
-            'group' => 'GALERIE',
+            'group' => 'Cartes à découvrir',
             'fr' => 'Interdiction de faire du feu',
             'en' => 'No fires allowed',
             'pl' => 'Zakaz rozpalania ognia',
@@ -594,7 +594,7 @@ return [
             'de' => 'Feuer machen verboten',
         ],
         'projects_label' => [
-            'group' => 'ACTIVITÉS',
+            'group' => 'Activités',
             'fr' => 'À faire sur place',
             'en' => 'Things to do on site',
             'pl' => 'Co robić na miejscu',
@@ -602,7 +602,7 @@ return [
             'de' => 'Vor Ort zu tun',
         ],
         'projects_title' => [
-            'group' => 'ACTIVITÉS',
+            'group' => 'Activités',
             'fr' => 'Activités<br>incontournables.',
             'en' => 'Unmissable<br>activities.',
             'pl' => 'Niezapomniane<br>atrakcje.',
@@ -610,7 +610,7 @@ return [
             'de' => 'Unverzichtbare<br>Aktivitäten.',
         ],
         'projects_sub' => [
-            'group' => 'ACTIVITÉS',
+            'group' => 'Activités',
             'fr' => 'Du lever au coucher du soleil, le Mont Passot offre de nombreuses activités pour tous les visiteurs.',
             'en' => 'From sunrise to sunset, Mount Passot offers many activities for all visitors.',
             'pl' => 'Od wschodu do zachodu słońca Mont Passot oferuje wiele atrakcji dla wszystkich odwiedzających.',
@@ -618,7 +618,7 @@ return [
             'de' => 'Vom Sonnenaufgang bis zum Sonnenuntergang bietet der Mont Passot viele Aktivitäten für alle Besucher.',
         ],
         'project_hud_activity' => [
-            'group' => 'ACTIVITÉS',
+            'group' => 'Activités',
             'fr' => 'ACTIVITÉ',
             'en' => 'ACTIVITY',
             'pl' => 'ATRAKCJA',
@@ -626,7 +626,7 @@ return [
             'de' => 'AKTIVITÄT',
         ],
         'project_hud_everyday' => [
-            'group' => 'ACTIVITÉS',
+            'group' => 'Activités',
             'fr' => 'TOUS LES JOURS',
             'en' => 'EVERY DAY',
             'pl' => 'CODZIENNIE',
@@ -634,7 +634,7 @@ return [
             'de' => 'JEDEN TAG',
         ],
         'project_num1' => [
-            'group' => 'ACTIVITÉS',
+            'group' => 'Activités',
             'fr' => 'ACTIVITÉ 01',
             'en' => 'ACTIVITY 01',
             'pl' => 'ATRAKCJA 01',
@@ -642,7 +642,7 @@ return [
             'de' => 'AKTIVITÄT 01',
         ],
         'project_title1' => [
-            'group' => 'ACTIVITÉS',
+            'group' => 'Activités',
             'fr' => 'Coucher<br>de soleil',
             'en' => 'Sunset',
             'pl' => 'Zachód<br>słońca',
@@ -650,7 +650,7 @@ return [
             'de' => 'Sonnenuntergang',
         ],
         'project_text1' => [
-            'group' => 'ACTIVITÉS',
+            'group' => 'Activités',
             'fr' => 'Le Mont Passot est le meilleur spot de Nosy Be pour admirer les couchers de soleil. Un spectacle naturel inoubliable au-dessus de l\'océan Indien.',
             'en' => 'Mount Passot is the best spot in Nosy Be to admire sunsets. An unforgettable natural spectacle over the Indian Ocean.',
             'pl' => 'Mont Passot to najlepsze miejsce na Nosy Be do podziwiania zachodów słońca. Niezapomniane widowisko natury nad Oceanem Indyjskim.',
@@ -658,7 +658,7 @@ return [
             'de' => 'Der Mont Passot ist der beste Ort auf Nosy Be, um Sonnenuntergänge zu bewundern. Ein unvergessliches Naturschauspiel über dem Indischen Ozean.',
         ],
         'project_meta1a' => [
-            'group' => 'ACTIVITÉS',
+            'group' => 'Activités',
             'fr' => 'Panorama',
             'en' => 'Panorama',
             'pl' => 'Panorama',
@@ -666,7 +666,7 @@ return [
             'de' => 'Panorama',
         ],
         'project_meta1b' => [
-            'group' => 'ACTIVITÉS',
+            'group' => 'Activités',
             'fr' => 'Photographie',
             'en' => 'Photography',
             'pl' => 'Fotografia',
@@ -674,7 +674,7 @@ return [
             'de' => 'Fotografie',
         ],
         'project_meta1c' => [
-            'group' => 'ACTIVITÉS',
+            'group' => 'Activités',
             'fr' => 'Nature',
             'en' => 'Nature',
             'pl' => 'Natura',
@@ -682,7 +682,7 @@ return [
             'de' => 'Natur',
         ],
         'project_btn' => [
-            'group' => 'ACTIVITÉS',
+            'group' => 'Activités',
             'fr' => 'En savoir plus',
             'en' => 'Learn more',
             'pl' => 'Dowiedz się więcej',
@@ -690,7 +690,7 @@ return [
             'de' => 'Mehr erfahren',
         ],
         'project_hud_hike' => [
-            'group' => 'ACTIVITÉS',
+            'group' => 'Activités',
             'fr' => 'RANDONNÉE',
             'en' => 'HIKING',
             'pl' => 'WĘDRÓWKA',
@@ -698,7 +698,7 @@ return [
             'de' => 'WANDERUNG',
         ],
         'project_num2' => [
-            'group' => 'ACTIVITÉS',
+            'group' => 'Activités',
             'fr' => 'ACTIVITÉ 02',
             'en' => 'ACTIVITY 02',
             'pl' => 'ATRAKCJA 02',
@@ -706,7 +706,7 @@ return [
             'de' => 'AKTIVITÄT 02',
         ],
         'project_title2' => [
-            'group' => 'ACTIVITÉS',
+            'group' => 'Activités',
             'fr' => 'Randonnée<br>& nature',
             'en' => 'Hiking<br>& nature',
             'pl' => 'Wędrówka<br>& natura',
@@ -714,7 +714,7 @@ return [
             'de' => 'Wanderung<br>& Natur',
         ],
         'project_text2' => [
-            'group' => 'ACTIVITÉS',
+            'group' => 'Activités',
             'fr' => 'Sentiers balisés, découverte de la flore et de la faune endémiques, observation des oiseaux : une immersion au cœur de la nature de Nosy Be.',
             'en' => 'Marked trails, discovery of endemic flora and fauna, bird watching: an immersion in the heart of Nosy Be\'s nature.',
             'pl' => 'Oznakowane szlaki, odkrywanie endemicznej flory i fauny, obserwacja ptaków: zanurzenie w sercu natury Nosy Be.',
@@ -722,7 +722,7 @@ return [
             'de' => 'Markierte Wege, Entdeckung der endemischen Flora und Fauna, Vogelbeobachtung: ein Eintauchen in das Herz der Natur von Nosy Be.',
         ],
         'project_meta2a' => [
-            'group' => 'ACTIVITÉS',
+            'group' => 'Activités',
             'fr' => 'Randonnée',
             'en' => 'Hiking',
             'pl' => 'Wędrówka',
@@ -730,7 +730,7 @@ return [
             'de' => 'Wanderung',
         ],
         'project_meta2b' => [
-            'group' => 'ACTIVITÉS',
+            'group' => 'Activités',
             'fr' => 'Biodiversité',
             'en' => 'Biodiversity',
             'pl' => 'Bioróżnorodność',
@@ -738,7 +738,7 @@ return [
             'de' => 'Biodiversität',
         ],
         'project_meta2c' => [
-            'group' => 'ACTIVITÉS',
+            'group' => 'Activités',
             'fr' => 'Découverte',
             'en' => 'Discovery',
             'pl' => 'Odkrywanie',
@@ -746,7 +746,7 @@ return [
             'de' => 'Entdeckung',
         ],
         'stations_label' => [
-            'group' => 'ACCÈS / STATIONS',
+            'group' => 'Accès',
             'fr' => 'Accès',
             'en' => 'Access',
             'pl' => 'Dostęp',
@@ -754,7 +754,7 @@ return [
             'de' => 'Zugang',
         ],
         'stations_title' => [
-            'group' => 'ACCÈS / STATIONS',
+            'group' => 'Accès',
             'fr' => 'Comment venir',
             'en' => 'How to get there',
             'pl' => 'Jak dojechać',
@@ -762,7 +762,7 @@ return [
             'de' => 'Anreise',
         ],
         'station_sub' => [
-            'group' => 'ACCÈS / STATIONS',
+            'group' => 'Accès',
             'fr' => 'Moyen d\'accès',
             'en' => 'Access method',
             'pl' => 'Sposób dostępu',
@@ -770,7 +770,7 @@ return [
             'de' => 'Zugangsart',
         ],
         'station1_title' => [
-            'group' => 'ACCÈS / STATIONS',
+            'group' => 'Accès',
             'fr' => 'En voiture',
             'en' => 'By car',
             'pl' => 'Samochodem',
@@ -778,7 +778,7 @@ return [
             'de' => 'Mit dem Auto',
         ],
         'station2_title' => [
-            'group' => 'ACCÈS / STATIONS',
+            'group' => 'Accès',
             'fr' => 'À pied',
             'en' => 'On foot',
             'pl' => 'Pieszo',
@@ -786,7 +786,7 @@ return [
             'de' => 'Zu Fuß',
         ],
         'station3_title' => [
-            'group' => 'ACCÈS / STATIONS',
+            'group' => 'Accès',
             'fr' => 'Excursion',
             'en' => 'Excursion',
             'pl' => 'Wycieczka',
@@ -794,7 +794,7 @@ return [
             'de' => 'Ausflug',
         ],
         'numbers_altitude' => [
-            'group' => 'NUMBERS',
+            'group' => 'Chiffres clés',
             'fr' => 'Altitude',
             'en' => 'Altitude',
             'pl' => 'Wysokość',
@@ -802,7 +802,7 @@ return [
             'de' => 'Höhe',
         ],
         'numbers_panorama' => [
-            'group' => 'NUMBERS',
+            'group' => 'Chiffres clés',
             'fr' => 'Panorama',
             'en' => 'Panorama',
             'pl' => 'Panorama',
@@ -810,7 +810,7 @@ return [
             'de' => 'Panorama',
         ],
         'numbers_lakes' => [
-            'group' => 'NUMBERS',
+            'group' => 'Chiffres clés',
             'fr' => 'Lacs volcaniques',
             'en' => 'Volcanic lakes',
             'pl' => 'Jeziora wulkaniczne',
@@ -818,7 +818,7 @@ return [
             'de' => 'Vulkansseen',
         ],
         'numbers_sunset' => [
-            'group' => 'NUMBERS',
+            'group' => 'Chiffres clés',
             'fr' => 'Coucher de soleil unique',
             'en' => 'Unique sunset',
             'pl' => 'Wyjątkowy zachód słońca',
@@ -826,7 +826,7 @@ return [
             'de' => 'Einzigartiger Sonnenuntergang',
         ],
         'gallery_label' => [
-            'group' => 'GALLERY',
+            'group' => 'Galerie photos',
             'fr' => 'Galerie',
             'en' => 'Gallery',
             'pl' => 'Galeria',
@@ -834,7 +834,7 @@ return [
             'de' => 'Galerie',
         ],
         'gallery_title' => [
-            'group' => 'GALLERY',
+            'group' => 'Galerie photos',
             'fr' => 'Le Mont Passot en images',
             'en' => 'Mount Passot in pictures',
             'pl' => 'Mont Passot na zdjęciach',
@@ -842,7 +842,7 @@ return [
             'de' => 'Der Mont Passot in Bildern',
         ],
         'cta_label' => [
-            'group' => 'CTA',
+            'group' => 'Appel à l\'action',
             'fr' => 'Visitez le Mont Passot',
             'en' => 'Visit Mount Passot',
             'pl' => 'Odwiedź Mont Passot',
@@ -850,7 +850,7 @@ return [
             'de' => 'Besuchen Sie den Mont Passot',
         ],
         'cta_title' => [
-            'group' => 'CTA',
+            'group' => 'Appel à l\'action',
             'fr' => 'Venez admirer<br>le panorama.',
             'en' => 'Come and admire<br>the panorama.',
             'pl' => 'Przyjdź i podziwiaj<br>panoramę.',
@@ -858,7 +858,7 @@ return [
             'de' => 'Kommen Sie und bewundern Sie<br>das Panorama.',
         ],
         'cta_text' => [
-            'group' => 'CTA',
+            'group' => 'Appel à l\'action',
             'fr' => 'Que vous soyez photographe, randonneur ou simplement en quête de beauté naturelle, le Mont Passot vous attend à Nosy Be.',
             'en' => 'Whether you are a photographer, hiker or simply seeking natural beauty, Mount Passot awaits you in Nosy Be.',
             'pl' => 'Niezależnie od tego, czy jesteś fotografem, wędrowcem czy po prostu szukasz naturalnego piękna, Mont Passot czeka na Ciebie na Nosy Be.',
@@ -866,7 +866,7 @@ return [
             'de' => 'Ob Fotograf, Wanderer oder einfach auf der Suche nach natürlicher Schönheit – der Mont Passot erwartet Sie in Nosy Be.',
         ],
         'cta_btn' => [
-            'group' => 'CTA',
+            'group' => 'Appel à l\'action',
             'fr' => 'Nous contacter',
             'en' => 'Contact us',
             'pl' => 'Skontaktuj się z nami',
@@ -874,7 +874,7 @@ return [
             'de' => 'Kontaktieren Sie uns',
         ],
         'footer_nav2' => [
-            'group' => 'FOOTER',
+            'group' => 'Pied de page',
             'fr' => 'Histoire',
             'en' => 'History',
             'pl' => 'Historia',
@@ -882,7 +882,7 @@ return [
             'de' => 'Geschichte',
         ],
         'footer_nav4' => [
-            'group' => 'FOOTER',
+            'group' => 'Pied de page',
             'fr' => 'Activités',
             'en' => 'Activities',
             'pl' => 'Atrakcje',
@@ -890,7 +890,7 @@ return [
             'de' => 'Aktivitäten',
         ],
         'footer_nav5' => [
-            'group' => 'FOOTER',
+            'group' => 'Pied de page',
             'fr' => 'Départements',
             'en' => 'Departments',
             'pl' => 'Departamenty',
@@ -898,7 +898,7 @@ return [
             'de' => 'Abteilungen',
         ],
         'footer_see' => [
-            'group' => 'FOOTER',
+            'group' => 'Pied de page',
             'fr' => 'À voir',
             'en' => 'To see',
             'pl' => 'Do zobaczenia',
@@ -906,7 +906,7 @@ return [
             'de' => 'Sehenswertes',
         ],
         'footer_see1' => [
-            'group' => 'FOOTER',
+            'group' => 'Pied de page',
             'fr' => 'Panorama 360°',
             'en' => '360° Panorama',
             'pl' => 'Panorama 360°',
@@ -914,7 +914,7 @@ return [
             'de' => '360°-Panorama',
         ],
         'footer_see2' => [
-            'group' => 'FOOTER',
+            'group' => 'Pied de page',
             'fr' => 'Lacs volcaniques',
             'en' => 'Volcanic lakes',
             'pl' => 'Jeziora wulkaniczne',
@@ -922,7 +922,7 @@ return [
             'de' => 'Vulkansseen',
         ],
         'footer_see3' => [
-            'group' => 'FOOTER',
+            'group' => 'Pied de page',
             'fr' => 'Coucher de soleil',
             'en' => 'Sunset',
             'pl' => 'Zachód słońca',
@@ -930,7 +930,7 @@ return [
             'de' => 'Sonnenuntergang',
         ],
         'footer_see4' => [
-            'group' => 'FOOTER',
+            'group' => 'Pied de page',
             'fr' => 'Biodiversité',
             'en' => 'Biodiversity',
             'pl' => 'Bioróżnorodność',
@@ -938,7 +938,7 @@ return [
             'de' => 'Biodiversität',
         ],
         'modal1_title' => [
-            'group' => 'MODALES',
+            'group' => 'Fenêtres des cartes',
             'fr' => 'Présentation',
             'en' => 'Presentation',
             'pl' => 'Prezentacja',
@@ -946,7 +946,7 @@ return [
             'de' => 'Präsentation',
         ],
         'modal1_p1' => [
-            'group' => 'MODALES',
+            'group' => 'Fenêtres des cartes',
             'fr' => 'Le Mont Passot est le point culminant de Nosy Be, à 329 mètres d\'altitude. Il offre une vue à 360° sur l\'île, les îles voisines et l\'océan Indien.',
             'en' => 'Mount Passot is the highest point of Nosy Be, at 329 meters altitude. It offers a 360° view over the island, neighboring islands and the Indian Ocean.',
             'pl' => 'Mont Passot to najwyższy punkt Nosy Be, na wysokości 329 metrów. Oferuje widok 360° na wyspę, sąsiednie wyspy i Ocean Indyjski.',
@@ -954,7 +954,7 @@ return [
             'de' => 'Der Mont Passot ist der höchste Punkt von Nosy Be auf 329 Metern Höhe. Er bietet eine 360°-Aussicht auf die Insel, die Nachbarinseln und den Indischen Ozean.',
         ],
         'modal1_p2' => [
-            'group' => 'MODALES',
+            'group' => 'Fenêtres des cartes',
             'fr' => 'Ancien volcan, le site abrite plusieurs lacs occupant les cratères, ainsi qu\'une flore et une faune endémiques remarquables.',
             'en' => 'An ancient volcano, the site hosts several lakes occupying the craters, as well as remarkable endemic flora and fauna.',
             'pl' => 'Dawny wulkan, miejsce to gości kilka jezior zajmujących kratery, a także wyjątkową endemiczną florę i faunę.',
@@ -962,7 +962,7 @@ return [
             'de' => 'Als ehemaliger Vulkan beherbergt der Ort mehrere Seen in den Kratern sowie bemerkenswerte endemische Flora und Fauna.',
         ],
         'modal1_p3' => [
-            'group' => 'MODALES',
+            'group' => 'Fenêtres des cartes',
             'fr' => 'Il est aujourd\'hui l\'un des sites les plus visités de Nosy Be, apprécié pour ses panoramas et ses couchers de soleil spectaculaires.',
             'en' => 'It is now one of the most visited sites in Nosy Be, appreciated for its panoramas and spectacular sunsets.',
             'pl' => 'Jest to dziś jedno z najczęściej odwiedzanych miejsc na Nosy Be, cenione za panoramy i spektakularne zachody słońca.',
@@ -970,7 +970,7 @@ return [
             'de' => 'Er ist heute einer der meistbesuchten Orte von Nosy Be, geschätzt für seine Panoramen und spektakulären Sonnenuntergänge.',
         ],
         'modal2_title' => [
-            'group' => 'MODALES',
+            'group' => 'Fenêtres des cartes',
             'fr' => 'Les lacs volcaniques',
             'en' => 'Volcanic lakes',
             'pl' => 'Jeziora wulkaniczne',
@@ -978,7 +978,7 @@ return [
             'de' => 'Vulkansseen',
         ],
         'modal2_li1' => [
-            'group' => 'MODALES',
+            'group' => 'Fenêtres des cartes',
             'fr' => 'Formés dans les anciens cratères volcaniques',
             'en' => 'Formed in ancient volcanic craters',
             'pl' => 'Utworzone w dawnych kraterach wulkanicznych',
@@ -986,7 +986,7 @@ return [
             'de' => 'In alten Vulkankratern entstanden',
         ],
         'modal2_li2' => [
-            'group' => 'MODALES',
+            'group' => 'Fenêtres des cartes',
             'fr' => 'Lacs sacrés et milieux naturels préservés',
             'en' => 'Sacred lakes and preserved natural environments',
             'pl' => 'Święte jeziora i chronione środowiska naturalne',
@@ -994,7 +994,7 @@ return [
             'de' => 'Heilige Seen und erhaltene natürliche Lebensräume',
         ],
         'modal2_li3' => [
-            'group' => 'MODALES',
+            'group' => 'Fenêtres des cartes',
             'fr' => 'Refuge pour de nombreuses espèces animales et végétales',
             'en' => 'Refuge for many animal and plant species',
             'pl' => 'Schronienie dla wielu gatunków zwierząt i roślin',
@@ -1002,7 +1002,7 @@ return [
             'de' => 'Rückzugsort für viele Tier- und Pflanzenarten',
         ],
         'modal2_li4' => [
-            'group' => 'MODALES',
+            'group' => 'Fenêtres des cartes',
             'fr' => 'Site d\'intérêt géologique et scientifique',
             'en' => 'Site of geological and scientific interest',
             'pl' => 'Miejsce o znaczeniu geologicznym i naukowym',
@@ -1010,7 +1010,7 @@ return [
             'de' => 'Ort von geologischem und wissenschaftlichem Interesse',
         ],
         'modal3_title' => [
-            'group' => 'MODALES',
+            'group' => 'Fenêtres des cartes',
             'fr' => 'Chiffres clés',
             'en' => 'Key figures',
             'pl' => 'Kluczowe liczby',
@@ -1018,7 +1018,7 @@ return [
             'de' => 'Zahlen & Fakten',
         ],
         'modal3_li1' => [
-            'group' => 'MODALES',
+            'group' => 'Fenêtres des cartes',
             'fr' => '<strong>329 m :</strong> altitude du Mont Passot',
             'en' => '<strong>329 m:</strong> altitude of Mount Passot',
             'pl' => '<strong>329 m:</strong> wysokość Mont Passot',
@@ -1026,7 +1026,7 @@ return [
             'de' => '<strong>329 m:</strong> Höhe des Mont Passot',
         ],
         'modal3_li2' => [
-            'group' => 'MODALES',
+            'group' => 'Fenêtres des cartes',
             'fr' => '<strong>360° :</strong> panorama sur Nosy Be et l\'océan Indien',
             'en' => '<strong>360°:</strong> panorama over Nosy Be and the Indian Ocean',
             'pl' => '<strong>360°:</strong> panorama na Nosy Be i Ocean Indyjski',
@@ -1034,7 +1034,7 @@ return [
             'de' => '<strong>360°:</strong> Panorama über Nosy Be und den Indischen Ozean',
         ],
         'modal3_li3' => [
-            'group' => 'MODALES',
+            'group' => 'Fenêtres des cartes',
             'fr' => '<strong>3 lacs :</strong> lacs volcaniques visibles depuis le sommet',
             'en' => '<strong>3 lakes:</strong> volcanic lakes visible from the summit',
             'pl' => '<strong>3 jeziora:</strong> jeziora wulkaniczne widoczne ze szczytu',
@@ -1042,7 +1042,7 @@ return [
             'de' => '<strong>3 Seen:</strong> Vulkansseen vom Gipfel sichtbar',
         ],
         'modal3_li4' => [
-            'group' => 'MODALES',
+            'group' => 'Fenêtres des cartes',
             'fr' => '<strong>1 site :</strong> incontournable de Nosy Be',
             'en' => '<strong>1 site:</strong> must-see in Nosy Be',
             'pl' => '<strong>1 miejsce:</strong> obowiązkowy punkt na Nosy Be',
@@ -1050,7 +1050,7 @@ return [
             'de' => '<strong>1 Ort:</strong> ein Muss auf Nosy Be',
         ],
         'modal4_title' => [
-            'group' => 'MODALES',
+            'group' => 'Fenêtres des cartes',
             'fr' => 'À découvrir',
             'en' => 'To discover',
             'pl' => 'Do odkrycia',
@@ -1058,7 +1058,7 @@ return [
             'de' => 'Zu entdecken',
         ],
         'modal4_p' => [
-            'group' => 'MODALES',
+            'group' => 'Fenêtres des cartes',
             'fr' => 'Retrouvez les activités et événements du Mont Passot :',
             'en' => 'Find the activities and events of Mount Passot:',
             'pl' => 'Odkryj atrakcje i wydarzenia Mont Passot:',
@@ -1066,7 +1066,7 @@ return [
             'de' => 'Entdecken Sie die Aktivitäten und Veranstaltungen des Mont Passot:',
         ],
         'modal4_li1' => [
-            'group' => 'MODALES',
+            'group' => 'Fenêtres des cartes',
             'fr' => 'Couchers de soleil spectaculaires',
             'en' => 'Spectacular sunsets',
             'pl' => 'Spektakularne zachody słońca',
@@ -1074,7 +1074,7 @@ return [
             'de' => 'Spektakuläre Sonnenuntergänge',
         ],
         'modal4_li2' => [
-            'group' => 'MODALES',
+            'group' => 'Fenêtres des cartes',
             'fr' => 'Randonnées et sentiers nature',
             'en' => 'Hiking and nature trails',
             'pl' => 'Wędrówki i szlaki przyrodnicze',
@@ -1082,7 +1082,7 @@ return [
             'de' => 'Wanderungen und Naturwege',
         ],
         'modal4_li3' => [
-            'group' => 'MODALES',
+            'group' => 'Fenêtres des cartes',
             'fr' => 'Observation des oiseaux et de la faune',
             'en' => 'Bird and wildlife watching',
             'pl' => 'Obserwacja ptaków i dzikiej przyrody',
@@ -1090,7 +1090,7 @@ return [
             'de' => 'Vogel- und Wildtierbeobachtung',
         ],
         'modal4_li4' => [
-            'group' => 'MODALES',
+            'group' => 'Fenêtres des cartes',
             'fr' => 'Photographie panoramique',
             'en' => 'Panoramic photography',
             'pl' => 'Fotografia panoramiczna',
@@ -1098,7 +1098,7 @@ return [
             'de' => 'Panoramafotografie',
         ],
         'modal4_li5' => [
-            'group' => 'MODALES',
+            'group' => 'Fenêtres des cartes',
             'fr' => 'Découverte des lacs volcaniques',
             'en' => 'Discovery of volcanic lakes',
             'pl' => 'Odkrywanie jezior wulkanicznych',
@@ -1106,50 +1106,56 @@ return [
             'de' => 'Entdeckung der Vulkansseen',
         ],
         'numbers_altitude_count' => [
-            'group' => 'Chiffres',
-            'label' => 'Compteur : numbers_altitude (nombre)',
+            'group' => 'Chiffres clés',
+            'type' => 'integer',
+            'label' => 'Altitude : nombre (compteur animé)',
             'translatable' => false,
             'fr' => '329',
         ],
         'numbers_altitude_suffix' => [
-            'group' => 'Chiffres',
-            'label' => 'Compteur : numbers_altitude (après le nombre)',
+            'group' => 'Chiffres clés',
+            'label' => 'Altitude : unité après le nombre',
             'translatable' => false,
             'fr' => ' m',
         ],
         'numbers_panorama_count' => [
-            'group' => 'Chiffres',
-            'label' => 'Compteur : numbers_panorama (nombre)',
+            'group' => 'Chiffres clés',
+            'type' => 'integer',
+            'label' => 'Panorama : nombre (compteur animé)',
             'translatable' => false,
             'fr' => '360',
         ],
         'numbers_panorama_suffix' => [
-            'group' => 'Chiffres',
-            'label' => 'Compteur : numbers_panorama (après le nombre)',
+            'group' => 'Chiffres clés',
+            'label' => 'Panorama : unité après le nombre',
             'translatable' => false,
             'fr' => '°',
         ],
         'numbers_lakes_count' => [
-            'group' => 'Chiffres',
-            'label' => 'Compteur : numbers_lakes (nombre)',
+            'group' => 'Chiffres clés',
+            'type' => 'integer',
+            'label' => 'Lacs volcaniques : nombre (compteur animé)',
             'translatable' => false,
             'fr' => '3',
         ],
         'numbers_sunset_count' => [
-            'group' => 'Chiffres',
-            'label' => 'Compteur : numbers_sunset (nombre)',
+            'group' => 'Chiffres clés',
+            'type' => 'integer',
+            'label' => 'Coucher de soleil : nombre (compteur animé)',
             'translatable' => false,
             'fr' => '1',
         ],
         'numbers_sunset_suffix' => [
-            'group' => 'Chiffres',
-            'label' => 'Compteur : numbers_sunset (après le nombre)',
+            'group' => 'Chiffres clés',
+            'label' => 'Coucher de soleil : texte après le nombre',
             'translatable' => false,
             'fr' => '/j',
         ],
         'video_url' => [
             'group' => 'Vidéo',
             'label' => 'Vidéo YouTube (adresse « embed »)',
+            'type' => 'url',
+            'hint' => 'Sur YouTube : Partager › Intégrer, puis copier l\'adresse après src="…" (https://www.youtube.com/embed/…).',
             'translatable' => false,
             'fr' => 'https://www.youtube.com/embed/dQw4w9WgXcQ?rel=0&modestbranding=1',
         ],

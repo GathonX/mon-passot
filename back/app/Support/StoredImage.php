@@ -14,4 +14,19 @@ final class StoredImage
     {
         return $uploadedPath ? Storage::disk('public')->url($uploadedPath) : (string) $original;
     }
+
+    /**
+     * L'adresse d'une image d'origine telle qu'écrite dans une page ou une feuille de style
+     * (« ./Follio/Img/Vue\ Antsidihy.jpg »), utilisable depuis l'admin : « /Follio/Img/Vue%20Antsidihy.jpg ».
+     */
+    public static function originalUrl(?string $original): ?string
+    {
+        if (blank($original)) {
+            return null;
+        }
+
+        $path = preg_replace('#^(\./|\.\./)+#', '', str_replace('\\ ', ' ', $original));
+
+        return '/'.implode('/', array_map(rawurlencode(...), explode('/', $path)));
+    }
 }

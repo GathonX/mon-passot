@@ -10,7 +10,7 @@ return [
     'label' => 'Carte (page d\'entrée)',
     'texts' => [
         'routes' => [
-            'group' => 'ROUTES MENU (z-index 1100 → au-dessus de la légende)',
+            'group' => 'Menu des itinéraires',
             'fr' => 'Itinéraires',
             'en' => 'Routes',
             'pl' => 'Trasy',
@@ -18,7 +18,7 @@ return [
             'de' => 'Routen',
         ],
         'ourRoutes' => [
-            'group' => 'ROUTES MENU (z-index 1100 → au-dessus de la légende)',
+            'group' => 'Menu des itinéraires',
             'fr' => 'Nos itinéraires',
             'en' => 'Our routes',
             'pl' => 'Nasze trasy',
@@ -26,7 +26,7 @@ return [
             'de' => 'Unsere Routen',
         ],
         'fromGrandHotels' => [
-            'group' => 'ROUTES MENU (z-index 1100 → au-dessus de la légende)',
+            'group' => 'Menu des itinéraires',
             'fr' => 'Grands Hôtels',
             'en' => 'Grand Hotels',
             'pl' => 'Wielkie hotele',
@@ -34,7 +34,7 @@ return [
             'de' => 'Große Hotels',
         ],
         'grandHotelsMeta' => [
-            'group' => 'ROUTES MENU (z-index 1100 → au-dessus de la légende)',
+            'group' => 'Menu des itinéraires',
             'fr' => '~10 km · 20-28 min',
             'en' => '~10 km · 20-28 min',
             'pl' => '~10 km · 20-28 min',
@@ -42,7 +42,7 @@ return [
             'de' => '~10 km · 20-28 min',
         ],
         'fromAirport' => [
-            'group' => 'ROUTES MENU (z-index 1100 → au-dessus de la légende)',
+            'group' => 'Menu des itinéraires',
             'fr' => 'Depuis l\'aéroport',
             'en' => 'From the airport',
             'pl' => 'Z lotniska',
@@ -50,7 +50,7 @@ return [
             'de' => 'Vom Flughafen',
         ],
         'airportMeta' => [
-            'group' => 'ROUTES MENU (z-index 1100 → au-dessus de la légende)',
+            'group' => 'Menu des itinéraires',
             'fr' => '~12 km · 25-30 min',
             'en' => '~12 km · 25-30 min',
             'pl' => '~12 km · 25-30 min',
@@ -58,7 +58,7 @@ return [
             'de' => '~12 km · 25-30 min',
         ],
         'fromPort' => [
-            'group' => 'ROUTES MENU (z-index 1100 → au-dessus de la légende)',
+            'group' => 'Menu des itinéraires',
             'fr' => 'Depuis le port',
             'en' => 'From the port',
             'pl' => 'Z portu',
@@ -66,7 +66,7 @@ return [
             'de' => 'Vom Hafen',
         ],
         'portMeta' => [
-            'group' => 'ROUTES MENU (z-index 1100 → au-dessus de la légende)',
+            'group' => 'Menu des itinéraires',
             'fr' => '~10 km · 20-25 min',
             'en' => '~10 km · 20-25 min',
             'pl' => '~10 km · 20-25 min',
@@ -74,7 +74,7 @@ return [
             'de' => '~10 km · 20-25 min',
         ],
         'fromTourism' => [
-            'group' => 'ROUTES MENU (z-index 1100 → au-dessus de la légende)',
+            'group' => 'Menu des itinéraires',
             'fr' => 'Office du Tourisme',
             'en' => 'Tourism Office',
             'pl' => 'Biuro turystyczne',
@@ -82,7 +82,7 @@ return [
             'de' => 'Touristeninfo',
         ],
         'tourismMeta' => [
-            'group' => 'ROUTES MENU (z-index 1100 → au-dessus de la légende)',
+            'group' => 'Menu des itinéraires',
             'fr' => '~9 km · 20-25 min',
             'en' => '~9 km · 20-25 min',
             'pl' => '~9 km · 20-25 min',
@@ -90,7 +90,7 @@ return [
             'de' => '~9 km · 20-25 min',
         ],
         'fromCenter' => [
-            'group' => 'ROUTES MENU (z-index 1100 → au-dessus de la légende)',
+            'group' => 'Menu des itinéraires',
             'fr' => 'Centre-ville',
             'en' => 'City center',
             'pl' => 'Centrum miasta',
@@ -98,7 +98,7 @@ return [
             'de' => 'Stadtzentrum',
         ],
         'centerMeta' => [
-            'group' => 'ROUTES MENU (z-index 1100 → au-dessus de la légende)',
+            'group' => 'Menu des itinéraires',
             'fr' => '~10 km · 22-27 min',
             'en' => '~10 km · 22-27 min',
             'pl' => '~10 km · 22-27 min',
@@ -106,7 +106,7 @@ return [
             'de' => '~10 km · 22-27 min',
         ],
         'bothRoutes' => [
-            'group' => 'ROUTES MENU (z-index 1100 → au-dessus de la légende)',
+            'group' => 'Menu des itinéraires',
             'fr' => 'Voir tout',
             'en' => 'See all',
             'pl' => 'Pokaż wszystko',
@@ -114,7 +114,7 @@ return [
             'de' => 'Alle anzeigen',
         ],
         'bothMeta' => [
-            'group' => 'ROUTES MENU (z-index 1100 → au-dessus de la légende)',
+            'group' => 'Menu des itinéraires',
             'fr' => 'Tous les itinéraires',
             'en' => 'All routes',
             'pl' => 'Wszystkie trasy',
@@ -122,7 +122,7 @@ return [
             'de' => 'Alle Routen',
         ],
         'legend' => [
-            'group' => 'LEGEND (déplacée en haut à gauche, sous le bouton Itinéraire',
+            'group' => 'Légende de la carte',
             'fr' => 'Légende',
             'en' => 'Legend',
             'pl' => 'Legenda',
@@ -130,7 +130,7 @@ return [
             'de' => 'Legende',
         ],
         'legGrandHotels' => [
-            'group' => 'LEGEND (déplacée en haut à gauche, sous le bouton Itinéraire',
+            'group' => 'Légende de la carte',
             'fr' => 'Grands Hôtels → Mont Passot',
             'en' => 'Grand Hotels → Mount Passot',
             'pl' => 'Wielkie hotele → Mont Passot',
@@ -138,7 +138,7 @@ return [
             'de' => 'Große Hotels → Mont Passot',
         ],
         'legAirport' => [
-            'group' => 'LEGEND (déplacée en haut à gauche, sous le bouton Itinéraire',
+            'group' => 'Légende de la carte',
             'fr' => 'Aéroport → Mont Passot',
             'en' => 'Airport → Mount Passot',
             'pl' => 'Lotnisko → Mont Passot',
@@ -146,7 +146,7 @@ return [
             'de' => 'Flughafen → Mont Passot',
         ],
         'legPort' => [
-            'group' => 'LEGEND (déplacée en haut à gauche, sous le bouton Itinéraire',
+            'group' => 'Légende de la carte',
             'fr' => 'Port → Mont Passot',
             'en' => 'Port → Mount Passot',
             'pl' => 'Port → Mont Passot',
@@ -154,7 +154,7 @@ return [
             'de' => 'Hafen → Mont Passot',
         ],
         'legHotel' => [
-            'group' => 'LEGEND (déplacée en haut à gauche, sous le bouton Itinéraire',
+            'group' => 'Légende de la carte',
             'fr' => 'Hôtels → Mont Passot',
             'en' => 'Hotels → Mount Passot',
             'pl' => 'Hotele → Mont Passot',
@@ -162,7 +162,7 @@ return [
             'de' => 'Hotels → Mont Passot',
         ],
         'legTourism' => [
-            'group' => 'LEGEND (déplacée en haut à gauche, sous le bouton Itinéraire',
+            'group' => 'Légende de la carte',
             'fr' => 'Office Tourisme → Mont Passot',
             'en' => 'Tourism Office → Mount Passot',
             'pl' => 'Biuro turystyczne → Mont Passot',
@@ -170,7 +170,7 @@ return [
             'de' => 'Touristeninfo → Mont Passot',
         ],
         'legCenter' => [
-            'group' => 'LEGEND (déplacée en haut à gauche, sous le bouton Itinéraire',
+            'group' => 'Légende de la carte',
             'fr' => 'Centre-ville → Mont Passot',
             'en' => 'City center → Mount Passot',
             'pl' => 'Centrum miasta → Mont Passot',
@@ -178,7 +178,7 @@ return [
             'de' => 'Stadtzentrum → Mont Passot',
         ],
         'legSummit' => [
-            'group' => 'LEGEND (déplacée en haut à gauche, sous le bouton Itinéraire',
+            'group' => 'Légende de la carte',
             'fr' => 'Mont Passot (329 m)',
             'en' => 'Mount Passot (329 m)',
             'pl' => 'Mont Passot (329 m)',

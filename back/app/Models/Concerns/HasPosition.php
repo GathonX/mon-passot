@@ -10,6 +10,11 @@ use Illuminate\Database\Eloquent\Builder;
  */
 trait HasPosition
 {
+    public function initializeHasPosition(): void
+    {
+        $this->mergeCasts(['position' => 'integer']);
+    }
+
     /**
      * Dans l'ordre d'affichage.
      *

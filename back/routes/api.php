@@ -1,6 +1,10 @@
 <?php
 
 use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\DraftController;
+use App\Http\Controllers\Admin\ListController;
+use App\Http\Controllers\Admin\PreviewController;
+use App\Http\Controllers\Admin\SectionController;
 use App\Http\Controllers\Api\ContactMessageController;
 use Illuminate\Support\Facades\Route;
 
@@ -20,5 +24,23 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware('auth:sanctum')->group(function () {
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
         Route::get('/me', [AuthController::class, 'me'])->name('me');
+
+        Route::get('/sections', [SectionController::class, 'index'])->name('sections.index');
+        Route::get('/sections/{section}', [SectionController::class, 'show'])->name('sections.show');
+        Route::put('/sections/{section}/texts', [SectionController::class, 'updateTexts'])->name('sections.texts');
+        Route::post('/sections/{section}/images/{key}', [SectionController::class, 'updateImage'])->name('sections.image');
+        Route::put('/settings', [SectionController::class, 'updateSettings'])->name('settings.update');
+
+        Route::get('/lists/{type}', [ListController::class, 'index'])->name('lists.index');
+        Route::post('/lists/{type}', [ListController::class, 'store'])->name('lists.store');
+        Route::put('/lists/{type}/order', [ListController::class, 'order'])->name('lists.order');
+        Route::post('/lists/{type}/{id}', [ListController::class, 'update'])->whereNumber('id')->name('lists.update');
+        Route::delete('/lists/{type}/{id}', [ListController::class, 'destroy'])->whereNumber('id')->name('lists.destroy');
+        Route::post('/lists/{type}/{id}/restore', [ListController::class, 'restore'])->whereNumber('id')->name('lists.restore');
+
+        Route::get('/drafts', [DraftController::class, 'index'])->name('drafts.index');
+        Route::post('/drafts/publish', [DraftController::class, 'publish'])->name('drafts.publish');
+        Route::post('/drafts/discard', [DraftController::class, 'discard'])->name('drafts.discard');
+        Route::get('/preview', [PreviewController::class, 'index'])->name('preview');
     });
 });

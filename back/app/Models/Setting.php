@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasDraft;
 use Database\Factories\SettingFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -15,7 +16,7 @@ use Illuminate\Database\Eloquent\Model;
 class Setting extends Model
 {
     /** @use HasFactory<SettingFactory> */
-    use HasFactory;
+    use HasDraft, HasFactory;
 
     /** Les coordonnées d'origine du site. */
     public const array ORIGINAL = [
@@ -29,5 +30,19 @@ class Setting extends Model
     public static function current(): self
     {
         return static::query()->firstOrCreate(['id' => 1], self::ORIGINAL);
+    }
+
+    /**
+     * @return list<string>
+     */
+    public function draftableAttributes(): array
+    {
+        return ['phone', 'email', 'facebook_url', 'instagram_url'];
+    }
+
+    /** Un contenu d'une seule ligne : pas d'ajout ni de suppression, seulement des modifications. */
+    public function isListItem(): bool
+    {
+        return false;
     }
 }

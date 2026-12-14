@@ -10,7 +10,7 @@ return [
     'label' => 'Circuits',
     'texts' => [
         'circuits_hero_label' => [
-            'group' => 'HERO',
+            'group' => 'Haut de page',
             'fr' => 'Découvrir à pied',
             'en' => 'Explore on foot',
             'pl' => 'Odkrywaj pieszo',
@@ -18,7 +18,7 @@ return [
             'de' => 'Zu Fuß entdecken',
         ],
         'circuits_hero_title1' => [
-            'group' => 'HERO',
+            'group' => 'Haut de page',
             'fr' => 'Circuits',
             'en' => 'Tourist',
             'pl' => 'Trasy',
@@ -26,7 +26,7 @@ return [
             'de' => 'Touristische',
         ],
         'circuits_hero_title2' => [
-            'group' => 'HERO',
+            'group' => 'Haut de page',
             'fr' => 'Touristiques.',
             'en' => 'Circuits.',
             'pl' => 'Turystyczne.',
@@ -34,7 +34,7 @@ return [
             'de' => 'Rundwege.',
         ],
         'circuits_hero_text' => [
-            'group' => 'HERO',
+            'group' => 'Haut de page',
             'fr' => 'Explorez les sentiers du Mont Passot, entre lacs sacrés, forêts luxuriantes et vues imprenables sur Nosy Be.',
             'en' => 'Explore the trails of Mount Passot, between sacred lakes, lush forests and breathtaking views over Nosy Be.',
             'pl' => 'Przemierzaj szlaki Mont Passot, między świętymi jeziorami, bujnymi lasami i zapierającymi dech widokami na Nosy Be.',
@@ -42,7 +42,7 @@ return [
             'de' => 'Erkunden Sie die Wege des Mont Passot, zwischen heiligen Seen, üppigen Wäldern und atemberaubenden Aussichten auf Nosy Be.',
         ],
         'circuit_details' => [
-            'group' => 'Circuit Antsamanavaka',
+            'group' => 'Circuits',
             'fr' => 'Détails du circuit',
             'en' => 'Circuit details',
             'pl' => 'Szczegóły trasy',
@@ -50,7 +50,7 @@ return [
             'de' => 'Details der Tour',
         ],
         'footer_nav2' => [
-            'group' => 'FOOTER',
+            'group' => 'Pied de page',
             'fr' => 'Histoire',
             'en' => 'History',
             'pl' => 'Historia',
@@ -58,7 +58,7 @@ return [
             'de' => 'Geschichte',
         ],
         'footer_nav4' => [
-            'group' => 'FOOTER',
+            'group' => 'Pied de page',
             'fr' => 'Activités',
             'en' => 'Tours',
             'pl' => 'Wycieczki',
@@ -66,7 +66,7 @@ return [
             'de' => 'Touren',
         ],
         'footer_nav5' => [
-            'group' => 'FOOTER',
+            'group' => 'Pied de page',
             'fr' => 'Départements',
             'en' => 'Activities',
             'pl' => 'Atrakcje',
@@ -74,7 +74,7 @@ return [
             'de' => 'Aktivitäten',
         ],
         'footer_see' => [
-            'group' => 'FOOTER',
+            'group' => 'Pied de page',
             'fr' => 'Nos circuits',
             'en' => 'Our circuits',
             'pl' => 'Nasze trasy',

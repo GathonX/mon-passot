@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasDraft;
 use App\Models\Concerns\HasPosition;
 use App\Support\StoredImage;
 use Database\Factories\PartnerFactory;
@@ -17,7 +18,7 @@ use Illuminate\Database\Eloquent\Model;
 class Partner extends Model
 {
     /** @use HasFactory<PartnerFactory> */
-    use HasFactory, HasPosition;
+    use HasDraft, HasFactory, HasPosition;
 
     /** Le dossier des logos envoyés depuis l'admin, sur le disque « public ». */
     public const string DIRECTORY = 'partners';
@@ -25,5 +26,21 @@ class Partner extends Model
     public function logoUrl(): string
     {
         return StoredImage::url($this->logo_path, $this->original_logo);
+    }
+
+    /**
+     * @return list<string>
+     */
+    public function draftableAttributes(): array
+    {
+        return ['name', 'logo_path', 'position'];
+    }
+
+    /**
+     * @return list<string>
+     */
+    protected function fileColumns(): array
+    {
+        return ['logo_path'];
     }
 }

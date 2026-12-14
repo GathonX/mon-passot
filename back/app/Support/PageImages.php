@@ -23,7 +23,10 @@ final class PageImages
      */
     private function __construct(private readonly array $images) {}
 
-    public static function forPage(string $page): self
+    /**
+     * @param  bool  $preview  aperçu : les brouillons de l'admin appliqués
+     */
+    public static function forPage(string $page, bool $preview = false): self
     {
         $pages = [PageTexts::SHARED_PAGE, $page];
         $images = [];
@@ -42,6 +45,7 @@ final class PageImages
         $rows = PageImage::query()
             ->whereIn('page', $pages)
             ->get()
+            ->map(fn (PageImage $row): PageImage => $preview ? $row->withDraft() : $row)
             ->sortBy(fn (PageImage $row): int => $row->page === PageTexts::SHARED_PAGE ? 0 : 1);
 
         foreach ($rows as $row) {

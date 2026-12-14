@@ -3,12 +3,20 @@
  * Chaque écran est un module de views/ qui exporte render(container, params, context).
  */
 import { api, session, whenSessionExpires, ApiError } from './api.js';
-import { toast, withLoading, escapeHtml } from './ui.js';
+import { toast, withLoading, escapeHtml, confirmDialog } from './ui.js';
+import { events, refreshPending, hasUnsaved, clearUnsaved } from './store.js';
+import { openPreview, openPublish } from './components/publish.js';
 
-/** Les écrans : chemin (après #), titre, icône, module de views/. */
+/**
+ * Les écrans : chemin (après #), titre, icône, module de views/. Les écrans de modification du site sont ajoutés
+ * à la connexion, d'après la liste de l'API (un par page, plus « Tout le site »).
+ */
 const ROUTES = [
     { section: null, path: '/', title: 'Tableau de bord', icon: 'fa-gauge-high', view: 'dashboard' },
+    { path: '/s/:key', title: 'Modifier', view: 'section', hidden: true },
+    { path: '/s/:key/:tab', title: 'Modifier', view: 'section', hidden: true },
 ];
+const BASE_ROUTES = [...ROUTES];
 
 const $ = (id) => document.getElementById(id);
 const state = { account: null, idleMinutes: 40, lastActivity: Date.now(), lastPing: Date.now(), cleanup: null };
@@ -33,8 +41,27 @@ async function showApp(account) {
     $('accountName').textContent = account.admin.name;
     $('login').hidden = true;
     $('app').hidden = false;
+    await loadSections();
     renderNav();
     await route();
+    refreshPending();
+}
+
+/** Les écrans de modification du site, dans le menu sous « Le site ». */
+async function loadSections() {
+    const { sections } = await api('/sections');
+    ROUTES.splice(0, ROUTES.length, ...BASE_ROUTES, ...sections.map((section) => ({
+        section: 'Le site',
+        path: `/s/${section.key}`,
+        title: section.label,
+        icon: section.icon,
+        view: 'section',
+        badge: `section-${section.key}`,
+        description: section.key === 'commun' ? 'Menu, pied de page, coordonnées, partenaires' : `Page « ${section.label} »`,
+        key: section.key,
+        page: section.page,
+        pending: section.pending,
+    })));
 }
 
 $('loginForm').addEventListener('submit', async (event) => {
@@ -73,6 +100,8 @@ document.querySelector('.password-toggle').addEventListener('click', (event) => 
 });
 
 $('logoutButton').addEventListener('click', async (event) => {
+    if (hasUnsaved() && !(await confirmLeave())) return;
+    clearUnsaved();
     await withLoading(event.currentTarget, () => api('/logout', { method: 'POST' }).catch(() => {}));
     session.clear();
     showLogin();
@@ -120,7 +149,8 @@ async function route() {
     const found = match(path) || match('/');
     state.cleanup?.();
     state.cleanup = null;
-    document.querySelectorAll('#nav a').forEach((a) => a.classList.toggle('active', a.dataset.path === found.item.path));
+    currentHash = location.hash;
+    document.querySelectorAll('#nav a').forEach((a) => a.classList.toggle('active', a.dataset.path === path || (a.dataset.path !== '/' && path.startsWith(`${a.dataset.path}/`))));
     $('sidebar').classList.remove('open');
     $('pageTitle').textContent = found.item.title;
     $('topbarActions').replaceChildren();
@@ -142,7 +172,62 @@ async function route() {
     }
 }
 
-window.addEventListener('hashchange', route);
+// ---------- Modifications non enregistrées ----------
+// Changer d'écran ou fermer l'onglet avec un formulaire modifié mais pas enregistré demande confirmation.
+
+let currentHash = location.hash;
+
+function confirmLeave() {
+    return confirmDialog({
+        title: 'Quitter sans enregistrer ?',
+        message: 'Des modifications de cet écran ne sont pas enregistrées : elles seront perdues.',
+        confirm: 'Quitter sans enregistrer',
+        danger: true,
+    });
+}
+
+window.addEventListener('hashchange', async () => {
+    if (location.hash === currentHash) return;
+    if (hasUnsaved()) {
+        const target = location.hash;
+        history.replaceState(null, '', currentHash || '#/');
+        if (!(await confirmLeave())) return;
+        clearUnsaved();
+        history.replaceState(null, '', target);
+    }
+    route();
+});
+
+window.addEventListener('beforeunload', (event) => {
+    if (state.account && hasUnsaved()) event.preventDefault();
+});
+
+// ---------- Aperçu et publication ----------
+
+$('previewButton').addEventListener('click', () => openPreview(currentPage()));
+$('publishButton').addEventListener('click', () => openPublish());
+
+/** La page du site de l'écran ouvert (pour ouvrir l'aperçu dessus). */
+function currentPage() {
+    const key = (location.hash.match(/^#\/s\/([^/]+)/) || [])[1];
+    return ROUTES.find((item) => item.key && item.key === key)?.page || null;
+}
+
+events.addEventListener('pending', ({ detail }) => {
+    $('publishCount').textContent = detail.total;
+    $('publishCount').hidden = !detail.total;
+    $('publishButton').classList.toggle('has-pending', detail.total > 0);
+    ROUTES.filter((item) => item.key).forEach((item) => {
+        item.pending = detail.sections.find((entry) => entry.section === item.key)?.count || 0;
+        setBadge(item.badge, item.pending);
+    });
+});
+
+// Après une publication ou une annulation, l'écran ouvert est rechargé (sauf s'il a des modifications en cours).
+window.addEventListener('admin:content-changed', () => {
+    if (!hasUnsaved()) route();
+});
+
 $('menuButton').addEventListener('click', () => $('sidebar').classList.toggle('open'));
 
 // ---------- Déconnexion après inactivité ----------

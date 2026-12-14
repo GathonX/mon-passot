@@ -10,7 +10,7 @@ return [
     'label' => 'Produits',
     'texts' => [
         'prod_hero_label' => [
-            'group' => 'Contenu superposé',
+            'group' => 'Haut de page',
             'fr' => 'Produits & Expériences',
             'en' => 'Products & Experiences',
             'pl' => 'Produkty i doświadczenia',
@@ -18,7 +18,7 @@ return [
             'de' => 'Produkte & Erlebnisse',
         ],
         'prod_hero_text' => [
-            'group' => 'Contenu superposé',
+            'group' => 'Haut de page',
             'fr' => 'Des vues panoramiques époustouflantes à l\'artisanat local authentique, découvrez tout ce que le Mont Passot a à offrir.',
             'en' => 'From breathtaking panoramic views to authentic local crafts, discover everything Mount Passot has to offer.',
             'pl' => 'Od zapierających dech panoramicznych widoków po autentyczne lokalne rękodzieło — odkryj wszystko, co oferuje Mont Passot.',
@@ -26,7 +26,7 @@ return [
             'de' => 'Von atemberaubenden Panoramablicken bis zu authentischem lokalem Kunsthandwerk – entdecken Sie alles, was der Mont Passot zu bieten hat.',
         ],
         'prod_hero_badge' => [
-            'group' => 'Badge flottant',
+            'group' => 'Haut de page',
             'fr' => 'Point culminant',
             'en' => 'Highest point',
             'pl' => 'Najwyższy punkt',
@@ -34,7 +34,7 @@ return [
             'de' => 'Höchster Punkt',
         ],
         'prod_intro_label' => [
-            'group' => 'INTRO + ONGLETS',
+            'group' => 'Introduction et onglets',
             'fr' => 'Quatre expériences',
             'en' => 'Four experiences',
             'pl' => 'Cztery doświadczenia',
@@ -42,7 +42,7 @@ return [
             'de' => 'Vier Erlebnisse',
         ],
         'prod_intro_title' => [
-            'group' => 'INTRO + ONGLETS',
+            'group' => 'Introduction et onglets',
             'fr' => 'Vivez le Mont Passot',
             'en' => 'Experience Mount Passot',
             'pl' => 'Przeżyj Mont Passot',
@@ -50,7 +50,7 @@ return [
             'de' => 'Erleben Sie den Mont Passot',
         ],
         'prod_intro_text' => [
-            'group' => 'INTRO + ONGLETS',
+            'group' => 'Introduction et onglets',
             'fr' => 'Panorama, coucher de soleil, faune et artisanat : chaque facette du Mont Passot est une invitation au voyage. Naviguez entre les expériences.',
             'en' => 'Panorama, sunset, wildlife and crafts: each facet of Mount Passot is an invitation to travel. Browse the experiences.',
             'pl' => 'Panorama, zachód słońca, fauna i rękodzieło: każda twarz Mont Passot to zaproszenie do podróży. Przeglądaj doświadczenia.',
@@ -58,7 +58,7 @@ return [
             'de' => 'Panorama, Sonnenuntergang, Tierwelt und Kunsthandwerk: Jede Facette des Mont Passot ist eine Einladung zur Reise. Navigieren Sie durch die Erlebnisse.',
         ],
         'tab_vue' => [
-            'group' => 'INTRO + ONGLETS',
+            'group' => 'Introduction et onglets',
             'fr' => 'Panorama',
             'en' => 'Panorama',
             'pl' => 'Panorama',
@@ -66,7 +66,7 @@ return [
             'de' => 'Panorama',
         ],
         'tab_coucher' => [
-            'group' => 'INTRO + ONGLETS',
+            'group' => 'Introduction et onglets',
             'fr' => 'Coucher de soleil',
             'en' => 'Sunset',
             'pl' => 'Zachód słońca',
@@ -74,7 +74,7 @@ return [
             'de' => 'Sonnenuntergang',
         ],
         'tab_faune' => [
-            'group' => 'INTRO + ONGLETS',
+            'group' => 'Introduction et onglets',
             'fr' => 'Faune',
             'en' => 'Wildlife',
             'pl' => 'Fauna',
@@ -82,7 +82,7 @@ return [
             'de' => 'Tierwelt',
         ],
         'tab_artisanat' => [
-            'group' => 'INTRO + ONGLETS',
+            'group' => 'Introduction et onglets',
             'fr' => 'Artisanat',
             'en' => 'Crafts',
             'pl' => 'Rękodzieło',
@@ -90,7 +90,7 @@ return [
             'de' => 'Kunsthandwerk',
         ],
         'spot_label' => [
-            'group' => 'INTRO + ONGLETS',
+            'group' => 'Introduction et onglets',
             'fr' => 'Bar-terrasse',
             'en' => 'Bar & terrace',
             'pl' => 'Bar i taras',
@@ -98,7 +98,7 @@ return [
             'de' => 'Bar & Terrasse',
         ],
         'exp_num' => [
-            'group' => 'EXPÉRIENCE 1 — VUE PANORAMIQUE',
+            'group' => 'Expérience 1 : vue panoramique',
             'fr' => 'EXPÉRIENCE',
             'en' => 'EXPERIENCE',
             'pl' => 'DOŚWIADCZENIE',
@@ -106,7 +106,7 @@ return [
             'de' => 'ERLEBNIS',
         ],
         'exp_tag_view' => [
-            'group' => 'EXPÉRIENCE 1 — VUE PANORAMIQUE',
+            'group' => 'Expérience 1 : vue panoramique',
             'fr' => 'Panorama',
             'en' => 'Panorama',
             'pl' => 'Panorama',
@@ -114,7 +114,7 @@ return [
             'de' => 'Panorama',
         ],
         'exp_kicker_view' => [
-            'group' => 'EXPÉRIENCE 1 — VUE PANORAMIQUE',
+            'group' => 'Expérience 1 : vue panoramique',
             'fr' => 'Vue panoramique',
             'en' => 'Panoramic view',
             'pl' => 'Widok panoramiczny',
@@ -122,7 +122,7 @@ return [
             'de' => 'Panoramablick',
         ],
         'exp_view_title1' => [
-            'group' => 'EXPÉRIENCE 1 — VUE PANORAMIQUE',
+            'group' => 'Expérience 1 : vue panoramique',
             'fr' => 'Un regard',
             'en' => 'A 360°',
             'pl' => 'Widok',
@@ -130,7 +130,7 @@ return [
             'de' => 'Ein Blick',
         ],
         'exp_view_title2' => [
-            'group' => 'EXPÉRIENCE 1 — VUE PANORAMIQUE',
+            'group' => 'Expérience 1 : vue panoramique',
             'fr' => 'à 360°',
             'en' => 'view',
             'pl' => '360°',
@@ -138,7 +138,7 @@ return [
             'de' => '360°',
         ],
         'exp_view_title3' => [
-            'group' => 'EXPÉRIENCE 1 — VUE PANORAMIQUE',
+            'group' => 'Expérience 1 : vue panoramique',
             'fr' => 'sur Nosy Be.',
             'en' => 'over Nosy Be.',
             'pl' => 'na Nosy Be.',
@@ -146,7 +146,7 @@ return [
             'de' => 'über Nosy Be.',
         ],
         'exp_view_lead' => [
-            'group' => 'EXPÉRIENCE 1 — VUE PANORAMIQUE',
+            'group' => 'Expérience 1 : vue panoramique',
             'fr' => 'Le Mont Passot offre une vue imprenable sur Nosy Be et les îles environnantes : Nosy Komba, Nosy Sakatia et bien d\'autres.',
             'en' => 'Mount Passot offers breathtaking views over Nosy Be and the surrounding islands: Nosy Komba, Nosy Sakatia and many more.',
             'pl' => 'Mont Passot oferuje zapierający dech widok na Nosy Be i okoliczne wyspy: Nosy Komba, Nosy Sakatia i wiele innych.',
@@ -154,7 +154,7 @@ return [
             'de' => 'Der Mont Passot bietet einen atemberaubenden Blick auf Nosy Be und die umliegenden Inseln: Nosy Komba, Nosy Sakatia und viele mehr.',
         ],
         'exp_view_body' => [
-            'group' => 'EXPÉRIENCE 1 — VUE PANORAMIQUE',
+            'group' => 'Expérience 1 : vue panoramique',
             'fr' => 'À 329 mètres d\'altitude, le point culminant de Nosy Be offre une perspective unique sur les huit lacs sacrés qui parsèment le paysage. Chaque lac possède sa propre légende dans la culture sakalava, ajoutant une dimension spirituelle à cette expérience visuelle.',
             'en' => 'At 329 meters altitude, the highest point of Nosy Be offers a unique perspective on the eight sacred lakes dotted across the landscape. Each lake has its own legend in Sakalava culture, adding a spiritual dimension to this visual experience.',
             'pl' => 'Na wysokości 329 metrów najwyższy punkt Nosy Be oferuje wyjątkową perspektywę na osiem świętych jezior rozsianych w krajobrazie. Każde jezioro ma własną legendę w kulturze Sakalava, dodając duchowy wymiar temu wizualnemu doświadczeniu.',
@@ -162,7 +162,7 @@ return [
             'de' => 'Auf 329 Metern Höhe bietet der höchste Punkt von Nosy Be eine einzigartige Perspektive auf die acht heiligen Seen, die die Landschaft durchziehen. Jeder See hat seine eigene Legende in der Sakalava-Kultur, was diesem visuellen Erlebnis eine spirituelle Dimension verleiht.',
         ],
         'chip_altitude' => [
-            'group' => 'EXPÉRIENCE 1 — VUE PANORAMIQUE',
+            'group' => 'Expérience 1 : vue panoramique',
             'fr' => '329 m d\'altitude',
             'en' => '329 m altitude',
             'pl' => '329 m wysokości',
@@ -170,7 +170,7 @@ return [
             'de' => '329 m Höhe',
         ],
         'chip_lakes' => [
-            'group' => 'EXPÉRIENCE 1 — VUE PANORAMIQUE',
+            'group' => 'Expérience 1 : vue panoramique',
             'fr' => '8 lacs sacrés',
             'en' => '8 sacred lakes',
             'pl' => '8 świętych jezior',
@@ -178,7 +178,7 @@ return [
             'de' => '8 heilige Seen',
         ],
         'chip_photo' => [
-            'group' => 'EXPÉRIENCE 1 — VUE PANORAMIQUE',
+            'group' => 'Expérience 1 : vue panoramique',
             'fr' => 'Spot photo',
             'en' => 'Photo spot',
             'pl' => 'Miejsce na zdjęcia',
@@ -186,7 +186,7 @@ return [
             'de' => 'Fotospot',
         ],
         'exp_btn' => [
-            'group' => 'EXPÉRIENCE 1 — VUE PANORAMIQUE',
+            'group' => 'Expérience 1 : vue panoramique',
             'fr' => 'Découvrir les circuits',
             'en' => 'Discover the tours',
             'pl' => 'Odkryj trasy',
@@ -194,7 +194,7 @@ return [
             'de' => 'Touren entdecken',
         ],
         'exp_tag_sunset' => [
-            'group' => 'EXPÉRIENCE 2 — COUCHER DE SOLEIL',
+            'group' => 'Expérience 2 : coucher de soleil',
             'fr' => 'Coucher de soleil',
             'en' => 'Sunset',
             'pl' => 'Zachód słońca',
@@ -202,7 +202,7 @@ return [
             'de' => 'Sonnenuntergang',
         ],
         'exp_kicker_sunset' => [
-            'group' => 'EXPÉRIENCE 2 — COUCHER DE SOLEIL',
+            'group' => 'Expérience 2 : coucher de soleil',
             'fr' => 'Coucher de soleil',
             'en' => 'Sunset',
             'pl' => 'Zachód słońca',
@@ -210,7 +210,7 @@ return [
             'de' => 'Sonnenuntergang',
         ],
         'exp_sunset_title1' => [
-            'group' => 'EXPÉRIENCE 2 — COUCHER DE SOLEIL',
+            'group' => 'Expérience 2 : coucher de soleil',
             'fr' => 'Le plus beau',
             'en' => 'The most beautiful',
             'pl' => 'Najpiękniejszy',
@@ -218,7 +218,7 @@ return [
             'de' => 'Die schönste',
         ],
         'exp_sunset_title2' => [
-            'group' => 'EXPÉRIENCE 2 — COUCHER DE SOLEIL',
+            'group' => 'Expérience 2 : coucher de soleil',
             'fr' => 'spectacle',
             'en' => 'show',
             'pl' => 'spektakl',
@@ -226,7 +226,7 @@ return [
             'de' => 'Show',
         ],
         'exp_sunset_title3' => [
-            'group' => 'EXPÉRIENCE 2 — COUCHER DE SOLEIL',
+            'group' => 'Expérience 2 : coucher de soleil',
             'fr' => 'de Nosy Be.',
             'en' => 'in Nosy Be.',
             'pl' => 'na Nosy Be.',
@@ -234,7 +234,7 @@ return [
             'de' => 'von Nosy Be.',
         ],
         'exp_sunset_lead' => [
-            'group' => 'EXPÉRIENCE 2 — COUCHER DE SOLEIL',
+            'group' => 'Expérience 2 : coucher de soleil',
             'fr' => 'Le Mont Passot est célèbre pour ses couchers de soleil époustouflants, offrant une transition magique entre le jour et la nuit.',
             'en' => 'Mount Passot is famous for its breathtaking sunsets, offering a magical transition between day and night.',
             'pl' => 'Mont Passot słynie z zapierających dech zachodów słońca, oferujących magiczne przejście między dniem a nocą.',
@@ -242,7 +242,7 @@ return [
             'de' => 'Der Mont Passot ist berühmt für seine atemberaubenden Sonnenuntergänge, die einen magischen Übergang zwischen Tag und Nacht bieten.',
         ],
         'exp_sunset_body' => [
-            'group' => 'EXPÉRIENCE 2 — COUCHER DE SOLEIL',
+            'group' => 'Expérience 2 : coucher de soleil',
             'fr' => 'Chaque soir, des visiteurs du monde entier se rassemblent pour assister à ce spectacle naturel. Les nuances d\'orange, de rose et de violet se reflétant sur les lacs créent un tableau vivant qui reste gravé dans la mémoire longtemps après le voyage.',
             'en' => 'Every evening, visitors from around the world gather to witness this natural spectacle. The shades of orange, pink and purple reflecting on the lakes create a living picture that stays engraved in memory long after the trip.',
             'pl' => 'Każdego wieczoru odwiedzający z całego świata gromadzą się, by podziwiać to naturalne widowisko. Odcienie pomarańczu, różu i fioletu odbijające się w jeziorach tworzą żywy obraz, który pozostaje w pamięci długo po podróży.',
@@ -250,7 +250,7 @@ return [
             'de' => 'Jeden Abend versammeln sich Besucher aus aller Welt, um dieses Naturschauspiel zu erleben. Die Orange-, Rosa- und Violetttöne, die sich auf den Seen spiegeln, schaffen ein lebendiges Bild, das noch lange nach der Reise in Erinnerung bleibt.',
         ],
         'chip_sunset' => [
-            'group' => 'EXPÉRIENCE 2 — COUCHER DE SOLEIL',
+            'group' => 'Expérience 2 : coucher de soleil',
             'fr' => 'Tous les soirs',
             'en' => 'Every evening',
             'pl' => 'Każdego wieczoru',
@@ -258,7 +258,7 @@ return [
             'de' => 'Jeden Abend',
         ],
         'chip_colors' => [
-            'group' => 'EXPÉRIENCE 2 — COUCHER DE SOLEIL',
+            'group' => 'Expérience 2 : coucher de soleil',
             'fr' => 'Orange · Rose · Violet',
             'en' => 'Orange · Pink · Purple',
             'pl' => 'Pomarańcz · Róż · Fiolet',
@@ -266,7 +266,7 @@ return [
             'de' => 'Orange · Rosa · Violett',
         ],
         'exp_btn_gallery' => [
-            'group' => 'EXPÉRIENCE 2 — COUCHER DE SOLEIL',
+            'group' => 'Expérience 2 : coucher de soleil',
             'fr' => 'Voir la galerie',
             'en' => 'View gallery',
             'pl' => 'Zobacz galerię',
@@ -274,7 +274,7 @@ return [
             'de' => 'Galerie ansehen',
         ],
         'exp_tag_wildlife' => [
-            'group' => 'EXPÉRIENCE 3 — FAUNE',
+            'group' => 'Expérience 3 : faune',
             'fr' => 'Faune',
             'en' => 'Wildlife',
             'pl' => 'Fauna',
@@ -282,7 +282,7 @@ return [
             'de' => 'Tierwelt',
         ],
         'exp_kicker_wildlife' => [
-            'group' => 'EXPÉRIENCE 3 — FAUNE',
+            'group' => 'Expérience 3 : faune',
             'fr' => 'Observation de la faune',
             'en' => 'Wildlife watching',
             'pl' => 'Obserwacja fauny',
@@ -290,7 +290,7 @@ return [
             'de' => 'Tierbeobachtung',
         ],
         'exp_wildlife_title1' => [
-            'group' => 'EXPÉRIENCE 3 — FAUNE',
+            'group' => 'Expérience 3 : faune',
             'fr' => 'À la rencontre',
             'en' => 'Meet',
             'pl' => 'Spotkaj',
@@ -298,7 +298,7 @@ return [
             'de' => 'Dem Leben',
         ],
         'exp_wildlife_title2' => [
-            'group' => 'EXPÉRIENCE 3 — FAUNE',
+            'group' => 'Expérience 3 : faune',
             'fr' => 'du vivant',
             'en' => 'the living',
             'pl' => 'życie',
@@ -306,7 +306,7 @@ return [
             'de' => 'begegnen',
         ],
         'exp_wildlife_title3' => [
-            'group' => 'EXPÉRIENCE 3 — FAUNE',
+            'group' => 'Expérience 3 : faune',
             'fr' => '.',
             'en' => '.',
             'pl' => '.',
@@ -314,7 +314,7 @@ return [
             'de' => '.',
         ],
         'exp_wildlife_lead' => [
-            'group' => 'EXPÉRIENCE 3 — FAUNE',
+            'group' => 'Expérience 3 : faune',
             'fr' => 'Le Mont Passot est un excellent endroit pour observer la faune locale : oiseaux tropicaux, lézards, crocodiles et espèces endémiques de Madagascar.',
             'en' => 'Mount Passot is an excellent place to observe local wildlife: tropical birds, lizards, crocodiles and endemic species of Madagascar.',
             'pl' => 'Mont Passot to doskonałe miejsce do obserwacji lokalnej fauny: tropikalne ptaki, jaszczurki, krokodyle i endemiczne gatunki Madagaskaru.',
@@ -322,7 +322,7 @@ return [
             'de' => 'Der Mont Passot ist ein hervorragender Ort, um die lokale Tierwelt zu beobachten: tropische Vögel, Eidechsen, Krokodile und endemische Arten Madagaskars.',
         ],
         'exp_wildlife_body' => [
-            'group' => 'EXPÉRIENCE 3 — FAUNE',
+            'group' => 'Expérience 3 : faune',
             'fr' => 'Parmi les espèces observables : le martin-pêcheur malgache, le foudi rouge, le bulbul de Madagascar et plusieurs espèces de caméléons. Les guides locaux partageront leurs connaissances sur ces animaux et leur importance dans l\'écosystème.',
             'en' => 'Among the species observable: the Malagasy kingfisher, the red fody, the Madagascar bulbul and several species of chameleons. Local guides will share their knowledge about these animals and their importance in the ecosystem.',
             'pl' => 'Wśród obserwowalnych gatunków: zimorodek malgaski, foudi czerwony, bilbil madagaskarski i kilka gatunków kameleonów. Lokalni przewodnicy podzielą się wiedzą o tych zwierzętach i ich znaczeniu w ekosystemie.',
@@ -330,7 +330,7 @@ return [
             'de' => 'Zu den beobachtbaren Arten gehören: der madagassische Eisvogel, der rote Foudy, der Madagaskar-Bülbül und mehrere Chamäleonarten. Einheimische Führer teilen ihr Wissen über diese Tiere und ihre Bedeutung im Ökosystem.',
         ],
         'chip_birds' => [
-            'group' => 'EXPÉRIENCE 3 — FAUNE',
+            'group' => 'Expérience 3 : faune',
             'fr' => 'Oiseaux tropicaux',
             'en' => 'Tropical birds',
             'pl' => 'Tropikalne ptaki',
@@ -338,7 +338,7 @@ return [
             'de' => 'Tropische Vögel',
         ],
         'chip_endemic' => [
-            'group' => 'EXPÉRIENCE 3 — FAUNE',
+            'group' => 'Expérience 3 : faune',
             'fr' => 'Espèces endémiques',
             'en' => 'Endemic species',
             'pl' => 'Gatunki endemiczne',
@@ -346,7 +346,7 @@ return [
             'de' => 'Endemische Arten',
         ],
         'chip_guide' => [
-            'group' => 'EXPÉRIENCE 3 — FAUNE',
+            'group' => 'Expérience 3 : faune',
             'fr' => 'Guides locaux',
             'en' => 'Local guides',
             'pl' => 'Lokalni przewodnicy',
@@ -354,7 +354,7 @@ return [
             'de' => 'Einheimische Führer',
         ],
         'artisanat_label' => [
-            'group' => 'ARTISANAT — Grille produit',
+            'group' => 'Artisanat',
             'fr' => 'Artisanat local',
             'en' => 'Local crafts',
             'pl' => 'Lokalne rękodzieło',
@@ -362,7 +362,7 @@ return [
             'de' => 'Lokales Kunsthandwerk',
         ],
         'artisanat_title' => [
-            'group' => 'ARTISANAT — Grille produit',
+            'group' => 'Artisanat',
             'fr' => 'Ramenez un morceau de Nosy Be',
             'en' => 'Bring back a piece of Nosy Be',
             'pl' => 'Zabierz kawałek Nosy Be',
@@ -370,7 +370,7 @@ return [
             'de' => 'Nehmen Sie ein Stück Nosy Be mit',
         ],
         'artisanat_text' => [
-            'group' => 'ARTISANAT — Grille produit',
+            'group' => 'Artisanat',
             'fr' => 'Soutenez les artisans locaux : bois sculpté, bijoux faits main et tissus traditionnels. Chaque pièce raconte une histoire et représente un lien tangible avec la culture de Nosy Be.',
             'en' => 'Support local artisans: carved wood, handmade jewelry and traditional fabrics. Each piece tells a story and represents a tangible link with the culture of Nosy Be.',
             'pl' => 'Wspieraj lokalnych rzemieślników: rzeźbione drewno, ręcznie robiona biżuteria i tradycyjne tkaniny. Każdy element opowiada historię i stanowi namacalne połączenie z kulturą Nosy Be.',
@@ -378,7 +378,7 @@ return [
             'de' => 'Unterstützen Sie lokale Handwerker: geschnitztes Holz, handgemachter Schmuck und traditionelle Stoffe. Jedes Stück erzählt eine Geschichte und ist eine greifbare Verbindung zur Kultur von Nosy Be.',
         ],
         'art_origin' => [
-            'group' => 'ARTISANAT — Grille produit',
+            'group' => 'Artisanat',
             'fr' => 'Nosy Be · Madagascar',
             'en' => 'Nosy Be · Madagascar',
             'pl' => 'Nosy Be · Madagaskar',
@@ -386,7 +386,7 @@ return [
             'de' => 'Nosy Be · Madagaskar',
         ],
         'spot_title' => [
-            'group' => 'LE SPOT — Bar-terrasse',
+            'group' => 'Le Spot (bar-terrasse)',
             'fr' => 'Le Spot',
             'en' => 'Le Spot',
             'pl' => 'Le Spot',
@@ -394,7 +394,7 @@ return [
             'de' => 'Le Spot',
         ],
         'spot_intro' => [
-            'group' => 'LE SPOT — Bar-terrasse',
+            'group' => 'Le Spot (bar-terrasse)',
             'fr' => 'Au sommet du Mont Passot, à Nosy Be, Le Spot vous accueille sur sa terrasse qui surplombe les lacs sacrés. Installez-vous pour une collation pendant votre visite ou prolongez la pause jusqu\'au coucher du soleil, un verre à la main.',
             'en' => 'At the summit of Mount Passot, in Nosy Be, Le Spot welcomes you on its terrace overlooking the sacred lakes. Sit down for a snack during your visit or extend the break until sunset, drink in hand.',
             'pl' => 'Na szczycie Mont Passot na Nosy Be Le Spot wita na tarasie z widokiem na święte jeziora. Usiądź na przekąskę podczas zwiedzania lub przedłuż przerwę do zachodu słońca z kieliszkiem w dłoni.',
@@ -402,7 +402,7 @@ return [
             'de' => 'Auf dem Gipfel des Mont Passot in Nosy Be empfängt Sie Le Spot auf seiner Terrasse mit Blick auf die heiligen Seen. Nehmen Sie Platz für einen Snack während Ihres Besuchs oder verlängern Sie die Pause bis zum Sonnenuntergang mit einem Drink in der Hand.',
         ],
         'spot_badge' => [
-            'group' => 'Carte visuelle',
+            'group' => 'Le Spot (bar-terrasse)',
             'fr' => 'places assises',
             'en' => 'seats',
             'pl' => 'miejsc',
@@ -410,7 +410,7 @@ return [
             'de' => 'Sitzplätze',
         ],
         'spot_tag' => [
-            'group' => 'Carte visuelle',
+            'group' => 'Le Spot (bar-terrasse)',
             'fr' => 'Vue sur les lacs',
             'en' => 'Lake view',
             'pl' => 'Widok na jeziora',
@@ -418,7 +418,7 @@ return [
             'de' => 'Blick auf die Seen',
         ],
         'spot_kicker' => [
-            'group' => 'Contenu',
+            'group' => 'Le Spot (bar-terrasse)',
             'fr' => 'Jus frais & cocktails',
             'en' => 'Fresh juices & cocktails',
             'pl' => 'Świeże soki i koktajle',
@@ -426,7 +426,7 @@ return [
             'de' => 'Frische Säfte & Cocktails',
         ],
         'spot_title1' => [
-            'group' => 'Contenu',
+            'group' => 'Le Spot (bar-terrasse)',
             'fr' => 'Une pause',
             'en' => 'A break',
             'pl' => 'Przerwa',
@@ -434,7 +434,7 @@ return [
             'de' => 'Eine Pause',
         ],
         'spot_title2' => [
-            'group' => 'Contenu',
+            'group' => 'Le Spot (bar-terrasse)',
             'fr' => 'face aux lacs',
             'en' => 'facing the sacred',
             'pl' => 'nad świętymi',
@@ -442,7 +442,7 @@ return [
             'de' => 'mit Blick auf die heiligen',
         ],
         'spot_title3' => [
-            'group' => 'Contenu',
+            'group' => 'Le Spot (bar-terrasse)',
             'fr' => 'sacrés.',
             'en' => 'lakes.',
             'pl' => 'jeziorami.',
@@ -450,7 +450,7 @@ return [
             'de' => 'Seen.',
         ],
         'spot_lead' => [
-            'group' => 'Contenu',
+            'group' => 'Le Spot (bar-terrasse)',
             'fr' => 'Notre spécialité, ce sont les jus de fruits ultra frais, préparés sur place à l\'extracteur ou pressés à la main. Au fil des saisons, retrouvez l\'ananas, la mangue et les agrumes, ou goûtez à nos mélanges de fruits et légumes relevés d\'une touche de gingembre ou de menthe. Tous nos glaçons sont faits à partir d\'eau minérale.',
             'en' => 'Our specialty is ultra-fresh fruit juices, prepared on site with a juicer or pressed by hand. Throughout the seasons, enjoy pineapple, mango and citrus fruits, or try our fruit and vegetable blends with a touch of ginger or mint. All our ice cubes are made from mineral water.',
             'pl' => 'Naszą specjalnością są ultra świeże soki owocowe, przygotowywane na miejscu w sokowirówce lub wyciskane ręcznie. W zależności od sezonu znajdziesz ananasa, mango i cytrusy lub spróbujesz naszych mieszanek owoców i warzyw z nutą imbiru lub mięty. Wszystkie nasze kostki lodu są zrobione z wody mineralnej.',
@@ -458,7 +458,7 @@ return [
             'de' => 'Unsere Spezialität sind ultra-frische Fruchtsäfte, die vor Ort mit dem Entsafter zubereitet oder von Hand gepresst werden. Je nach Saison finden Sie Ananas, Mango und Zitrusfrüchte oder probieren unsere Frucht- und Gemüsemischungen mit einem Hauch Ingwer oder Minze. Alle unsere Eiswürfel werden aus Mineralwasser hergestellt.',
         ],
         'spot_body' => [
-            'group' => 'Contenu',
+            'group' => 'Le Spot (bar-terrasse)',
             'fr' => 'À la carte, vous trouverez aussi des mojitos et des planteurs au rhum de Nosy Be, des rhums arrangés maison, des bières malgaches et des cocktails sans alcool. Pour le goûter, laissez-vous tenter par une glace artisanale de Nosy Be à l\'ylang-ylang, à la vanille ou à la noix de coco.',
             'en' => 'On the menu, you will also find mojitos and planters with Nosy Be rum, homemade spiced rums, Malagasy beers and non-alcoholic cocktails. For a snack, treat yourself to artisanal Nosy Be ice cream with ylang-ylang, vanilla or coconut.',
             'pl' => 'W karcie znajdziesz także mojito i planters z rumem z Nosy Be, domowe rumy przyprawowe, malgaskie piwa i koktajle bezalkoholowe. Na deser skosztuj rzemieślniczych lodów z Nosy Be o smaku ylang-ylang, wanilii lub kokosa.',
@@ -466,7 +466,7 @@ return [
             'de' => 'Auf der Karte finden Sie außerdem Mojitos und Planters mit Rum aus Nosy Be, hausgemachte Gewürzrums, madagassische Biere und alkoholfreie Cocktails. Zum Nachtisch lassen Sie sich von einem handwerklichen Eis aus Nosy Be mit Ylang-Ylang, Vanille oder Kokosnuss verführen.',
         ],
         'spot_chip1' => [
-            'group' => 'Contenu',
+            'group' => 'Le Spot (bar-terrasse)',
             'fr' => 'Jus pressés à la main',
             'en' => 'Hand-pressed juices',
             'pl' => 'Soki wyciskane ręcznie',
@@ -474,7 +474,7 @@ return [
             'de' => 'Handgepresste Säfte',
         ],
         'spot_chip2' => [
-            'group' => 'Contenu',
+            'group' => 'Le Spot (bar-terrasse)',
             'fr' => 'Glaces artisanales',
             'en' => 'Artisanal ice cream',
             'pl' => 'Lody rzemieślnicze',
@@ -482,7 +482,7 @@ return [
             'de' => 'Handwerkliches Eis',
         ],
         'spot_chip3' => [
-            'group' => 'Contenu',
+            'group' => 'Le Spot (bar-terrasse)',
             'fr' => 'Rhum de Nosy Be',
             'en' => 'Nosy Be rum',
             'pl' => 'Rum z Nosy Be',
@@ -490,7 +490,7 @@ return [
             'de' => 'Rum aus Nosy Be',
         ],
         'spot_chip4' => [
-            'group' => 'Contenu',
+            'group' => 'Le Spot (bar-terrasse)',
             'fr' => 'Glaçons eau minérale',
             'en' => 'Mineral water ice',
             'pl' => 'Lód z wody mineralnej',
@@ -498,7 +498,7 @@ return [
             'de' => 'Eis aus Mineralwasser',
         ],
         'spot_info1_title' => [
-            'group' => 'Contenu',
+            'group' => 'Le Spot (bar-terrasse)',
             'fr' => '32 places assises',
             'en' => '32 seats',
             'pl' => '32 miejsca',
@@ -506,7 +506,7 @@ return [
             'de' => '32 Sitzplätze',
         ],
         'spot_info1_text' => [
-            'group' => 'Contenu',
+            'group' => 'Le Spot (bar-terrasse)',
             'fr' => 'Terrasse panoramique',
             'en' => 'Panoramic terrace',
             'pl' => 'Taras panoramiczny',
@@ -514,7 +514,7 @@ return [
             'de' => 'Panoramaterrasse',
         ],
         'spot_info2_title' => [
-            'group' => 'Contenu',
+            'group' => 'Le Spot (bar-terrasse)',
             'fr' => 'Privatisation jusqu\'à 40 personnes',
             'en' => 'Privatization up to 40 people',
             'pl' => 'Prywatyzacja do 40 osób',
@@ -522,7 +522,7 @@ return [
             'de' => 'Privatisierung bis 40 Personen',
         ],
         'spot_info2_text' => [
-            'group' => 'Contenu',
+            'group' => 'Le Spot (bar-terrasse)',
             'fr' => 'Anniversaires · Apéritifs · Réceptions',
             'en' => 'Birthdays · Aperitifs · Receptions',
             'pl' => 'Urodziny · Aperitify · Przyjęcia',
@@ -530,7 +530,7 @@ return [
             'de' => 'Geburtstage · Aperitifs · Empfänge',
         ],
         'spot_btn' => [
-            'group' => 'Contenu',
+            'group' => 'Le Spot (bar-terrasse)',
             'fr' => 'Réserver une table',
             'en' => 'Book a table',
             'pl' => 'Zarezerwuj stolik',
@@ -538,7 +538,7 @@ return [
             'de' => 'Tisch reservieren',
         ],
         'cta_label' => [
-            'group' => 'CTA',
+            'group' => 'Appel à l\'action',
             'fr' => 'Vivez l\'expérience',
             'en' => 'Live the experience',
             'pl' => 'Przeżyj doświadczenie',
@@ -546,7 +546,7 @@ return [
             'de' => 'Erleben Sie es',
         ],
         'cta_title1' => [
-            'group' => 'CTA',
+            'group' => 'Appel à l\'action',
             'fr' => 'Le Mont Passot',
             'en' => 'Mount Passot',
             'pl' => 'Mont Passot',
@@ -554,7 +554,7 @@ return [
             'de' => 'Der Mont Passot',
         ],
         'cta_title2' => [
-            'group' => 'CTA',
+            'group' => 'Appel à l\'action',
             'fr' => 'vous attend.',
             'en' => 'awaits you.',
             'pl' => 'czeka na Ciebie.',
@@ -562,7 +562,7 @@ return [
             'de' => 'wartet auf Sie.',
         ],
         'cta_text' => [
-            'group' => 'CTA',
+            'group' => 'Appel à l\'action',
             'fr' => 'Que vous soyez photographe, randonneur ou amateur d\'artisanat, le Mont Passot vous offre une expérience inoubliable à Nosy Be.',
             'en' => 'Whether you are a photographer, hiker or craft lover, Mount Passot offers you an unforgettable experience in Nosy Be.',
             'pl' => 'Niezależnie od tego, czy jesteś fotografem, wędrowcem czy miłośnikiem rękodzieła, Mont Passot oferuje niezapomniane doświadczenie na Nosy Be.',
@@ -570,7 +570,7 @@ return [
             'de' => 'Ob Fotograf, Wanderer oder Kunsthandwerksliebhaber – der Mont Passot bietet Ihnen ein unvergessliches Erlebnis in Nosy Be.',
         ],
         'cta_btn' => [
-            'group' => 'CTA',
+            'group' => 'Appel à l\'action',
             'fr' => 'Nous contacter',
             'en' => 'Contact us',
             'pl' => 'Skontaktuj się z nami',
@@ -578,7 +578,7 @@ return [
             'de' => 'Kontaktieren Sie uns',
         ],
         'footer_nav2' => [
-            'group' => 'FOOTER',
+            'group' => 'Pied de page',
             'fr' => 'Circuits',
             'en' => 'Tours',
             'pl' => 'Wycieczki',
@@ -586,7 +586,7 @@ return [
             'de' => 'Touren',
         ],
         'footer_nav3' => [
-            'group' => 'FOOTER',
+            'group' => 'Pied de page',
             'fr' => 'Produits',
             'en' => 'Products',
             'pl' => 'Produkty',
@@ -594,7 +594,7 @@ return [
             'de' => 'Produkte',
         ],
         'footer_nav4' => [
-            'group' => 'FOOTER',
+            'group' => 'Pied de page',
             'fr' => 'Histoire',
             'en' => 'History',
             'pl' => 'Historia',
@@ -602,7 +602,7 @@ return [
             'de' => 'Geschichte',
         ],
         'footer_nav5' => [
-            'group' => 'FOOTER',
+            'group' => 'Pied de page',
             'fr' => 'Activités',
             'en' => 'Activities',
             'pl' => 'Atrakcje',
@@ -610,7 +610,7 @@ return [
             'de' => 'Aktivitäten',
         ],
         'footer_exp' => [
-            'group' => 'FOOTER',
+            'group' => 'Pied de page',
             'fr' => 'Expériences',
             'en' => 'Experiences',
             'pl' => 'Doświadczenia',
@@ -619,13 +619,13 @@ return [
         ],
         'prod_hero_badge_value' => [
             'group' => 'Chiffres',
-            'label' => 'Chiffre : prod_hero_badge',
+            'label' => 'Chiffre affiché avec « Point culminant »',
             'translatable' => false,
             'fr' => '329 m',
         ],
         'spot_badge_value' => [
             'group' => 'Chiffres',
-            'label' => 'Chiffre : spot_badge',
+            'label' => 'Chiffre affiché avec « places assises »',
             'translatable' => false,
             'fr' => '32',
         ],

@@ -6,7 +6,8 @@ use App\Models\Setting;
 use App\Support\PageImages;
 use App\Support\PageLists;
 use App\Support\PageTexts;
-use Illuminate\Contracts\View\View;
+use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 
 /**
  * Affiche les pages du site public, écrites en HTML dans front/ (voir AppServiceProvider).
@@ -25,16 +26,21 @@ class PageController extends Controller
         'Contact' => 'Contact',
     ];
 
-    public function home(): View
+    /** Le texte du bandeau ajouté en bas des pages d'aperçu. */
+    private const string PREVIEW_BANNER = '<div style="position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147483647;'
+        .'padding:8px 18px;border-radius:999px;background:#d9a441;color:#0d1f1a;font:700 13px/1.4 Quicksand,Arial,sans-serif;'
+        .'box-shadow:0 8px 24px rgba(0,0,0,.3);pointer-events:none">Aperçu — modifications pas encore publiées</div>';
+
+    public function home(Request $request): Response
     {
-        return $this->render(self::PAGES['index']);
+        return $this->render($request, self::PAGES['index']);
     }
 
-    public function show(string $page): View
+    public function show(Request $request, string $page): Response
     {
         abort_unless(isset(self::PAGES[$page]), 404);
 
-        return $this->render(self::PAGES[$page]);
+        return $this->render($request, self::PAGES[$page]);
     }
 
     /**
@@ -44,15 +50,16 @@ class PageController extends Controller
      * dont les textes traduits rejoignent ceux de la page.
      * Les textes d'une page sont rangés sous le nom de son fichier en minuscules (config/page_texts/accueil.php...).
      */
-    private function render(string $file): View
+    private function render(Request $request, string $file): Response
     {
+        $preview = $this->isPreview($request);
         $page = strtolower($file);
-        $site = Setting::current();
-        $lists = PageLists::forPage($page);
-        $texts = PageTexts::forPage($page, ['{email}' => (string) $site->email])->with($lists->texts());
-        $images = PageImages::forPage($page);
+        $site = $preview ? Setting::current()->withDraft() : Setting::current();
+        $lists = PageLists::forPage($page, $preview);
+        $texts = PageTexts::forPage($page, ['{email}' => (string) $site->email], $preview)->with($lists->texts());
+        $images = PageImages::forPage($page, $preview);
 
-        return view($file, [
+        $html = view($file, [
             't' => $texts->html(...),
             'translations' => $texts->dictionary(),
             'img' => $images->src(...),
@@ -60,6 +67,28 @@ class PageController extends Controller
             'imageStyles' => $images->styles(),
             'site' => $site,
             ...$lists->variables(),
-        ]);
+        ])->render();
+
+        if (! $preview) {
+            return response($html);
+        }
+
+        return response(str_replace('</body>', self::PREVIEW_BANNER.'</body>', $html))
+            ->header('Cache-Control', 'no-store')
+            ->header('X-Robots-Tag', 'noindex, nofollow');
+    }
+
+    /**
+     * Aperçu des brouillons : un lien signé donné par l'admin (voir Admin\PreviewController), valable un temps limité.
+     */
+    private function isPreview(Request $request): bool
+    {
+        if (! $request->has('apercu')) {
+            return false;
+        }
+
+        abort_unless($request->hasValidRelativeSignature(), 403, 'Ce lien d\'aperçu a expiré : rouvrez l\'aperçu depuis l\'administration.');
+
+        return true;
     }
 }

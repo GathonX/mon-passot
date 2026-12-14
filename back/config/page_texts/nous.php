@@ -10,7 +10,7 @@ return [
     'label' => 'Qui sommes-nous',
     'texts' => [
         'about_label' => [
-            'group' => 'HERO (AVEC CARROUSEL ET TEXTE ALIGNÉ À GAUCHE)',
+            'group' => 'Haut de page',
             'fr' => 'Qui sommes-nous',
             'en' => 'About us',
             'pl' => 'O nas',
@@ -18,7 +18,7 @@ return [
             'de' => 'Über uns',
         ],
         'about_title1' => [
-            'group' => 'HERO (AVEC CARROUSEL ET TEXTE ALIGNÉ À GAUCHE)',
+            'group' => 'Haut de page',
             'fr' => 'Les gardiens',
             'en' => 'The guardians',
             'pl' => 'Strażnicy',
@@ -26,7 +26,7 @@ return [
             'de' => 'Die Hüter',
         ],
         'about_title2' => [
-            'group' => 'HERO (AVEC CARROUSEL ET TEXTE ALIGNÉ À GAUCHE)',
+            'group' => 'Haut de page',
             'fr' => 'du Mont',
             'en' => 'of Mount',
             'pl' => 'Mont',
@@ -34,7 +34,7 @@ return [
             'de' => 'des Mont',
         ],
         'about_title3' => [
-            'group' => 'HERO (AVEC CARROUSEL ET TEXTE ALIGNÉ À GAUCHE)',
+            'group' => 'Haut de page',
             'fr' => 'Passot.',
             'en' => 'Passot.',
             'pl' => 'Passot.',
@@ -42,7 +42,7 @@ return [
             'de' => 'Passot.',
         ],
         'about_sub' => [
-            'group' => 'HERO (AVEC CARROUSEL ET TEXTE ALIGNÉ À GAUCHE)',
+            'group' => 'Haut de page',
             'fr' => 'Une équipe passionnée qui veille sur l\'un des sites naturels les plus emblématiques de Nosy Be, entre préservation, découverte et partage.',
             'en' => 'A passionate team that watches over one of the most emblematic natural sites of Nosy Be, between preservation, discovery and sharing.',
             'pl' => 'Pasjonalny zespół, który czuwa nad jednym z najbardziej emblematycznych miejsc przyrodniczych Nosy Be, między ochroną, odkrywaniem i dzieleniem się.',
@@ -50,7 +50,7 @@ return [
             'de' => 'Ein leidenschaftliches Team, das über einen der emblematischsten Naturorte von Nosy Be wacht – zwischen Bewahrung, Entdeckung und Teilen.',
         ],
         'stat_altitude' => [
-            'group' => 'HERO (AVEC CARROUSEL ET TEXTE ALIGNÉ À GAUCHE)',
+            'group' => 'Haut de page',
             'fr' => 'Altitude',
             'en' => 'Altitude',
             'pl' => 'Wysokość',
@@ -58,7 +58,7 @@ return [
             'de' => 'Höhe',
         ],
         'stat_team' => [
-            'group' => 'HERO (AVEC CARROUSEL ET TEXTE ALIGNÉ À GAUCHE)',
+            'group' => 'Haut de page',
             'fr' => 'Membres d\'équipe',
             'en' => 'Team members',
             'pl' => 'Członkowie zespołu',
@@ -66,7 +66,7 @@ return [
             'de' => 'Teammitglieder',
         ],
         'stat_lakes' => [
-            'group' => 'HERO (AVEC CARROUSEL ET TEXTE ALIGNÉ À GAUCHE)',
+            'group' => 'Haut de page',
             'fr' => 'Lacs sacrés',
             'en' => 'Sacred lakes',
             'pl' => 'Święte jeziora',
@@ -74,7 +74,7 @@ return [
             'de' => 'Heilige Seen',
         ],
         'stat_panorama' => [
-            'group' => 'HERO (AVEC CARROUSEL ET TEXTE ALIGNÉ À GAUCHE)',
+            'group' => 'Haut de page',
             'fr' => 'Panorama',
             'en' => 'Panorama',
             'pl' => 'Panorama',
@@ -82,7 +82,7 @@ return [
             'de' => 'Panorama',
         ],
         'mission_label' => [
-            'group' => 'MISSION / VALEURS',
+            'group' => 'Mission et valeurs',
             'fr' => 'Notre mission',
             'en' => 'Our mission',
             'pl' => 'Nasza misja',
@@ -90,7 +90,7 @@ return [
             'de' => 'Unsere Mission',
         ],
         'mission_title' => [
-            'group' => 'MISSION / VALEURS',
+            'group' => 'Mission et valeurs',
             'fr' => 'Préserver, partager, transmettre.',
             'en' => 'Preserve, share, transmit.',
             'pl' => 'Chronić, dzielić się, przekazywać.',
@@ -98,7 +98,7 @@ return [
             'de' => 'Bewahren, teilen, weitergeben.',
         ],
         'mission_p1' => [
-            'group' => 'MISSION / VALEURS',
+            'group' => 'Mission et valeurs',
             'fr' => 'Le Mont Passot n\'est pas seulement un site naturel : c\'est un héritage. Point culminant de Nosy Be à <span class="highlight">329 mètres</span> d\'altitude, il abrite huit lacs sacrés, une biodiversité unique et une histoire millénaire.',
             'en' => 'Mount Passot is not just a natural site: it is a heritage. The highest point of Nosy Be at <span class=\'highlight\'>329 meters</span> altitude, it shelters eight sacred lakes, unique biodiversity and a thousand-year history.',
             'pl' => 'Mont Passot to nie tylko miejsce przyrodnicze: to dziedzictwo. Najwyższy punkt Nosy Be na wysokości <span class=\'highlight\'>329 metrów</span>, kryje osiem świętych jezior, wyjątkową bioróżnorodność i tysiącletnią historię.',
@@ -106,7 +106,7 @@ return [
             'de' => 'Der Mont Passot ist nicht nur ein Naturort: er ist ein Erbe. Der höchste Punkt von Nosy Be auf <span class=\'highlight\'>329 Metern</span> Höhe beherbergt acht heilige Seen, eine einzigartige Biodiversität und eine tausendjährige Geschichte.',
         ],
         'mission_p2' => [
-            'group' => 'MISSION / VALEURS',
+            'group' => 'Mission et valeurs',
             'fr' => 'Notre équipe œuvre chaque jour pour préserver ce patrimoine, accueillir les visiteurs du monde entier et transmettre aux générations futures la beauté et les légendes de ce lieu exceptionnel.',
             'en' => 'Our team works every day to preserve this heritage, welcome visitors from around the world and transmit to future generations the beauty and legends of this exceptional place.',
             'pl' => 'Nasz zespół codziennie pracuje, aby chronić to dziedzictwo, przyjmować gości z całego świata i przekazywać przyszłym pokoleniom piękno i legendy tego wyjątkowego miejsca.',
@@ -114,7 +114,7 @@ return [
             'de' => 'Unser Team arbeitet jeden Tag daran, dieses Erbe zu bewahren, Besucher aus aller Welt zu empfangen und zukünftigen Generationen die Schönheit und Legenden dieses außergewöhnlichen Ortes weiterzugeben.',
         ],
         'value1_title' => [
-            'group' => 'MISSION / VALEURS',
+            'group' => 'Mission et valeurs',
             'fr' => 'Préservation',
             'en' => 'Preservation',
             'pl' => 'Ochrona',
@@ -122,7 +122,7 @@ return [
             'de' => 'Bewahrung',
         ],
         'value1_text' => [
-            'group' => 'MISSION / VALEURS',
+            'group' => 'Mission et valeurs',
             'fr' => 'Protéger la nature, les lacs et la biodiversité.',
             'en' => 'Protect nature, lakes and biodiversity.',
             'pl' => 'Chronić przyrodę, jeziora i bioróżnorodność.',
@@ -130,7 +130,7 @@ return [
             'de' => 'Die Natur, die Seen und die Biodiversität schützen.',
         ],
         'value2_title' => [
-            'group' => 'MISSION / VALEURS',
+            'group' => 'Mission et valeurs',
             'fr' => 'Accueil',
             'en' => 'Welcome',
             'pl' => 'Gościnność',
@@ -138,7 +138,7 @@ return [
             'de' => 'Empfang',
         ],
         'value2_text' => [
-            'group' => 'MISSION / VALEURS',
+            'group' => 'Mission et valeurs',
             'fr' => 'Offrir une expérience authentique et inoubliable.',
             'en' => 'Offer an authentic and unforgettable experience.',
             'pl' => 'Oferować autentyczne i niezapomniane doświadczenie.',
@@ -146,7 +146,7 @@ return [
             'de' => 'Ein authentisches und unvergessliches Erlebnis bieten.',
         ],
         'value3_title' => [
-            'group' => 'MISSION / VALEURS',
+            'group' => 'Mission et valeurs',
             'fr' => 'Transmission',
             'en' => 'Transmission',
             'pl' => 'Przekaz',
@@ -154,7 +154,7 @@ return [
             'de' => 'Weitergabe',
         ],
         'value3_text' => [
-            'group' => 'MISSION / VALEURS',
+            'group' => 'Mission et valeurs',
             'fr' => 'Partager l\'histoire et la culture sakalava.',
             'en' => 'Share the history and Sakalava culture.',
             'pl' => 'Dzielić się historią i kulturą Sakalava.',
@@ -162,7 +162,7 @@ return [
             'de' => 'Die Geschichte und die Sakalava-Kultur teilen.',
         ],
         'site_label' => [
-            'group' => 'LE SITE',
+            'group' => 'Le site',
             'fr' => 'Le site',
             'en' => 'The site',
             'pl' => 'Miejsce',
@@ -170,7 +170,7 @@ return [
             'de' => 'Der Ort',
         ],
         'site_title' => [
-            'group' => 'LE SITE',
+            'group' => 'Le site',
             'fr' => 'Un lieu, mille histoires.',
             'en' => 'One place, a thousand stories.',
             'pl' => 'Jedno miejsce, tysiąc historii.',
@@ -178,7 +178,7 @@ return [
             'de' => 'Ein Ort, tausend Geschichten.',
         ],
         'site_text' => [
-            'group' => 'LE SITE',
+            'group' => 'Le site',
             'fr' => 'Le Mont Passot est un ancien volcan dont les cratères abritent aujourd\'hui des lacs sacrés. Classé site naturel protégé, il est l\'un des lieux les plus visités de Nosy Be et un témoin vivant de l\'histoire volcanique de l\'île.',
             'en' => 'Mount Passot is an ancient volcano whose craters now shelter sacred lakes. Classified as a protected natural site, it is one of the most visited places in Nosy Be and a living witness to the volcanic history of the island.',
             'pl' => 'Mont Passot to starożytny wulkan, którego kratery kryją dziś święte jeziora. Sklasyfikowany jako chroniony obszar przyrodniczy, jest jednym z najczęściej odwiedzanych miejsc na Nosy Be i żywym świadkiem wulkanicznej historii wyspy.',
@@ -186,7 +186,7 @@ return [
             'de' => 'Der Mont Passot ist ein alter Vulkan, dessen Krater heute heilige Seen beherbergen. Als geschütztes Naturgebiet eingestuft, ist er einer der meistbesuchten Orte von Nosy Be und ein lebendiges Zeugnis der vulkanischen Geschichte der Insel.',
         ],
         'site_card1_title' => [
-            'group' => 'LE SITE',
+            'group' => 'Le site',
             'fr' => 'Panorama 360°',
             'en' => '360° Panorama',
             'pl' => 'Panorama 360°',
@@ -194,7 +194,7 @@ return [
             'de' => '360°-Panorama',
         ],
         'site_card1_text' => [
-            'group' => 'LE SITE',
+            'group' => 'Le site',
             'fr' => 'Vue à couper le souffle sur Nosy Be, les îles voisines et l\'océan Indien.',
             'en' => 'Breathtaking view over Nosy Be, the neighboring islands and the Indian Ocean.',
             'pl' => 'Zapierający dech widok na Nosy Be, sąsiednie wyspy i Ocean Indyjski.',
@@ -202,7 +202,7 @@ return [
             'de' => 'Atemberaubender Blick auf Nosy Be, die Nachbarinseln und den Indischen Ozean.',
         ],
         'site_card2_title' => [
-            'group' => 'LE SITE',
+            'group' => 'Le site',
             'fr' => 'Lacs sacrés',
             'en' => 'Sacred lakes',
             'pl' => 'Święte jeziora',
@@ -210,7 +210,7 @@ return [
             'de' => 'Heilige Seen',
         ],
         'site_card2_text' => [
-            'group' => 'LE SITE',
+            'group' => 'Le site',
             'fr' => 'Huit lacs volcaniques, chacun porteur de légendes sakalava uniques.',
             'en' => 'Eight volcanic lakes, each carrying unique Sakalava legends.',
             'pl' => 'Osiem jezior wulkanicznych, każde z wyjątkowymi legendami Sakalava.',
@@ -218,7 +218,7 @@ return [
             'de' => 'Acht Vulkansseen, jeder mit einzigartigen Sakalava-Legenden.',
         ],
         'site_card3_title' => [
-            'group' => 'LE SITE',
+            'group' => 'Le site',
             'fr' => 'Biodiversité',
             'en' => 'Biodiversity',
             'pl' => 'Bioróżnorodność',
@@ -226,7 +226,7 @@ return [
             'de' => 'Biodiversität',
         ],
         'site_card3_text' => [
-            'group' => 'LE SITE',
+            'group' => 'Le site',
             'fr' => 'Flore et faune endémiques, oiseaux tropicaux et sentiers préservés.',
             'en' => 'Endemic flora and fauna, tropical birds and preserved trails.',
             'pl' => 'Endemiczna flora i fauna, tropikalne ptaki i chronione szlaki.',
@@ -234,7 +234,7 @@ return [
             'de' => 'Endemische Flora und Fauna, tropische Vögel und erhaltene Wege.',
         ],
         'team_label' => [
-            'group' => 'ÉQUIPE — 10 MEMBRES (NOMS ET RÔLES MIS À JOUR)',
+            'group' => 'Équipe',
             'fr' => 'Notre équipe',
             'en' => 'Our team',
             'pl' => 'Nasz zespół',
@@ -242,7 +242,7 @@ return [
             'de' => 'Unser Team',
         ],
         'team_title' => [
-            'group' => 'ÉQUIPE — 10 MEMBRES (NOMS ET RÔLES MIS À JOUR)',
+            'group' => 'Équipe',
             'fr' => 'Les visages du Mont Passot.',
             'en' => 'The faces of Mount Passot.',
             'pl' => 'Twarze Mont Passot.',
@@ -250,7 +250,7 @@ return [
             'de' => 'Die Gesichter des Mont Passot.',
         ],
         'team_text' => [
-            'group' => 'ÉQUIPE — 10 MEMBRES (NOMS ET RÔLES MIS À JOUR)',
+            'group' => 'Équipe',
             'fr' => 'Une équipe de 10 passionnés qui fait vivre le site au quotidien : guides, gardiens, médiateurs culturels et artisans du patrimoine.',
             'en' => 'A team of 10 passionate people who bring the site to life every day: guides, guardians, cultural mediators and heritage artisans.',
             'pl' => 'Zespół 10 pasjonatów, którzy codziennie ożywiają to miejsce: przewodnicy, strażnicy, mediatorzy kulturowi i rzemieślnicy dziedzictwa.',
@@ -258,7 +258,7 @@ return [
             'de' => 'Ein Team von 10 Leidenschaftlichen, das den Ort täglich belebt: Führer, Wächter, Kulturvermittler und Handwerker des Erbes.',
         ],
         'cta_label' => [
-            'group' => 'CTA',
+            'group' => 'Appel à l\'action',
             'fr' => 'Rejoignez-nous',
             'en' => 'Join us',
             'pl' => 'Dołącz do nas',
@@ -266,7 +266,7 @@ return [
             'de' => 'Machen Sie mit',
         ],
         'cta_title1' => [
-            'group' => 'CTA',
+            'group' => 'Appel à l\'action',
             'fr' => 'Venez à',
             'en' => 'Come and',
             'pl' => 'Przyjdź',
@@ -274,7 +274,7 @@ return [
             'de' => 'Kommen Sie',
         ],
         'cta_title2' => [
-            'group' => 'CTA',
+            'group' => 'Appel à l\'action',
             'fr' => 'notre rencontre.',
             'en' => 'meet us.',
             'pl' => 'nas poznać.',
@@ -282,7 +282,7 @@ return [
             'de' => 'uns besuchen.',
         ],
         'cta_text' => [
-            'group' => 'CTA',
+            'group' => 'Appel à l\'action',
             'fr' => 'Que vous soyez visiteur, partenaire ou passionné de nature, notre équipe vous accueille au Mont Passot pour partager ensemble la beauté de Nosy Be.',
             'en' => 'Whether you are a visitor, partner or nature lover, our team welcomes you at Mount Passot to share the beauty of Nosy Be together.',
             'pl' => 'Niezależnie od tego, czy jesteś gościem, partnerem czy miłośnikiem natury, nasz zespół wita Cię na Mont Passot, aby wspólnie dzielić się pięknem Nosy Be.',
@@ -290,7 +290,7 @@ return [
             'de' => 'Ob Besucher, Partner oder Naturliebhaber – unser Team empfängt Sie am Mont Passot, um gemeinsam die Schönheit von Nosy Be zu teilen.',
         ],
         'cta_btn' => [
-            'group' => 'CTA',
+            'group' => 'Appel à l\'action',
             'fr' => 'Nous contacter',
             'en' => 'Contact us',
             'pl' => 'Skontaktuj się z nami',
@@ -298,7 +298,7 @@ return [
             'de' => 'Kontaktieren Sie uns',
         ],
         'footer_nav2' => [
-            'group' => 'FOOTER',
+            'group' => 'Pied de page',
             'fr' => 'Qui sommes-nous',
             'en' => 'About us',
             'pl' => 'O nas',
@@ -306,7 +306,7 @@ return [
             'de' => 'Über uns',
         ],
         'footer_nav3' => [
-            'group' => 'FOOTER',
+            'group' => 'Pied de page',
             'fr' => 'Circuits',
             'en' => 'Tours',
             'pl' => 'Wycieczki',
@@ -314,7 +314,7 @@ return [
             'de' => 'Touren',
         ],
         'footer_nav4' => [
-            'group' => 'FOOTER',
+            'group' => 'Pied de page',
             'fr' => 'Produits',
             'en' => 'Products',
             'pl' => 'Produkty',
@@ -322,7 +322,7 @@ return [
             'de' => 'Produkte',
         ],
         'footer_nav5' => [
-            'group' => 'FOOTER',
+            'group' => 'Pied de page',
             'fr' => 'Histoire',
             'en' => 'History',
             'pl' => 'Historia',
@@ -330,7 +330,7 @@ return [
             'de' => 'Geschichte',
         ],
         'footer_quick' => [
-            'group' => 'FOOTER',
+            'group' => 'Pied de page',
             'fr' => 'En bref',
             'en' => 'Quick links',
             'pl' => 'W skrócie',
@@ -338,7 +338,7 @@ return [
             'de' => 'Kurz gesagt',
         ],
         'footer_quick1' => [
-            'group' => 'FOOTER',
+            'group' => 'Pied de page',
             'fr' => 'Circuits',
             'en' => 'Tours',
             'pl' => 'Wycieczki',
@@ -346,7 +346,7 @@ return [
             'de' => 'Touren',
         ],
         'footer_quick2' => [
-            'group' => 'FOOTER',
+            'group' => 'Pied de page',
             'fr' => 'Produits',
             'en' => 'Products',
             'pl' => 'Produkty',
@@ -354,7 +354,7 @@ return [
             'de' => 'Produkte',
         ],
         'footer_quick3' => [
-            'group' => 'FOOTER',
+            'group' => 'Pied de page',
             'fr' => 'Capitaine Passot',
             'en' => 'Captain Passot',
             'pl' => 'Kapitan Passot',
@@ -363,25 +363,25 @@ return [
         ],
         'stat_altitude_value' => [
             'group' => 'Chiffres',
-            'label' => 'Chiffre : stat_altitude',
+            'label' => 'Chiffre affiché avec « Altitude »',
             'translatable' => false,
             'fr' => '329 m',
         ],
         'stat_team_value' => [
             'group' => 'Chiffres',
-            'label' => 'Chiffre : stat_team',
+            'label' => 'Chiffre affiché avec « Membres d\'équipe »',
             'translatable' => false,
             'fr' => '10',
         ],
         'stat_lakes_value' => [
             'group' => 'Chiffres',
-            'label' => 'Chiffre : stat_lakes',
+            'label' => 'Chiffre affiché avec « Lacs sacrés »',
             'translatable' => false,
             'fr' => '8',
         ],
         'stat_panorama_value' => [
             'group' => 'Chiffres',
-            'label' => 'Chiffre : stat_panorama',
+            'label' => 'Chiffre affiché avec « Panorama »',
             'translatable' => false,
             'fr' => '360°',
         ],

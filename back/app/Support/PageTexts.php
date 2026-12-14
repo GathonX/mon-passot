@@ -44,8 +44,9 @@ final class PageTexts
 
     /**
      * @param  array<string, string>  $placeholders  repère => valeur, par exemple ['{email}' => 'montpassot@gmail.com']
+     * @param  bool  $preview  aperçu : les brouillons de l'admin appliqués
      */
-    public static function forPage(string $page, array $placeholders = []): self
+    public static function forPage(string $page, array $placeholders = [], bool $preview = false): self
     {
         $pages = [self::SHARED_PAGE, $page];
         $texts = [];
@@ -64,6 +65,7 @@ final class PageTexts
         $rows = PageText::query()
             ->whereIn('page', $pages)
             ->get()
+            ->map(fn (PageText $row): PageText => $preview ? $row->withDraft() : $row)
             ->sortBy(fn (PageText $row): int => $row->page === self::SHARED_PAGE ? 0 : 1);
 
         foreach ($rows as $row) {

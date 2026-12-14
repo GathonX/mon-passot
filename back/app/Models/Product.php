@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasDraft;
 use App\Models\Concerns\HasPosition;
 use App\Support\StoredImage;
 use Database\Factories\ProductFactory;
@@ -20,7 +21,7 @@ use Illuminate\Database\Eloquent\Model;
 class Product extends Model
 {
     /** @use HasFactory<ProductFactory> */
-    use HasFactory, HasPosition;
+    use HasDraft, HasFactory, HasPosition;
 
     /** Le dossier des images envoyées depuis l'admin, sur le disque « public ». */
     public const string DIRECTORY = 'products';
@@ -52,5 +53,21 @@ class Product extends Model
             "art{$number}_title" => $this->title,
             "art{$number}_text" => $this->text,
         ];
+    }
+
+    /**
+     * @return list<string>
+     */
+    public function draftableAttributes(): array
+    {
+        return ['image_path', 'alt', 'title', 'text', 'position'];
+    }
+
+    /**
+     * @return list<string>
+     */
+    protected function fileColumns(): array
+    {
+        return ['image_path'];
     }
 }

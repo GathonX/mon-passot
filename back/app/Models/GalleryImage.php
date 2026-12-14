@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasDraft;
 use App\Models\Concerns\HasPosition;
 use App\Support\StoredImage;
 use Database\Factories\GalleryImageFactory;
@@ -16,7 +17,7 @@ use Illuminate\Database\Eloquent\Model;
 class GalleryImage extends Model
 {
     /** @use HasFactory<GalleryImageFactory> */
-    use HasFactory, HasPosition;
+    use HasDraft, HasFactory, HasPosition;
 
     /** Le dossier des images envoyées depuis l'admin, sur le disque « public ». */
     public const string DIRECTORY = 'gallery';
@@ -24,5 +25,21 @@ class GalleryImage extends Model
     public function imageUrl(): string
     {
         return StoredImage::url($this->image_path, $this->original_image);
+    }
+
+    /**
+     * @return list<string>
+     */
+    public function draftableAttributes(): array
+    {
+        return ['image_path', 'alt', 'position'];
+    }
+
+    /**
+     * @return list<string>
+     */
+    protected function fileColumns(): array
+    {
+        return ['image_path'];
     }
 }

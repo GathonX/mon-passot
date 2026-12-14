@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasDraft;
 use App\Models\Concerns\HasPosition;
 use App\Support\StoredImage;
 use Database\Factories\CircuitFactory;
@@ -27,7 +28,7 @@ use Illuminate\Support\Str;
 class Circuit extends Model
 {
     /** @use HasFactory<CircuitFactory> */
-    use HasFactory, HasPosition;
+    use HasDraft, HasFactory, HasPosition;
 
     /** Le dossier des images envoyées depuis l'admin, sur le disque « public ». */
     public const string DIRECTORY = 'circuits';
@@ -81,5 +82,21 @@ class Circuit extends Model
         }
 
         return $texts;
+    }
+
+    /**
+     * @return list<string>
+     */
+    public function draftableAttributes(): array
+    {
+        return ['icon', 'title', 'subtitle', 'description', 'points', 'slides', 'position'];
+    }
+
+    /**
+     * @return list<string>
+     */
+    protected function fileColumns(): array
+    {
+        return ['slides'];
     }
 }

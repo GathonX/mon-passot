@@ -21,15 +21,35 @@ final class PageLists
      */
     private function __construct(private readonly array $lists) {}
 
-    public static function forPage(string $page): self
+    /**
+     * @param  bool  $preview  aperçu : éléments ajoutés compris, supprimés exclus, brouillons appliqués
+     */
+    public static function forPage(string $page, bool $preview = false): self
     {
+        $list = fn (string $model, bool $shown): Collection => $shown ? self::items($model, $preview) : collect();
+
         return new self([
-            'partners' => $page === 'index' ? collect() : Partner::query()->ordered()->get(),
-            'team' => $page === 'nous' ? TeamMember::query()->ordered()->get() : collect(),
-            'circuits' => $page === 'circuits' ? Circuit::query()->ordered()->get() : collect(),
-            'products' => $page === 'produits' ? Product::query()->ordered()->get() : collect(),
-            'gallery' => $page === 'accueil' ? GalleryImage::query()->ordered()->get() : collect(),
+            'partners' => $list(Partner::class, $page !== 'index'),
+            'team' => $list(TeamMember::class, $page === 'nous'),
+            'circuits' => $list(Circuit::class, $page === 'circuits'),
+            'products' => $list(Product::class, $page === 'produits'),
+            'gallery' => $list(GalleryImage::class, $page === 'accueil'),
         ]);
+    }
+
+    /**
+     * Les éléments d'une liste, dans l'ordre d'affichage.
+     *
+     * @param  class-string<Model>  $model
+     * @return Collection<int, Model>
+     */
+    public static function items(string $model, bool $preview = false): Collection
+    {
+        $items = $model::query()->visible($preview)->ordered()->get();
+
+        return $preview
+            ? $items->map->withDraft()->sortBy([['position', 'asc'], ['id', 'asc']])->values()
+            : $items;
     }
 
     /**

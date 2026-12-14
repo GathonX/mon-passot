@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasDraft;
 use Database\Factories\PageImageFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -16,7 +17,7 @@ use Illuminate\Support\Facades\Storage;
 class PageImage extends Model
 {
     /** @use HasFactory<PageImageFactory> */
-    use HasFactory;
+    use HasDraft, HasFactory;
 
     /** Le dossier des images envoyées depuis l'admin, sur le disque « public ». */
     public const string DIRECTORY = 'page-images';
@@ -25,5 +26,27 @@ class PageImage extends Model
     public function url(): ?string
     {
         return $this->path ? Storage::disk('public')->url($this->path) : null;
+    }
+
+    /**
+     * @return list<string>
+     */
+    public function draftableAttributes(): array
+    {
+        return ['path', 'alt'];
+    }
+
+    /**
+     * @return list<string>
+     */
+    protected function fileColumns(): array
+    {
+        return ['path'];
+    }
+
+    /** Un contenu d'une seule ligne : pas d'ajout ni de suppression, seulement des modifications. */
+    public function isListItem(): bool
+    {
+        return false;
     }
 }

@@ -10,7 +10,7 @@ return [
     'label' => 'Contact',
     'texts' => [
         'contact_label' => [
-            'group' => 'HERO CONTACT',
+            'group' => 'Haut de page',
             'fr' => 'Contactez-nous',
             'en' => 'Contact us',
             'pl' => 'Skontaktuj się z nami',
@@ -122,7 +122,7 @@ return [
             'de' => 'Ihre Nachricht *',
         ],
         'form_btn' => [
-            'group' => 'Anti-robot : champ invisible, laissé vide par les humains',
+            'group' => 'Formulaire : champ anti-robot (invisible)',
             'fr' => 'Envoyer le message',
             'en' => 'Send message',
             'pl' => 'Wyślij wiadomość',
@@ -130,7 +130,7 @@ return [
             'de' => 'Nachricht senden',
         ],
         'form_sending' => [
-            'group' => 'Anti-robot : champ invisible, laissé vide par les humains',
+            'group' => 'Formulaire : champ anti-robot (invisible)',
             'fr' => 'Envoi en cours…',
             'en' => 'Sending…',
             'pl' => 'Wysyłanie…',
@@ -138,7 +138,7 @@ return [
             'de' => 'Wird gesendet…',
         ],
         'form_sent' => [
-            'group' => 'Anti-robot : champ invisible, laissé vide par les humains',
+            'group' => 'Formulaire : champ anti-robot (invisible)',
             'fr' => 'Message envoyé !',
             'en' => 'Message sent!',
             'pl' => 'Wiadomość wysłana!',
@@ -146,7 +146,7 @@ return [
             'de' => 'Nachricht gesendet!',
         ],
         'form_failed' => [
-            'group' => 'Anti-robot : champ invisible, laissé vide par les humains',
+            'group' => 'Formulaire : champ anti-robot (invisible)',
             'fr' => 'Échec de l\'envoi',
             'en' => 'Sending failed',
             'pl' => 'Błąd wysyłania',
@@ -154,7 +154,7 @@ return [
             'de' => 'Senden fehlgeschlagen',
         ],
         'footer_nav2' => [
-            'group' => 'FOOTER',
+            'group' => 'Pied de page',
             'fr' => 'Circuits',
             'en' => 'Tours',
             'pl' => 'Wycieczki',
@@ -162,7 +162,7 @@ return [
             'de' => 'Touren',
         ],
         'footer_nav3' => [
-            'group' => 'FOOTER',
+            'group' => 'Pied de page',
             'fr' => 'Produits',
             'en' => 'Products',
             'pl' => 'Produkty',
@@ -170,7 +170,7 @@ return [
             'de' => 'Produkte',
         ],
         'footer_nav4' => [
-            'group' => 'FOOTER',
+            'group' => 'Pied de page',
             'fr' => 'Histoire',
             'en' => 'History',
             'pl' => 'Historia',
@@ -178,7 +178,7 @@ return [
             'de' => 'Geschichte',
         ],
         'footer_nav5' => [
-            'group' => 'FOOTER',
+            'group' => 'Pied de page',
             'fr' => 'Activités',
             'en' => 'Activities',
             'pl' => 'Atrakcje',
