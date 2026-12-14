@@ -47,3 +47,70 @@ réglage dans `back/.env` : `TRANSLATION_PROVIDER` (`mymemory`, `libretranslate`
 ```bash
 ./deploy.sh "Message du commit"
 ```
+
+Chaque envoi sur `develop` lance sur GitHub les tests, puis, s'ils passent, la mise en ligne sur Hostinger
+(`.github/workflows/deploy.yml`) : mise à jour du code, des dépendances et de la base. Les contenus modifiés
+dans l'admin, les images envoyées et le fichier `.env` du serveur ne sont jamais touchés.
+
+## Mise en ligne sur Hostinger (une seule fois)
+
+Dans la suite, `DOMAINE` est le nom de domaine et `u123456789` l'identifiant SSH du compte Hostinger.
+
+**1. hPanel**
+- Avancé › Configuration PHP : PHP **8.5** pour le domaine.
+- Bases de données › MySQL : créer une base (noter son nom, l'utilisateur et le mot de passe).
+- Avancé › Accès SSH : activer SSH (noter l'adresse IP, le port 65002 et l'identifiant).
+
+**2. Clé SSH pour GitHub Actions** (sur votre ordinateur)
+
+```bash
+ssh-keygen -t ed25519 -f passot-deploy -N "" -C "github-actions-passot"
+```
+
+Ajouter le contenu de `passot-deploy.pub` dans hPanel › Avancé › Accès SSH › Clés SSH.
+
+**3. Installer le site sur le serveur** (connecté en SSH)
+
+```bash
+cd ~/domains/DOMAINE
+git clone -b develop https://github.com/GathonX/mon-passot.git passot
+cd passot/back
+cp .env.example .env
+nano .env                   # valeurs de production : voir plus bas
+PHP=/opt/alt/php85/usr/bin/php
+$PHP "$(command -v composer)" install --no-dev --optimize-autoloader --no-interaction --no-scripts
+$PHP artisan package:discover
+$PHP artisan key:generate
+$PHP artisan migrate --force
+$PHP artisan storage:link
+$PHP artisan admin:create adresse@exemple.com --name="Prénom Nom"
+cd ~/domains/DOMAINE
+mv public_html public_html.ancien          # l'ancien site est gardé de côté
+ln -s passot/back/public public_html
+```
+
+Valeurs à changer dans `back/.env` sur le serveur :
+
+```ini
+APP_ENV=production
+APP_DEBUG=false
+APP_URL=https://DOMAINE
+LOG_LEVEL=error
+
+DB_CONNECTION=mysql
+DB_HOST=localhost
+DB_PORT=3306
+DB_DATABASE=u123456789_passot
+DB_USERNAME=u123456789_passot
+DB_PASSWORD=le-mot-de-passe-de-la-base
+
+MAIL_PASSWORD=le-mot-de-passe-de-la-boite-d-envoi
+MAIL_TO_ADDRESS=l-adresse-qui-recoit-les-messages
+```
+
+**4. GitHub** (dépôt › Settings › Secrets and variables › Actions)
+- Secret `HOSTINGER_SSH_KEY` : le contenu du fichier `passot-deploy` (la clé privée).
+- Variables : `HOSTINGER_HOST` (adresse IP), `HOSTINGER_PORT` (65002), `HOSTINGER_USER` (u123456789),
+  `HOSTINGER_PATH` (`/home/u123456789/domains/DOMAINE/passot`), `SITE_URL` (`https://DOMAINE`).
+
+Ensuite, chaque `./deploy.sh` met le site à jour tout seul (onglet « Actions » du dépôt pour suivre).

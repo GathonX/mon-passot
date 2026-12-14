@@ -1,0 +1,97 @@
+# Chaque envoi sur develop : les tests, puis (s'ils passent) la mise en ligne sur Hostinger.
+#
+# Réglages du dépôt GitHub (Settings › Secrets and variables › Actions) :
+#   Secret    HOSTINGER_SSH_KEY  clé SSH privée dont la clé publique est dans ~/.ssh/authorized_keys du serveur
+#   Variables HOSTINGER_HOST     adresse IP du serveur (hPanel › Avancé › Accès SSH)
+#             HOSTINGER_PORT     port SSH (65002 chez Hostinger)
+#             HOSTINGER_USER     identifiant SSH (u123456789)
+#             HOSTINGER_PATH     dossier du site sur le serveur (ex. /home/u123456789/domains/domaine.com/passot)
+#             HOSTINGER_PHP      facultatif, PHP utilisé (par défaut /opt/alt/php85/usr/bin/php)
+#             SITE_URL           facultatif, adresse du site (https://domaine.com) : vérifiée après la mise en ligne
+# Tant que HOSTINGER_HOST n'est pas renseigné, seuls les tests tournent.
+
+name: Tests et mise en ligne (Hostinger)
+
+on:
+  push:
+    branches: [develop]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: back
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: mbstring, pdo_sqlite, sqlite3
+          coverage: none
+
+      - name: Installer les dépendances
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Préparer l'application
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      - name: Lancer les tests
+        run: php artisan test --compact
+
+  deploy:
+    name: Mise en ligne
+    needs: tests
+    if: vars.HOSTINGER_HOST != ''
+    runs-on: ubuntu-latest
+    env:
+      PHP_BIN: ${{ vars.HOSTINGER_PHP || '/opt/alt/php85/usr/bin/php' }}
+    steps:
+      - name: Préparer la clé SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.HOSTINGER_SSH_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p "${{ vars.HOSTINGER_PORT }}" "${{ vars.HOSTINGER_HOST }}" >> ~/.ssh/known_hosts
+
+      - name: Mettre à jour le site sur le serveur
+        run: |
+          ssh -i ~/.ssh/deploy_key -p "${{ vars.HOSTINGER_PORT }}" "${{ vars.HOSTINGER_USER }}@${{ vars.HOSTINGER_HOST }}" "
+            set -e
+            cd '${{ vars.HOSTINGER_PATH }}'
+            git fetch origin develop
+            git reset --hard origin/develop
+            cd back
+            rm -f bootstrap/cache/packages.php bootstrap/cache/services.php
+            $PHP_BIN \"\$(command -v composer)\" install --no-dev --optimize-autoloader --no-interaction --no-scripts
+            $PHP_BIN artisan package:discover --ansi
+            $PHP_BIN artisan migrate --force
+            $PHP_BIN artisan storage:link
+            $PHP_BIN artisan view:clear
+            $PHP_BIN artisan config:cache
+            $PHP_BIN artisan route:cache
+          "
+
+      - name: Vérifier que le site répond
+        if: vars.SITE_URL != ''
+        run: |
+          for page in / /Accueil.html /Contact.html /admin/; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -L "${{ vars.SITE_URL }}$page")
+            echo "$page : $code"
+            test "$code" = "200"
+          done
+
+      - name: Effacer la clé SSH
+        if: always()
+        run: rm -f ~/.ssh/deploy_key

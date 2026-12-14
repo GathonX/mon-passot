@@ -1,6 +1,6 @@
 #!/bin/bash
 # Envoie les changements sur develop en une seule commande.
-# Le déploiement automatique vers Hostinger (GitHub Actions) sera ajouté à l'étape 6.
+# GitHub Actions lance ensuite les tests puis la mise en ligne sur Hostinger (.github/workflows/deploy.yml).
 set -e
 
 message="${1:-Mise à jour}"

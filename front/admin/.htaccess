@@ -1,0 +1,8 @@
+# Administration : le navigateur revérifie les fichiers à chaque visite (réponse « inchangé » très légère), pour
+# que l'admin utilise toujours la dernière version après une mise en ligne. Le reste du site garde son cache.
+<IfModule mod_expires.c>
+    ExpiresActive Off
+</IfModule>
+<IfModule mod_headers.c>
+    Header set Cache-Control "no-cache"
+</IfModule>
