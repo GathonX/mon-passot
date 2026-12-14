@@ -57,6 +57,14 @@ class PagesTest extends TestCase
         '<img src="Follio/Img/Accueil/Altutide.jpg" alt="Découvrir">' => '<img src="Follio/Img/Accueil/Altutide.jpg" alt="À découvrir">',
     ];
 
+    /** Fin du pied de page d'origine, sous laquelle le lien vers l'administration a été ajouté. */
+    private const FOOTER_END = "        </div>\n    </div>\n</footer>";
+
+    /** Seul ajout au HTML d'origine : un lien discret vers l'administration, tout en bas du pied de page. */
+    private const ADMIN_LINK = "        <div class=\"footer-admin\" style=\"padding-top: 18px; text-align: center; font-family: var(--mono); font-size: 10.5px; letter-spacing: 1px; text-transform: uppercase;\">\n"
+        ."            <a href=\"/admin/\" rel=\"nofollow\" style=\"color: rgba(255,255,255,.3); padding-left: 0;\">Admin</a>\n"
+        ."        </div>\n";
+
     /**
      * @return array<string, array{0: string}>
      */
@@ -78,6 +86,7 @@ class PagesTest extends TestCase
             $original = str_replace($split['html'][0], $split['html'][1], $original);
         }
         $original = strtr($original, self::ORIGINAL_FIXES);
+        $original = str_replace(self::FOOTER_END, "        </div>\n".self::ADMIN_LINK."    </div>\n</footer>", $original);
 
         $rendered = $this->get($this->urlOf($file))->assertOk()->getContent();
 
@@ -131,6 +140,22 @@ class PagesTest extends TestCase
         $dictionary = $this->renderedDictionary($html);
         $this->assertSame('Écrivez-nous', $dictionary['fr']['contact_label']);
         $this->assertSame('Write to us', $dictionary['en']['contact_label']);
+    }
+
+    public function test_every_page_with_a_footer_links_to_the_admin_at_the_very_bottom(): void
+    {
+        foreach (PageController::PAGES as $file) {
+            $html = $this->get($this->urlOf($file))->assertOk()->getContent();
+
+            if (! str_contains($html, '</footer>')) {
+                $this->assertStringNotContainsString('href="/admin/"', $html, $file);
+
+                continue;
+            }
+
+            $this->assertSame(1, substr_count($html, 'href="/admin/"'), $file);
+            $this->assertStringContainsString(self::ADMIN_LINK."    </div>\n</footer>", $html, $file);
+        }
     }
 
     public function test_a_shared_text_changes_on_every_page(): void
