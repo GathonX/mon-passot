@@ -361,5 +361,41 @@ return [
             'it' => 'Ora conosci Passot.',
             'de' => 'Jetzt kennst du Passot.',
         ],
+        'meta_ww1_value' => [
+            'group' => 'Chiffres',
+            'label' => 'Chiffre : meta_ww1',
+            'translatable' => false,
+            'fr' => '1914',
+        ],
+        'meta_verdun_value' => [
+            'group' => 'Chiffres',
+            'label' => 'Chiffre : meta_verdun',
+            'translatable' => false,
+            'fr' => '1916',
+        ],
+        'meta_retire_value' => [
+            'group' => 'Chiffres',
+            'label' => 'Chiffre : meta_retire',
+            'translatable' => false,
+            'fr' => '1935',
+        ],
+        'ww1_year' => [
+            'group' => 'Chiffres',
+            'label' => 'Année : ww1',
+            'translatable' => false,
+            'fr' => '1914',
+        ],
+        'ww2_year' => [
+            'group' => 'Chiffres',
+            'label' => 'Année : ww2',
+            'translatable' => false,
+            'fr' => '1915',
+        ],
+        'ww3_year' => [
+            'group' => 'Chiffres',
+            'label' => 'Année : ww3',
+            'translatable' => false,
+            'fr' => '1916',
+        ],
     ],
 ];

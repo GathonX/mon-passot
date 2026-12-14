@@ -83,7 +83,7 @@
         </div>
 
         <a href="Circuits.html" class="nav-button" data-cursor data-magnetic>
-            <span class="new-tag">NEW</span> ACTIVITÉS & VISITES
+            <span class="new-tag">{!! $t('nav_button_tag') !!}</span> {!! $t('nav_button') !!}
         </a>
         <button class="menu-toggle" id="menuToggle">☰</button>
     </nav>
@@ -107,17 +107,17 @@
         <div class="hero-history-meta">
             <div class="hero-history-meta-item">
                 <i class="fas fa-flag" aria-hidden="true"></i>
-                <b>1914</b>
+                <b>{{ $t('meta_ww1_value') }}</b>
                 <span data-i18n="meta_ww1">{!! $t('meta_ww1') !!}</span>
             </div>
             <div class="hero-history-meta-item">
                 <i class="fas fa-shield-alt" aria-hidden="true"></i>
-                <b>1916</b>
+                <b>{{ $t('meta_verdun_value') }}</b>
                 <span data-i18n="meta_verdun">{!! $t('meta_verdun') !!}</span>
             </div>
             <div class="hero-history-meta-item">
                 <i class="fas fa-house" aria-hidden="true"></i>
-                <b>1935</b>
+                <b>{{ $t('meta_retire_value') }}</b>
                 <span data-i18n="meta_retire">{!! $t('meta_retire') !!}</span>
             </div>
         </div>
@@ -171,17 +171,17 @@
 
         <div class="ww-timeline">
             <div class="ww-timeline-item reveal reveal-delay-1" data-cursor>
-                <div class="ww-year-badge">1914</div>
+                <div class="ww-year-badge">{{ $t('ww1_year') }}</div>
                 <h3 data-i18n="ww1_title">{!! $t('ww1_title') !!}</h3>
                 <p data-i18n="ww1_text">{!! $t('ww1_text') !!}</p>
             </div>
             <div class="ww-timeline-item reveal reveal-delay-2" data-cursor>
-                <div class="ww-year-badge">1915</div>
+                <div class="ww-year-badge">{{ $t('ww2_year') }}</div>
                 <h3 data-i18n="ww2_title">{!! $t('ww2_title') !!}</h3>
                 <p data-i18n="ww2_text">{!! $t('ww2_text') !!}</p>
             </div>
             <div class="ww-timeline-item reveal reveal-delay-3" data-cursor>
-                <div class="ww-year-badge">1916</div>
+                <div class="ww-year-badge">{{ $t('ww3_year') }}</div>
                 <h3 data-i18n="ww3_title">{!! $t('ww3_title') !!}</h3>
                 <p data-i18n="ww3_text">{!! $t('ww3_text') !!}</p>
             </div>
@@ -259,8 +259,8 @@
                     {!! $t('footer_desc') !!}
                 </p>
                 <div class="footer-social">
-                    <a href="https://web.facebook.com/profile.php?id=100090406984299" target="_blank" data-cursor aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                    <a href="https://www.instagram.com/montpassot12/" target="_blank" data-cursor aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="{{ $site->facebook_url }}" target="_blank" data-cursor aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="{{ $site->instagram_url }}" target="_blank" data-cursor aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                 </div>
             </div>
             <div>
@@ -285,8 +285,8 @@
             <div>
                 <h4 data-i18n="footer_contact">{!! $t('footer_contact') !!}</h4>
                 <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i> <span data-i18n="footer_contact_loc">{!! $t('footer_contact_loc') !!}</span></div>
-                <div class="footer-contact-item"><i class="fas fa-phone"></i> <a href="tel:+261 32 03 316 563">+261 32 03 316 56</a></div>
-                <div class="footer-contact-item"><i class="fas fa-envelope"></i> <a href="mailto:montpassot@gmail.com">montpassot@gmail.com</a></div>
+                <div class="footer-contact-item"><i class="fas fa-phone"></i> <a href="tel:{{ $site->phone }}">{{ $site->phone }}</a></div>
+                <div class="footer-contact-item"><i class="fas fa-envelope"></i> <a href="mailto:{{ $site->email }}">{{ $site->email }}</a></div>
             </div>
         </div>
         <div class="footer-logos">
@@ -298,7 +298,7 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <span>© 2023 Mont Passot — Nosy Be, Madagascar Fait Avec Afy Center</span>
+            <span>{!! $t('footer_copyright') !!}</span>
             <span data-i18n="footer_bottom">{!! $t('footer_bottom') !!}</span>
         </div>
     </div>

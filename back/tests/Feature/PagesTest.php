@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Http\Controllers\PageController;
 use App\Models\PageText;
+use App\Models\Setting;
 use App\Support\PageTexts;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -46,6 +47,16 @@ class PagesTest extends TestCase
     ];
 
     /**
+     * Erreurs du site d'origine corrigées par les coordonnées communes (table settings) :
+     * contact@montpassot.mg n'existe pas (le domaine n'a pas de serveur mail) et le lien
+     * téléphone du pied de page de Capitaine avait un chiffre en trop.
+     */
+    private const ORIGINAL_FIXES = [
+        'mailto:contact@montpassot.mg' => 'mailto:montpassot@gmail.com',
+        'tel:+261 32 03 316 563' => 'tel:+261 32 03 316 56',
+    ];
+
+    /**
      * @return array<string, array{0: string}>
      */
     public static function pages(): array
@@ -65,10 +76,14 @@ class PagesTest extends TestCase
         foreach (self::SPLIT_KEYS[$file] ?? [] as $split) {
             $original = str_replace($split['html'][0], $split['html'][1], $original);
         }
+        $original = strtr($original, self::ORIGINAL_FIXES);
 
         $rendered = $this->get($this->urlOf($file))->assertOk()->getContent();
 
-        $this->assertSame($this->withoutOriginalDictionary($original), $this->withoutRenderedDictionary($rendered));
+        $this->assertSame(
+            $this->withSameEntities($this->withoutOriginalDictionary($original)),
+            $this->withSameEntities($this->withoutRenderedDictionary($rendered)),
+        );
     }
 
     #[DataProvider('pages')]
@@ -143,6 +158,74 @@ class PagesTest extends TestCase
         $this->get('/Contact.html')->assertSee('data-i18n="form_title">Envoyez-nous un message<', false);
     }
 
+    public function test_contact_details_changed_in_the_database_appear_on_every_page(): void
+    {
+        Setting::current()->update([
+            'phone' => '+261 34 00 000 00',
+            'email' => 'accueil@exemple.mg',
+            'facebook_url' => 'https://www.facebook.com/exemple',
+            'instagram_url' => 'https://www.instagram.com/exemple/',
+        ]);
+
+        foreach (PageController::PAGES as $file) {
+            if ($file === 'index') {
+                continue;
+            }
+
+            $html = $this->get($this->urlOf($file))->assertOk()->getContent();
+
+            $this->assertStringContainsString('href="tel:+261 34 00 000 00"', $html, $file);
+            $this->assertStringContainsString('>+261 34 00 000 00<', $html, $file);
+            $this->assertStringContainsString('href="mailto:accueil@exemple.mg"', $html, $file);
+            $this->assertStringContainsString('>accueil@exemple.mg<', $html, $file);
+            if ($file !== 'Accueil') {
+                $this->assertStringContainsString('href="https://www.facebook.com/exemple"', $html, $file);
+                $this->assertStringContainsString('href="https://www.instagram.com/exemple/"', $html, $file);
+            }
+
+            foreach (['316 56', 'montpassot@gmail.com', 'montpassot.mg', '100090406984299', 'montpassot12'] as $old) {
+                $this->assertStringNotContainsString($old, $html, "{$file} : {$old}");
+            }
+        }
+    }
+
+    public function test_a_text_can_quote_the_site_email(): void
+    {
+        Setting::current()->update(['email' => 'accueil@exemple.mg']);
+
+        $dictionary = $this->renderedDictionary($this->get('/Contact.html')->getContent());
+
+        $this->assertSame('L\'envoi a échoué. Réessayez ou écrivez-nous à accueil@exemple.mg.', $dictionary['fr']['msg_server']);
+        $this->assertStringEndsWith('schreiben Sie uns an accueil@exemple.mg.', $dictionary['de']['msg_server']);
+    }
+
+    public function test_numbers_and_untranslated_texts_change_in_the_page_but_stay_out_of_the_translations(): void
+    {
+        PageText::query()->where(['page' => 'accueil', 'key' => 'numbers_altitude_count'])->update(['value' => '330']);
+        PageText::query()->where(['page' => 'nous', 'key' => 'stat_team_value'])->update(['value' => '12']);
+        PageText::query()->where(['page' => PageTexts::SHARED_PAGE, 'key' => 'footer_copyright'])->update(['value' => '© 2026 Mont Passot']);
+
+        $accueil = $this->get('/Accueil.html')->assertOk()->getContent();
+        $this->assertStringContainsString('<div class="number" data-count="330" data-suffix=" m">0</div>', $accueil);
+        $this->assertStringContainsString('<span>© 2026 Mont Passot</span>', $accueil);
+        $this->get('/Nous.html')->assertSee('<b>12</b>', false);
+
+        foreach ($this->renderedDictionary($accueil) as $lang => $texts) {
+            foreach (['numbers_altitude_count', 'numbers_altitude_suffix', 'video_url', 'footer_copyright', 'nav_button'] as $key) {
+                $this->assertArrayNotHasKey($key, $texts, "{$lang}.{$key}");
+            }
+        }
+    }
+
+    public function test_values_written_in_attributes_are_escaped(): void
+    {
+        PageText::query()->where(['page' => 'accueil', 'key' => 'video_url'])
+            ->update(['value' => 'https://www.youtube.com/embed/abc?rel=0&x="><script>']);
+
+        $this->get('/Accueil.html')
+            ->assertSee('src="https://www.youtube.com/embed/abc?rel=0&amp;x=&quot;&gt;&lt;script&gt;"', false);
+    }
+
     public function test_the_home_page_is_the_index_page(): void
     {
         $this->assertSame($this->get('/index.html')->getContent(), $this->get('/')->assertOk()->getContent());
@@ -202,6 +285,15 @@ class PagesTest extends TestCase
         $this->assertSame(1, preg_match('/const translations = ([^\r\n]*);(?=\r?$)/m', $html, $match));
 
         return json_decode($match[1], true);
+    }
+
+    /**
+     * Les valeurs écrites dans les attributs passent par {{ }}, qui encode « & » et « ' » :
+     * même rendu dans le navigateur (adresse de la vidéo : ?rel=0&amp;modestbranding=1).
+     */
+    private function withSameEntities(string $html): string
+    {
+        return str_replace(['&amp;', '&#039;'], ['&', "'"], $html);
     }
 
     /** Guillemets simples ou doubles dans les attributs (class='x' / class="x") : même rendu. */

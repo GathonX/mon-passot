@@ -83,7 +83,7 @@
         </div>
 
         <a href="Circuits.html" class="nav-button" data-cursor data-magnetic>
-            <span class="new-tag">NEW</span> ACTIVITÉS & VISITES
+            <span class="new-tag">{!! $t('nav_button_tag') !!}</span> {!! $t('nav_button') !!}
         </a>
         <button class="menu-toggle" id="menuToggle">☰</button>
     </nav>
@@ -123,7 +123,7 @@
                     <div class="contact-info-icon"><i class="fas fa-phone"></i></div>
                     <div class="contact-info-text">
                         <b data-i18n="contact_info_phone_label">{!! $t('contact_info_phone_label') !!}</b>
-                        <a href="tel:+261 32 03 316 56">+261 32 03 316 56</a>
+                        <a href="tel:{{ $site->phone }}">{{ $site->phone }}</a>
                     </div>
                 </div>
 
@@ -131,7 +131,7 @@
                     <div class="contact-info-icon"><i class="fas fa-envelope"></i></div>
                     <div class="contact-info-text">
                         <b data-i18n="contact_info_mail_label">{!! $t('contact_info_mail_label') !!}</b>
-                        <a href="mailto:montpassot@gmail.com">montpassot@gmail.com</a>
+                        <a href="mailto:{{ $site->email }}">{{ $site->email }}</a>
                     </div>
                 </div>
 
@@ -144,9 +144,9 @@
                 </div>
 
                 <div class="contact-socials">
-                    <a href="https://web.facebook.com/profile.php?id=100090406984299" target="_blank" data-cursor aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                    <a href="https://www.instagram.com/montpassot12/" target="_blank" data-cursor aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="mailto:contact@montpassot.mg" data-cursor aria-label="Email"><i class="fas fa-envelope"></i></a>
+                    <a href="{{ $site->facebook_url }}" target="_blank" data-cursor aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="{{ $site->instagram_url }}" target="_blank" data-cursor aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="mailto:{{ $site->email }}" data-cursor aria-label="Email"><i class="fas fa-envelope"></i></a>
                 </div>
             </div>
 
@@ -229,8 +229,8 @@
                     {!! $t('footer_desc') !!}
                 </p>
                 <div class="footer-social">
-                    <a href="https://web.facebook.com/profile.php?id=100090406984299" target="_blank" data-cursor aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                    <a href="https://www.instagram.com/montpassot12/" target="_blank" data-cursor aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="{{ $site->facebook_url }}" target="_blank" data-cursor aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="{{ $site->instagram_url }}" target="_blank" data-cursor aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                 </div>
             </div>
             <div>
@@ -246,8 +246,8 @@
             <div>
                 <h4 data-i18n="footer_contact">{!! $t('footer_contact') !!}</h4>
                 <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i> <span data-i18n="footer_contact_loc">{!! $t('footer_contact_loc') !!}</span></div>
-                <div class="footer-contact-item"><i class="fas fa-phone"></i> <a href="tel:+261 32 03 316 56">+261 32 03 316 56</a></div>
-                <div class="footer-contact-item"><i class="fas fa-envelope"></i> <a href="mailto:montpassot@gmail.com">montpassot@gmail.com</a></div>
+                <div class="footer-contact-item"><i class="fas fa-phone"></i> <a href="tel:{{ $site->phone }}">{{ $site->phone }}</a></div>
+                <div class="footer-contact-item"><i class="fas fa-envelope"></i> <a href="mailto:{{ $site->email }}">{{ $site->email }}</a></div>
             </div>
         </div>
         <div class="footer-logos">
@@ -259,8 +259,8 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <span>© 2023 Mont Passot — Nosy Be, Madagascar Fait Avec Afy Center</span>
-            <span>Madagascar • Indian Ocean</span>
+            <span>{!! $t('footer_copyright') !!}</span>
+            <span>{!! $t('footer_tagline') !!}</span>
         </div>
     </div>
 </footer>

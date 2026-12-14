@@ -83,7 +83,7 @@
         </div>
 
         <a href="Circuits.html" class="nav-button" data-cursor data-magnetic>
-            <span class="new-tag">NEW</span> ACTIVITÉS & VISITES
+            <span class="new-tag">{!! $t('nav_button_tag') !!}</span> {!! $t('nav_button') !!}
         </a>
         <button class="menu-toggle" id="menuToggle">☰</button>
     </nav>
@@ -111,19 +111,19 @@
         <p data-i18n="about_sub">{!! $t('about_sub') !!}</p>
         <div class="hero-about-stats">
             <div class="hero-about-stat">
-                <b>329 m</b>
+                <b>{{ $t('stat_altitude_value') }}</b>
                 <span data-i18n="stat_altitude">{!! $t('stat_altitude') !!}</span>
             </div>
             <div class="hero-about-stat">
-                <b>10</b>
+                <b>{{ $t('stat_team_value') }}</b>
                 <span data-i18n="stat_team">{!! $t('stat_team') !!}</span>
             </div>
             <div class="hero-about-stat">
-                <b>8</b>
+                <b>{{ $t('stat_lakes_value') }}</b>
                 <span data-i18n="stat_lakes">{!! $t('stat_lakes') !!}</span>
             </div>
             <div class="hero-about-stat">
-                <b>360°</b>
+                <b>{{ $t('stat_panorama_value') }}</b>
                 <span data-i18n="stat_panorama">{!! $t('stat_panorama') !!}</span>
             </div>
         </div>
@@ -406,7 +406,7 @@
         <div class="section-label" data-i18n="cta_label">{!! $t('cta_label') !!}</div>
         <h2><span data-i18n="cta_title1">{!! $t('cta_title1') !!}</span> <span class="italic" data-i18n="cta_title2">{!! $t('cta_title2') !!}</span></h2>
         <p data-i18n="cta_text">{!! $t('cta_text') !!}</p>
-        <a href="mailto:contact@montpassot.mg" class="btn btn-primary" data-cursor data-magnetic>
+        <a href="mailto:{{ $site->email }}" class="btn btn-primary" data-cursor data-magnetic>
             <span data-i18n="cta_btn">{!! $t('cta_btn') !!}</span> <span class="arrow">→</span>
         </a>
     </div>
@@ -426,8 +426,8 @@
                     {!! $t('footer_desc') !!}
                 </p>
                 <div class="footer-social">
-                    <a href="https://web.facebook.com/profile.php?id=100090406984299" target="_blank" data-cursor aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                    <a href="https://www.instagram.com/montpassot12/" target="_blank" data-cursor aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="{{ $site->facebook_url }}" target="_blank" data-cursor aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="{{ $site->instagram_url }}" target="_blank" data-cursor aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                 </div>
             </div>
             <div>
@@ -452,8 +452,8 @@
             <div>
                 <h4 data-i18n="footer_contact">{!! $t('footer_contact') !!}</h4>
                 <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i> <span data-i18n="footer_contact_loc">{!! $t('footer_contact_loc') !!}</span></div>
-                <div class="footer-contact-item"><i class="fas fa-phone"></i> <a href="tel:+261 32 03 316 56">+261 32 03 316 56</a></div>
-                <div class="footer-contact-item"><i class="fas fa-envelope"></i> <a href="mailto:montpassot@gmail.com">montpassot@gmail.com</a></div>
+                <div class="footer-contact-item"><i class="fas fa-phone"></i> <a href="tel:{{ $site->phone }}">{{ $site->phone }}</a></div>
+                <div class="footer-contact-item"><i class="fas fa-envelope"></i> <a href="mailto:{{ $site->email }}">{{ $site->email }}</a></div>
             </div>
         </div>
         <div class="footer-logos">
@@ -465,8 +465,8 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <span>© 2023 Mont Passot — Nosy Be, Madagascar Fait Avec Afy Center</span>
-            <span>Madagascar • Indian Ocean</span>
+            <span>{!! $t('footer_copyright') !!}</span>
+            <span>{!! $t('footer_tagline') !!}</span>
         </div>
     </div>
 </footer>

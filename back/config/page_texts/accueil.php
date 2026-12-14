@@ -1105,5 +1105,53 @@ return [
             'it' => 'Scoperta dei laghi vulcanici',
             'de' => 'Entdeckung der Vulkansseen',
         ],
+        'numbers_altitude_count' => [
+            'group' => 'Chiffres',
+            'label' => 'Compteur : numbers_altitude (nombre)',
+            'translatable' => false,
+            'fr' => '329',
+        ],
+        'numbers_altitude_suffix' => [
+            'group' => 'Chiffres',
+            'label' => 'Compteur : numbers_altitude (après le nombre)',
+            'translatable' => false,
+            'fr' => ' m',
+        ],
+        'numbers_panorama_count' => [
+            'group' => 'Chiffres',
+            'label' => 'Compteur : numbers_panorama (nombre)',
+            'translatable' => false,
+            'fr' => '360',
+        ],
+        'numbers_panorama_suffix' => [
+            'group' => 'Chiffres',
+            'label' => 'Compteur : numbers_panorama (après le nombre)',
+            'translatable' => false,
+            'fr' => '°',
+        ],
+        'numbers_lakes_count' => [
+            'group' => 'Chiffres',
+            'label' => 'Compteur : numbers_lakes (nombre)',
+            'translatable' => false,
+            'fr' => '3',
+        ],
+        'numbers_sunset_count' => [
+            'group' => 'Chiffres',
+            'label' => 'Compteur : numbers_sunset (nombre)',
+            'translatable' => false,
+            'fr' => '1',
+        ],
+        'numbers_sunset_suffix' => [
+            'group' => 'Chiffres',
+            'label' => 'Compteur : numbers_sunset (après le nombre)',
+            'translatable' => false,
+            'fr' => '/j',
+        ],
+        'video_url' => [
+            'group' => 'Vidéo',
+            'label' => 'Vidéo YouTube (adresse « embed »)',
+            'translatable' => false,
+            'fr' => 'https://www.youtube.com/embed/dQw4w9WgXcQ?rel=0&modestbranding=1',
+        ],
     ],
 ];

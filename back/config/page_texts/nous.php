@@ -361,5 +361,29 @@ return [
             'it' => 'Capitano Passot',
             'de' => 'Hauptmann Passot',
         ],
+        'stat_altitude_value' => [
+            'group' => 'Chiffres',
+            'label' => 'Chiffre : stat_altitude',
+            'translatable' => false,
+            'fr' => '329 m',
+        ],
+        'stat_team_value' => [
+            'group' => 'Chiffres',
+            'label' => 'Chiffre : stat_team',
+            'translatable' => false,
+            'fr' => '10',
+        ],
+        'stat_lakes_value' => [
+            'group' => 'Chiffres',
+            'label' => 'Chiffre : stat_lakes',
+            'translatable' => false,
+            'fr' => '8',
+        ],
+        'stat_panorama_value' => [
+            'group' => 'Chiffres',
+            'label' => 'Chiffre : stat_panorama',
+            'translatable' => false,
+            'fr' => '360°',
+        ],
     ],
 ];

@@ -105,5 +105,29 @@ return [
             'it' => 'I nostri partner',
             'de' => 'Unsere Partner',
         ],
+        'nav_button_tag' => [
+            'group' => 'Menu',
+            'label' => 'Bouton du menu : étiquette',
+            'translatable' => false,
+            'fr' => 'NEW',
+        ],
+        'nav_button' => [
+            'group' => 'Menu',
+            'label' => 'Bouton du menu : texte',
+            'translatable' => false,
+            'fr' => 'ACTIVITÉS & VISITES',
+        ],
+        'footer_copyright' => [
+            'group' => 'Pied de page',
+            'label' => 'Mention du bas de page',
+            'translatable' => false,
+            'fr' => '© 2023 Mont Passot — Nosy Be, Madagascar Fait Avec Afy Center',
+        ],
+        'footer_tagline' => [
+            'group' => 'Pied de page',
+            'label' => 'Mention du bas de page (à droite)',
+            'translatable' => false,
+            'fr' => 'Madagascar • Indian Ocean',
+        ],
     ],
 ];

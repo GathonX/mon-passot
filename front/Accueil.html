@@ -84,7 +84,7 @@
         </div>
         
         <a href="Circuits.html" class="nav-button" data-cursor data-magnetic>
-            <span class="new-tag">NEW</span> ACTIVITÉS & VISITES
+            <span class="new-tag">{!! $t('nav_button_tag') !!}</span> {!! $t('nav_button') !!}
         </a>
         <button class="menu-toggle" id="menuToggle">☰</button>
     </nav>
@@ -166,7 +166,7 @@
         </div>
         <div class="video-wrapper reveal">
             <iframe 
-                src="https://www.youtube.com/embed/dQw4w9WgXcQ?rel=0&modestbranding=1" 
+                src="{{ $t('video_url') }}" 
                 title="Mont Passot — Nosy Be"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowfullscreen>
@@ -494,19 +494,19 @@
 <section class="numbers" id="numbers">
     <div class="container numbers-grid">
         <div class="number-item reveal">
-            <div class="number" data-count="329" data-suffix=" m">0</div>
+            <div class="number" data-count="{{ $t('numbers_altitude_count') }}" data-suffix="{{ $t('numbers_altitude_suffix') }}">0</div>
             <p data-i18n="numbers_altitude">{!! $t('numbers_altitude') !!}</p>
         </div>
         <div class="number-item reveal reveal-delay-1">
-            <div class="number" data-count="360" data-suffix="°">0</div>
+            <div class="number" data-count="{{ $t('numbers_panorama_count') }}" data-suffix="{{ $t('numbers_panorama_suffix') }}">0</div>
             <p data-i18n="numbers_panorama">{!! $t('numbers_panorama') !!}</p>
         </div>
         <div class="number-item reveal reveal-delay-2">
-            <div class="number" data-count="3">0</div>
+            <div class="number" data-count="{{ $t('numbers_lakes_count') }}">0</div>
             <p data-i18n="numbers_lakes">{!! $t('numbers_lakes') !!}</p>
         </div>
         <div class="number-item reveal reveal-delay-3">
-            <div class="number" data-count="1" data-suffix="/j">0</div>
+            <div class="number" data-count="{{ $t('numbers_sunset_count') }}" data-suffix="{{ $t('numbers_sunset_suffix') }}">0</div>
             <p data-i18n="numbers_sunset">{!! $t('numbers_sunset') !!}</p>
         </div>
     </div>
@@ -536,7 +536,7 @@
         <div class="section-label" data-i18n="cta_label">{!! $t('cta_label') !!}</div>
         <h2 data-i18n="cta_title">{!! $t('cta_title') !!}</h2>
         <p data-i18n="cta_text">{!! $t('cta_text') !!}</p>
-        <a href="mailto:contact@montpassot.mg" class="btn btn-primary" data-cursor data-magnetic>
+        <a href="mailto:{{ $site->email }}" class="btn btn-primary" data-cursor data-magnetic>
             <span data-i18n="cta_btn">{!! $t('cta_btn') !!}</span> <span class="arrow">→</span>
         </a>
     </div>
@@ -577,8 +577,8 @@
             <div>
                 <h4 data-i18n="footer_contact">{!! $t('footer_contact') !!}</h4>
                 <ul>
-                    <li><a href="tel:+261 32 03 316 56" data-cursor>+261 32 03 316 56</a></li>
-                    <li><a href="mailto:montpassot@gmail.com" data-cursor>montpassot@gmail.com</a></li>
+                    <li><a href="tel:{{ $site->phone }}" data-cursor>{{ $site->phone }}</a></li>
+                    <li><a href="mailto:{{ $site->email }}" data-cursor>{{ $site->email }}</a></li>
                     <li><a href="#" data-cursor data-i18n="footer_contact_loc">{!! $t('footer_contact_loc') !!}</a></li>
                 </ul>
             </div>
@@ -592,8 +592,8 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <span>© 2023 Mont Passot — Nosy Be, Madagascar Fait Avec Afy Center</span>
-            <span>Madagascar • Indian Ocean</span>
+            <span>{!! $t('footer_copyright') !!}</span>
+            <span>{!! $t('footer_tagline') !!}</span>
         </div>
     </div>
 </footer>

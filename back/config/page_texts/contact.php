@@ -259,11 +259,12 @@ return [
         ],
         'msg_server' => [
             'group' => 'Messages du formulaire',
-            'fr' => 'L\'envoi a échoué. Réessayez ou écrivez-nous à montpassot@gmail.com.',
-            'en' => 'Sending failed. Please try again or write to us at montpassot@gmail.com.',
-            'pl' => 'Wysyłanie nie powiodło się. Spróbuj ponownie lub napisz do nas: montpassot@gmail.com.',
-            'it' => 'Invio non riuscito. Riprova o scrivici a montpassot@gmail.com.',
-            'de' => 'Senden fehlgeschlagen. Versuchen Sie es erneut oder schreiben Sie uns an montpassot@gmail.com.',
+            'label' => 'Message d\'erreur d\'envoi ({email} = l\'e-mail des coordonnées)',
+            'fr' => 'L\'envoi a échoué. Réessayez ou écrivez-nous à {email}.',
+            'en' => 'Sending failed. Please try again or write to us at {email}.',
+            'pl' => 'Wysyłanie nie powiodło się. Spróbuj ponownie lub napisz do nas: {email}.',
+            'it' => 'Invio non riuscito. Riprova o scrivici a {email}.',
+            'de' => 'Senden fehlgeschlagen. Versuchen Sie es erneut oder schreiben Sie uns an {email}.',
         ],
     ],
 ];

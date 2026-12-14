@@ -15,6 +15,13 @@ use Illuminate\Support\Facades\DB;
  *  - @json($translations) : le dictionnaire des 5 langues, utilisé par le menu des langues de la page.
  *
  * Valeurs de la base (table page_texts), sinon texte d'origine (config/page_texts/).
+ *
+ * Certains textes ne sont pas traduits sur le site d'origine (chiffres, années, adresse de la vidéo,
+ * mentions du bas de page) : 'translatable' => false dans leur définition. Ils n'ont qu'une valeur,
+ * en français, et restent hors du dictionnaire pour que le menu des langues ne les touche pas.
+ *
+ * Un texte peut citer les coordonnées du site avec un repère : {email} est remplacé par l'e-mail
+ * des coordonnées (table settings), pour rester juste quand l'admin les modifie.
  */
 final class PageTexts
 {
@@ -26,17 +33,31 @@ final class PageTexts
 
     /**
      * @param  array<string, array<string, string|null>>  $texts  clé => [langue => texte]
+     * @param  array<string, true>  $untranslatable  les clés des textes non traduits
+     * @param  array<string, string>  $placeholders  repère => valeur
      */
-    private function __construct(private readonly array $texts) {}
+    private function __construct(
+        private readonly array $texts,
+        private readonly array $untranslatable,
+        private readonly array $placeholders,
+    ) {}
 
-    public static function forPage(string $page): self
+    /**
+     * @param  array<string, string>  $placeholders  repère => valeur, par exemple ['{email}' => 'montpassot@gmail.com']
+     */
+    public static function forPage(string $page, array $placeholders = []): self
     {
         $pages = [self::SHARED_PAGE, $page];
         $texts = [];
+        $untranslatable = [];
 
         foreach ($pages as $source) {
             foreach (self::defaults($source) as $key => $default) {
                 $texts[$key] = array_intersect_key($default, array_flip(self::LANGUAGES));
+
+                if (! self::isTranslatable($default)) {
+                    $untranslatable[$key] = true;
+                }
             }
         }
 
@@ -51,13 +72,13 @@ final class PageTexts
             }
         }
 
-        return new self($texts);
+        return new self($texts, $untranslatable, $placeholders);
     }
 
     /** Le texte français d'une clé, tel qu'il est écrit dans le HTML de la page. */
     public function html(string $key): string
     {
-        return (string) ($this->texts[$key]['fr'] ?? '');
+        return strtr((string) ($this->texts[$key]['fr'] ?? ''), $this->placeholders);
     }
 
     /**
@@ -71,11 +92,15 @@ final class PageTexts
         $dictionary = array_fill_keys(self::LANGUAGES, []);
 
         foreach ($this->texts as $key => $values) {
+            if (isset($this->untranslatable[$key])) {
+                continue;
+            }
+
             foreach (self::LANGUAGES as $lang) {
                 $value = $values[$lang] ?? null;
 
                 if ($value !== null && $value !== '') {
-                    $dictionary[$lang][$key] = $value;
+                    $dictionary[$lang][$key] = strtr($value, $this->placeholders);
                 }
             }
         }
@@ -86,11 +111,21 @@ final class PageTexts
     /**
      * Les textes d'origine d'une page (config/page_texts/{page}.php).
      *
-     * @return array<string, array{group: string, fr: string|null, en: string|null, pl: string|null, it: string|null, de: string|null}>
+     * @return array<string, array{group: string, label?: string, translatable?: bool, fr: string|null, en?: string|null, pl?: string|null, it?: string|null, de?: string|null}>
      */
     public static function defaults(string $page): array
     {
         return config("page_texts.{$page}.texts", []);
+    }
+
+    /**
+     * Un texte est traduit dans les 5 langues, sauf si sa définition dit 'translatable' => false.
+     *
+     * @param  array{translatable?: bool}  $definition
+     */
+    public static function isTranslatable(array $definition): bool
+    {
+        return $definition['translatable'] ?? true;
     }
 
     /**

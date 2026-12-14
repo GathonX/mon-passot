@@ -665,5 +665,17 @@ return [
             'it' => 'Esperienze',
             'de' => 'Erlebnisse',
         ],
+        'prod_hero_badge_value' => [
+            'group' => 'Chiffres',
+            'label' => 'Chiffre : prod_hero_badge',
+            'translatable' => false,
+            'fr' => '329 m',
+        ],
+        'spot_badge_value' => [
+            'group' => 'Chiffres',
+            'label' => 'Chiffre : spot_badge',
+            'translatable' => false,
+            'fr' => '32',
+        ],
     ],
 ];
