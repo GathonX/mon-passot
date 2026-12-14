@@ -155,7 +155,7 @@
                 <h3 data-i18n="form_title">Envoyez-nous un message</h3>
                 <p data-i18n="form_sub">Tous les champs marqués d'un * sont obligatoires.</p>
                 
-                <form action="send_email.php" method="POST" id="contactForm" class="js-ajax-form" data-form-type="contact" novalidate>
+                <form action="/api/contact" method="POST" id="contactForm" class="js-ajax-form" data-form-type="contact" novalidate>
                     <div class="form-group">
                         <label for="name" data-i18n="form_name">Nom complet *</label>
                         <input type="text" id="name" name="name" class="form-control" placeholder="Votre nom" autocomplete="name" minlength="2" maxlength="100" required aria-describedby="name-error">
@@ -566,12 +566,10 @@ const revealObserver = new IntersectionObserver((entries) => {
 document.querySelectorAll('.reveal, .slide-left, .slide-right').forEach(el => revealObserver.observe(el));
 
 /* =========================================================
-   FORMULAIRES : validation + envoi réel (send_email.php)
+   FORMULAIRES : validation + envoi réel (API Laravel)
    Tout <form class="js-ajax-form" data-form-type="..."> est géré ici.
 ========================================================= */
 (function () {
-    // send_email.php est à la racine du site, à côté du dossier frontend/
-    const SEND_URL = location.pathname.indexOf('/frontend/') !== -1 ? '../send_email.php' : 'send_email.php';
     const TIMEOUT_MS = 20000;
     const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -639,6 +637,7 @@ document.querySelectorAll('.reveal, .slide-left, .slide-right').forEach(el => re
     }
 
     document.querySelectorAll('form.js-ajax-form').forEach(form => {
+        const sendUrl = form.getAttribute('action'); // ex. /api/contact
         const btn = form.querySelector('[type="submit"]');
         const fields = Array.from(form.querySelectorAll('.form-control'));
         let resetTimer = null;
@@ -692,7 +691,7 @@ document.querySelectorAll('.reveal, .slide-left, .slide-right').forEach(el => re
             let ok = false, key = 'msg_server', serverErrors = null;
 
             try {
-                const res = await fetch(SEND_URL, {
+                const res = await fetch(sendUrl, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                     body: JSON.stringify(payload),
@@ -705,7 +704,7 @@ document.querySelectorAll('.reveal, .slide-left, .slide-right').forEach(el => re
                 else if (data && data.code === 'validation') { key = 'msg_fix'; serverErrors = data.errors || {}; }
                 else if (data && data.code === 'rate_limited') { key = 'msg_rate'; }
 
-                if (!data) console.warn('[Formulaire] Réponse invalide (HTTP ' + res.status + ') : send_email.php est-il bien en ligne à ' + SEND_URL + ' ?');
+                if (!data) console.warn('[Formulaire] Réponse invalide (HTTP ' + res.status + ') : l\'API est-elle bien en ligne à ' + sendUrl + ' ?');
                 if (data && data.debug) console.warn('[Formulaire] Détail :', data.debug);
             } catch (err) {
                 key = err.name === 'AbortError' ? 'msg_timeout' : 'msg_network';
