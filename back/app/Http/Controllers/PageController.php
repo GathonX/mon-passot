@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Partner;
 use App\Models\Setting;
+use App\Models\TeamMember;
 use App\Support\PageImages;
 use App\Support\PageTexts;
 use Illuminate\Contracts\View\View;
@@ -39,7 +41,8 @@ class PageController extends Controller
     /**
      * La page avec ses textes : $t('clé') pour le HTML, $translations pour son menu des langues ;
      * ses images : $img('clé') et $alt('clé'), $imageStyles pour les fonds définis dans sa feuille de style ;
-     * et $site pour les coordonnées (téléphone, e-mail, réseaux sociaux).
+     * $site pour les coordonnées (téléphone, e-mail, réseaux sociaux) ; et les listes : $partners (pied de page),
+     * $team (page « Nous »).
      * Les textes d'une page sont rangés sous le nom de son fichier en minuscules (config/page_texts/accueil.php...).
      */
     private function render(string $file): View
@@ -56,6 +59,8 @@ class PageController extends Controller
             'alt' => $images->alt(...),
             'imageStyles' => $images->styles(),
             'site' => $site,
+            'partners' => Partner::query()->orderBy('position')->orderBy('id')->get(),
+            'team' => $page === 'nous' ? TeamMember::query()->orderBy('position')->orderBy('id')->get() : collect(),
         ]);
     }
 }

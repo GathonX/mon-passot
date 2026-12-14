@@ -307,9 +307,9 @@
         <div class="footer-logos">
             <h4 data-i18n="footer_partners">{!! $t('footer_partners') !!}</h4>
             <div class="footer-logos-grid">
-                <img src="Follio/Logo/Commune.jpg" alt="Logo partenaire 1">
-                <img src="Follio/Logo/ORTNB.png" alt="Logo partenaire 2">
-                <img src="Follio/Logo/CLBA.jfif" alt="Logo partenaire 3">
+@foreach ($partners as $partner)
+                <img src="{{ $partner->logoUrl() }}" alt="{{ $partner->name }}">
+@endforeach
             </div>
         </div>
         <div class="footer-bottom">

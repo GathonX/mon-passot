@@ -225,175 +225,27 @@
         </div>
 
         <div class="team-grid">
-            <!-- Membre 1 -->
-            <div class="team-card reveal reveal-delay-1" data-cursor>
-                <div class="team-photo">
-                    <span class="team-num">01</span>
-                    <img src="Follio/Img/Nous/BOTRALAHY Caril Stipemitchite  Directeur Exécutif.jpeg" alt="BOTRALAHY Caril Stipemitchite">
-                    <div class="team-socials">
-                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
-                    </div>
-                </div>
-                <div class="team-info">
-                    <h4>BOTRALAHY Caril Stipemitchite</h4>
-                    <span class="team-role">Directeur Exécutif</span>
-                </div>
-            </div>
+@foreach ($team as $member)
+@if (! $loop->first)
 
-            <!-- Membre 2 -->
-            <div class="team-card reveal reveal-delay-1" data-cursor>
+@endif
+            <!-- Membre {{ $loop->iteration }} -->
+            <div class="team-card reveal reveal-delay-{{ $member->revealDelay($loop->index) }}" data-cursor>
                 <div class="team-photo">
-                    <span class="team-num">02</span>
-                    <img src="Follio/Img/Nous/TOMBOLAZA Nestor  Responsable Accueil.jpeg" alt="TOMBOLAZA Nestor">
+                    <span class="team-num">{{ sprintf('%02d', $loop->iteration) }}</span>
+                    <img src="{{ $member->photoUrl() }}" alt="{{ $member->name }}">
                     <div class="team-socials">
-                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                        <a href="{{ $member->facebook_url ?: '#' }}" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="{{ $member->linkedin_url ?: '#' }}" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="{{ $member->email ? 'mailto:'.$member->email : '#' }}" aria-label="Email"><i class="fas fa-envelope"></i></a>
                     </div>
                 </div>
                 <div class="team-info">
-                    <h4>TOMBOLAZA Nestor</h4>
-                    <span class="team-role">Responsable Accueil</span>
+                    <h4>{{ $member->name }}</h4>
+                    <span class="team-role">{{ $member->role }}</span>
                 </div>
             </div>
-
-            <!-- Membre 3 -->
-            <div class="team-card reveal reveal-delay-2" data-cursor>
-                <div class="team-photo">
-                    <span class="team-num">03</span>
-                    <img src="Follio/Img/Nous/AVILAZA Donatien  Responsable Logistique.jpeg" alt="AVILAZA Donatien">
-                    <div class="team-socials">
-                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
-                    </div>
-                </div>
-                <div class="team-info">
-                    <h4>AVILAZA Donatien</h4>
-                    <span class="team-role">Responsable Logistique</span>
-                </div>
-            </div>
-
-            <!-- Membre 4 -->
-            <div class="team-card reveal reveal-delay-2" data-cursor>
-                <div class="team-photo">
-                    <span class="team-num">04</span>
-                    <img src="Follio/Img/Nous/ARISTIDE  Gardien.jpeg" alt="ARISTIDE">
-                    <div class="team-socials">
-                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
-                    </div>
-                </div>
-                <div class="team-info">
-                    <h4>ARISTIDE</h4>
-                    <span class="team-role">Gardien</span>
-                </div>
-            </div>
-
-            <!-- Membre 5 -->
-            <div class="team-card reveal reveal-delay-3" data-cursor>
-                <div class="team-photo">
-                    <span class="team-num">05</span>
-                    <img src="Follio/Img/Nous/TOMBOANJARA Remi  Jardinier.jpeg" alt="TOMBOANJARA Remi">
-                    <div class="team-socials">
-                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
-                    </div>
-                </div>
-                <div class="team-info">
-                    <h4>TOMBOANJARA Remi</h4>
-                    <span class="team-role">Jardinier</span>
-                </div>
-            </div>
-
-            <!-- Membre 6 -->
-            <div class="team-card reveal reveal-delay-3" data-cursor>
-                <div class="team-photo">
-                    <span class="team-num">06</span>
-                    <img src="Follio/Img/Nous/TOMBOZARA Marie Viviane  Femme de Ménage.jpeg" alt="TOMBOZARA Marie Viviane">
-                    <div class="team-socials">
-                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
-                    </div>
-                </div>
-                <div class="team-info">
-                    <h4>TOMBOZARA Marie Viviane</h4>
-                    <span class="team-role">Femme de Ménage</span>
-                </div>
-            </div>
-
-            <!-- Membre 7 -->
-            <div class="team-card reveal reveal-delay-1" data-cursor>
-                <div class="team-photo">
-                    <span class="team-num">07</span>
-                    <img src="Follio/Img/Nous/RAMAROSON Lisy Responsable Communication Marketing et Conservation.jpeg" alt="RAMAROSON Lisy">
-                    <div class="team-socials">
-                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
-                    </div>
-                </div>
-                <div class="team-info">
-                    <h4>RAMAROSON Lisy</h4>
-                    <span class="team-role">Communication Marketing & Conservation</span>
-                </div>
-            </div>
-
-            <!-- Membre 8 -->
-            <div class="team-card reveal reveal-delay-2" data-cursor>
-                <div class="team-photo">
-                    <span class="team-num">08</span>
-                    <img src="Follio/Img/Nous/ZAFITOMBO Trefy Amondine  Agent d'accueil.jpeg" alt="ZAFITOMBO Trefy Amondine">
-                    <div class="team-socials">
-                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
-                    </div>
-                </div>
-                <div class="team-info">
-                    <h4>ZAFITOMBO Trefy Amondine</h4>
-                    <span class="team-role">Agent d'accueil</span>
-                </div>
-            </div>
-
-            <!-- Membre 9 -->
-            <div class="team-card reveal reveal-delay-3" data-cursor>
-                <div class="team-photo">
-                    <span class="team-num">09</span>
-                    <img src="Follio/Img/Nous/SAMBOBELO Marius  Jardinier.jpeg" alt="SAMBOBELO Marius">
-                    <div class="team-socials">
-                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
-                    </div>
-                </div>
-                <div class="team-info">
-                    <h4>SAMBOBELO Marius</h4>
-                    <span class="team-role">Jardinier</span>
-                </div>
-            </div>
-
-            <!-- Membre 10 -->
-            <div class="team-card reveal reveal-delay-3" data-cursor>
-                <div class="team-photo">
-                    <span class="team-num">10</span>
-                    <img src="Follio/Img/Nous/SOAMANJARY Pascalina Danis.jpeg" alt="SOAMANJARY Pascalina Danis">
-                    <div class="team-socials">
-                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
-                    </div>
-                </div>
-                <div class="team-info">
-                    <h4>SOAMANJARY Pascalina Danis</h4>
-                    <span class="team-role">Gardienne CSB</span>
-                </div>
-            </div>
+@endforeach
         </div>
     </div>
 </section>
@@ -459,9 +311,9 @@
         <div class="footer-logos">
             <h4 data-i18n="footer_partners">{!! $t('footer_partners') !!}</h4>
             <div class="footer-logos-grid">
-                <img src="Follio/Logo/Commune.jpg" alt="Logo partenaire 1">
-                <img src="Follio/Logo/ORTNB.png" alt="Logo partenaire 2">
-                <img src="Follio/Logo/CLBA.jfif" alt="Logo partenaire 3">
+@foreach ($partners as $partner)
+                <img src="{{ $partner->logoUrl() }}" alt="{{ $partner->name }}">
+@endforeach
             </div>
         </div>
         <div class="footer-bottom">
