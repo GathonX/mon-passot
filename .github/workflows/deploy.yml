@@ -77,7 +77,12 @@ jobs:
             $PHP_BIN \"\$(command -v composer)\" install --no-dev --optimize-autoloader --no-interaction --no-scripts
             $PHP_BIN artisan package:discover --ansi
             $PHP_BIN artisan migrate --force
-            $PHP_BIN artisan storage:link
+            # Hostinger interdit symlink() à PHP : les liens de public/ sont faits par le shell
+            mkdir -p storage/app/public
+            ln -sfn ../storage/app/public public/storage
+            ln -sfn ../../front/Css public/Css
+            ln -sfn ../../front/Follio public/Follio
+            ln -sfn ../../front/admin public/admin
             $PHP_BIN artisan view:clear
             $PHP_BIN artisan config:cache
             $PHP_BIN artisan route:cache

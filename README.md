@@ -84,7 +84,11 @@ $PHP "$(command -v composer)" install --no-dev --optimize-autoloader --no-intera
 $PHP artisan package:discover
 $PHP artisan key:generate
 $PHP artisan migrate --force
-$PHP artisan storage:link
+# Hostinger interdit « artisan storage:link » : on crée les liens à la main
+ln -sfn ../storage/app/public public/storage
+ln -sfn ../../front/Css public/Css
+ln -sfn ../../front/Follio public/Follio
+ln -sfn ../../front/admin public/admin
 $PHP artisan admin:create adresse@exemple.com --name="Prénom Nom"
 cd ~/domains/montpassotnosybe.com
 mv public_html public_html.ancien          # l'ancien site est gardé de côté
