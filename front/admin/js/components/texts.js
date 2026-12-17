@@ -6,13 +6,7 @@ import { api, ApiError } from '../api.js';
 import { el, escapeHtml, toast, withLoading } from '../ui.js';
 import { LANGUAGES, showFieldErrors } from './form.js';
 import { refreshPending, setUnsaved } from '../store.js';
-
-/** Les balises HTML présentes dans certains textes, expliquées sous le champ. */
-const TAG_HINTS = [
-    ['class="highlight"', 'Les mots entre <span class="highlight"> et </span> sont mis en valeur (couleur dorée) : gardez ces balises.'],
-    ['<strong', 'Les mots entre <strong> et </strong> sont en gras : gardez ces balises.'],
-    ['<br', '<br> crée un retour à la ligne : gardez-le.'],
-];
+import { plainText, renderRich } from './rich.js';
 
 /**
  * @param {HTMLElement} container
@@ -113,13 +107,15 @@ export function renderTexts(container, section) {
 
     function textField(text) {
         const value = (code) => text.values[code] ?? '';
+        const rich = text.format !== 'plain';
         const isLong = text.type === 'text' && (value('fr').length > 70 || value('fr').includes('\n'));
-        const hint = [text.hint, ...TAG_HINTS.filter(([tag]) => value('fr').includes(tag)).map(([, help]) => help)].filter(Boolean).join(' ');
+        const hint = text.hint || '';
+        const searchable = Object.values(text.values).map((v) => (rich ? plainText(v) : v ?? '')).join(' ');
         const field = el(`
-            <div class="field text-field${text.translatable ? '' : ' fr-only'}" data-path="${escapeHtml(text.key)}" data-search="${escapeHtml((text.label || '') + ' ' + Object.values(text.values).join(' ')).toLowerCase()}">
+            <div class="field text-field${text.translatable ? '' : ' fr-only'}" data-path="${escapeHtml(text.key)}" data-search="${escapeHtml((text.label || '') + ' ' + searchable).toLowerCase()}">
                 ${text.label ? `<label>${escapeHtml(text.label)}</label>` : ''}
                 <div class="reference" hidden></div>
-                ${LANGUAGES.filter((l) => text.translatable || l.code === 'fr').map((l) => input(text, l.code, isLong)).join('')}
+                ${LANGUAGES.filter((l) => text.translatable || l.code === 'fr').map((l) => (rich ? richInput(text, l.code) : input(text, l.code, isLong))).join('')}
                 ${text.translatable ? '' : '<small class="field-hint same-everywhere"><i class="fas fa-globe"></i> Identique dans toutes les langues.</small>'}
                 ${hint ? `<small class="field-hint">${escapeHtml(hint)}</small>` : ''}
             </div>`);
@@ -130,8 +126,14 @@ export function renderTexts(container, section) {
             if (node.dataset.lang !== 'fr' && !node.placeholder) node.placeholder = 'Pas encore traduit';
             if (node.tagName === 'TEXTAREA') autosize(node);
         });
-        field.querySelector('.reference').textContent = value('fr');
+        if (rich) field.querySelector('.reference').replaceChildren(renderRich(value('fr')));
+        else field.querySelector('.reference').textContent = value('fr');
         return field;
+    }
+
+    /** Un texte mis en forme : la barre de style (sans lien s'il est affiché dans un lien ou un bouton). */
+    function richInput(text, code) {
+        return `<rich-text data-key="${escapeHtml(text.key)}" data-lang="${code}" lang="${code}" data-links="${text.format === 'rich' ? 1 : 0}" data-highlight="${text.highlight ? 1 : 0}"></rich-text>`;
     }
 
     function input(text, code, isLong) {

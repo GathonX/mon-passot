@@ -2,6 +2,8 @@
 
 namespace App\Support\Translation;
 
+use App\Support\Admin\RichText;
+
 /**
  * Traduit les textes français du site vers les autres langues, avec le service choisi dans TRANSLATION_PROVIDER
  * (« mymemory » par défaut, « libretranslate », ou « none » pour ne rien traduire).
@@ -12,6 +14,10 @@ namespace App\Support\Translation;
  *   mise en valeur manque) ;
  * - une traduction qui perd un repère ({email}) est refusée.
  * Un texte dont une partie n'a pas pu être traduite renvoie null : l'appelant garde alors le texte existant.
+ *
+ * La mise en forme de la barre de style (voir App\Support\Admin\RichText) suit : l'alignement de tout le texte est
+ * retiré avant l'envoi et remis après, et un passage « ne pas traduire » (<span translate="no">) est remplacé par un
+ * repère ({np_a}) que le service garde tel quel, puis remis à sa place.
  */
 final class Translator
 {
@@ -22,7 +28,7 @@ final class Translator
 
     private const string TAG = '/<\/?[a-z][^>]*>/i';
 
-    private const string PLACEHOLDER = '/\{[a-z_]+\}/';
+    private const string PLACEHOLDER = '/\{[a-z_0-9]+\}/';
 
     public function __construct(private readonly ?TranslationProvider $provider) {}
 
@@ -54,6 +60,13 @@ final class Translator
 
         if (function_exists('set_time_limit')) {
             @set_time_limit(180);
+        }
+
+        // Ce qui ne passe pas par le service : l'alignement de tout le texte, les passages à ne pas traduire.
+        $kept = [];
+        foreach ($texts as $id => $text) {
+            $kept[$id] = ['alignment' => RichText::alignment($text['text']), 'passages' => []];
+            $texts[$id]['text'] = self::protect((string) RichText::withoutAlignment($text['text']), $kept[$id]['passages']);
         }
 
         $parts = array_map(fn (array $text): array => self::parts($text['text']), $texts);
@@ -105,6 +118,8 @@ final class Translator
                     $line = $part['translate'] ? $lines[$id][$lang][$index] : $part['text'];
                     if (is_array($line)) {
                         $line = self::assemble($retried, "{$id}|{$lang}|{$index}", count(self::chunks($line['plain'])), $line['plain']);
+                        // Retraduite sans balises : le service ne doit pas en ajouter (il en invente parfois : <a>, </p>).
+                        $line = $line === null ? null : trim(strip_tags($line));
                     }
                     if (! is_string($line)) {
                         $result = null;
@@ -113,11 +128,49 @@ final class Translator
                     $result .= $line;
                 }
 
-                $translations[$id][$lang] = $result !== null && self::keepsPlaceholders($text['text'], $result) ? trim($result) : null;
+                $translations[$id][$lang] = $result !== null && self::keepsPlaceholders($text['text'], $result)
+                    ? RichText::withAlignment(strtr(trim($result), $kept[$id]['passages']), $kept[$id]['alignment'])
+                    : null;
             }
         }
 
         return $translations;
+    }
+
+    /**
+     * Remplace chaque passage « ne pas traduire » par un repère ({np_a}, {np_b}...), noté dans `$passages`.
+     *
+     * @param  array<string, string>  $passages  repère => passage d'origine
+     */
+    private static function protect(string $text, array &$passages): string
+    {
+        $open = '<span translate="no">';
+        $result = '';
+        $offset = 0;
+
+        while (($start = strpos($text, $open, $offset)) !== false) {
+            // La fin du passage : le </span> qui ferme ce <span>, même s'il en contient d'autres (une couleur).
+            $depth = 0;
+            $end = null;
+            preg_match_all('#<span\b[^>]*>|</span>#', $text, $tags, PREG_OFFSET_CAPTURE, $start);
+            foreach ($tags[0] as [$tag, $position]) {
+                $depth += $tag === '</span>' ? -1 : 1;
+                if ($depth === 0) {
+                    $end = $position + strlen($tag);
+                    break;
+                }
+            }
+            if ($end === null) {
+                break;
+            }
+
+            $token = '{np_'.chr(97 + count($passages) % 26).(count($passages) >= 26 ? intdiv(count($passages), 26) : '').'}';
+            $passages[$token] = substr($text, $start, $end - $start);
+            $result .= substr($text, $offset, $start - $offset).$token;
+            $offset = $end;
+        }
+
+        return $result.substr($text, $offset);
     }
 
     /**

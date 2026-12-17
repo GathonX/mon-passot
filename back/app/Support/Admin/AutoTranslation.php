@@ -19,10 +19,48 @@ final class AutoTranslation
      * Pour chaque texte : la valeur envoyée, et ses anciennes valeurs possibles (une seule pour un texte de page ;
      * toutes les lignes pour une sous-liste, qui a pu être réordonnée).
      *
-     * @param  array<string, array{value: array<string, string|null>, previous: list<array<string, string|null>>}>  $fields
+     * `format` (facultatif, voir TextContexts) : une traduction d'un texte mis en forme ne garde que la mise en forme
+     * permise (le service ajoute parfois des balises).
+     *
+     * @param  array<string, array{value: array<string, string|null>, previous: list<array<string, string|null>>, format?: string}>  $fields
      * @return array{values: array<string, array<string, string|null>>, translated: int, failed: list<string>}
      */
     public static function fill(array $fields): array
+    {
+        $formats = array_map(fn (array $field): string => $field['format'] ?? TextContexts::PLAIN, $fields);
+        $sent = array_map(fn (array $field): array => $field['value'], $fields);
+
+        // L'alignement de tout le texte (barre de style) est celui du français, dans toutes les langues : il est mis de
+        // côté pendant les comparaisons, puis remis partout.
+        $alignments = [];
+        foreach ($fields as $id => $field) {
+            $alignments[$id] = RichText::alignment($field['value'][Translator::SOURCE] ?? null);
+            $fields[$id] = [
+                'value' => array_map(RichText::withoutAlignment(...), $field['value']),
+                'previous' => array_map(fn (array $old): array => array_map(RichText::withoutAlignment(...), $old), $field['previous']),
+            ];
+        }
+
+        $result = self::translate($fields);
+        foreach ($result['values'] as $id => $value) {
+            foreach ($value as $lang => $text) {
+                $translated = $text !== null && $text !== RichText::withoutAlignment($sent[$id][$lang] ?? null);
+                if ($translated && $formats[$id] !== TextContexts::PLAIN) {
+                    $text = RichText::clean($text, $formats[$id] === TextContexts::RICH) ?: null;
+                }
+                $value[$lang] = RichText::withAlignment($text, $alignments[$id]);
+            }
+            $result['values'][$id] = $value;
+        }
+
+        return $result;
+    }
+
+    /**
+     * @param  array<string, array{value: array<string, string|null>, previous: list<array<string, string|null>>}>  $fields
+     * @return array{values: array<string, array<string, string|null>>, translated: int, failed: list<string>}
+     */
+    private static function translate(array $fields): array
     {
         $values = array_map(fn (array $field): array => $field['value'], $fields);
         $translator = Translator::fromConfig();
@@ -81,7 +119,7 @@ final class AutoTranslation
         foreach ($list['fields'] as $field) {
             $name = $field['name'];
             if ($field['type'] === 'translated') {
-                $fields[$name] = ['value' => $attributes[$name], 'previous' => array_filter([$current?->getAttribute($name)])];
+                $fields[$name] = ['value' => $attributes[$name], 'previous' => array_filter([$current?->getAttribute($name)]), 'format' => self::formatOf($field)];
             }
             if ($field['type'] === 'repeater') {
                 foreach ($field['fields'] as $subfield) {
@@ -90,7 +128,7 @@ final class AutoTranslation
                     }
                     $previous = array_values(array_filter(array_column((array) $current?->getAttribute($name), $subfield['name']), 'is_array'));
                     foreach ($attributes[$name] as $index => $row) {
-                        $fields["{$name}.{$index}.{$subfield['name']}"] = ['value' => $row[$subfield['name']], 'previous' => $previous];
+                        $fields["{$name}.{$index}.{$subfield['name']}"] = ['value' => $row[$subfield['name']], 'previous' => $previous, 'format' => self::formatOf($subfield)];
                     }
                 }
             }
@@ -102,6 +140,14 @@ final class AutoTranslation
         }
 
         return [...$result, 'values' => $attributes];
+    }
+
+    /**
+     * @param  array<string, mixed>  $field
+     */
+    private static function formatOf(array $field): string
+    {
+        return isset($field['text_key']) ? TextContexts::format($field['text_key']) : TextContexts::PLAIN;
     }
 
     /**

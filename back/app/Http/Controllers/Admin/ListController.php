@@ -7,6 +7,7 @@ use App\Models\Circuit;
 use App\Support\Admin\AutoTranslation;
 use App\Support\Admin\ListItemForm;
 use App\Support\Admin\ListTypes;
+use App\Support\Admin\RichText;
 use App\Support\Admin\ValidationMessages;
 use App\Support\StoredImage;
 use Illuminate\Database\Eloquent\Model;
@@ -36,7 +37,7 @@ class ListController extends Controller
             'label' => $list['label'],
             'item' => $list['item'],
             'description' => $list['description'],
-            'fields' => $list['fields'],
+            'fields' => ListTypes::withFormats($list['fields']),
             'items' => $items->map(fn (Model $item): array => $this->item($type, $item)),
         ]);
     }
@@ -158,7 +159,7 @@ class ListController extends Controller
         return [
             'id' => $item->id,
             'status' => $item->pendingStatus(),
-            'title' => is_array($title) ? ($title['fr'] ?? '') : (string) $title,
+            'title' => RichText::plain(is_array($title) ? ($title['fr'] ?? '') : (string) $title),
             'thumbnail' => $this->thumbnail($list, $values, $media),
             'values' => $values,
             'media' => $media,

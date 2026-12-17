@@ -9,6 +9,8 @@ use App\Models\Setting;
 use App\Support\Admin\AutoTranslation;
 use App\Support\Admin\ContentSections;
 use App\Support\Admin\ListTypes;
+use App\Support\Admin\RichText;
+use App\Support\Admin\TextContexts;
 use App\Support\Admin\ValidationMessages;
 use App\Support\PageImages;
 use App\Support\PageTexts;
@@ -89,12 +91,14 @@ class SectionController extends Controller
         $translatable = [];
         foreach ($validated['texts'] as $key => $values) {
             $languages = PageTexts::isTranslatable($defaults[$key]) ? PageTexts::LANGUAGES : ['fr'];
+            $current = $this->currentValues($section, $key);
+            $format = $this->format($key, $defaults[$key]);
             foreach ($languages as $lang) {
                 $value = isset($values[$lang]) ? trim(str_replace("\r\n", "\n", (string) $values[$lang])) : null;
-                $submitted[$key][$lang] = $value === '' ? null : $value;
+                $submitted[$key][$lang] = $value === null || $value === '' ? null : $this->cleanText($value, $current[$lang] ?? null, $format);
             }
             if (count($languages) > 1) {
-                $translatable[$key] = ['value' => $submitted[$key], 'previous' => [$this->currentValues($section, $key)]];
+                $translatable[$key] = ['value' => $submitted[$key], 'previous' => [$current], 'format' => $format];
             }
         }
 
@@ -183,6 +187,9 @@ class SectionController extends Controller
                 'label' => $definition['label'] ?? null,
                 'hint' => $definition['hint'] ?? null,
                 'type' => $definition['type'] ?? 'text',
+                'format' => $this->format($key, $definition),
+                // L'encadré doré du site n'est proposé que là où le texte d'origine l'utilise (seuls ces endroits ont son style).
+                'highlight' => str_contains((string) ($definition['fr'] ?? ''), 'highlight'),
                 'translatable' => $translatable,
                 'values' => $values,
                 'draft' => $row?->draft !== null,
@@ -240,6 +247,33 @@ class SectionController extends Controller
      *
      * @return array<string, string|null>
      */
+    /**
+     * La mise en forme permise pour un texte (voir TextContexts) : aucune pour un nombre ou une adresse.
+     *
+     * @param  array<string, mixed>  $definition
+     */
+    private function format(string $key, array $definition): string
+    {
+        return ($definition['type'] ?? 'text') === 'text' ? TextContexts::format($key) : TextContexts::PLAIN;
+    }
+
+    /**
+     * Un texte mis en forme ne garde que la mise en forme permise (voir RichText). Un texte qui n'a pas changé (même
+     * contenu, même mise en forme) reste écrit exactement comme avant.
+     */
+    private function cleanText(string $value, ?string $current, string $format): ?string
+    {
+        if ($format === TextContexts::PLAIN) {
+            return $value;
+        }
+
+        if ($current !== null && RichText::sameContent($value, $current)) {
+            return $current;
+        }
+
+        return RichText::clean($value, $format === TextContexts::RICH) ?: null;
+    }
+
     private function currentValues(string $section, string $key): array
     {
         $row = PageText::query()->where('page', $section)->where('key', $key)->first()?->withDraft();

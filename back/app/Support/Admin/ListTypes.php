@@ -16,6 +16,9 @@ use Illuminate\Database\Eloquent\Model;
  * Types de champ : text, textarea, url, email, icon (classe Font Awesome), image (chemin d'une image envoyée ;
  * « original » : la colonne de l'image d'origine), translated (5 langues ; « multiline » pour un texte long),
  * repeater (sous-liste, « fields » : ses champs).
+ *
+ * Un champ « translated » affiché dans la page dit sous quelle clé (`text_key`, pour le premier élément) : sa mise en
+ * forme permise (barre de style) est celle de cet endroit de la page (voir TextContexts).
  */
 final class ListTypes
 {
@@ -61,17 +64,17 @@ final class ListTypes
                 'description' => 'Chaque circuit : titre, description, points pratiques et diaporama. Le pied de page les liste aussi.',
                 'title' => 'title',
                 'fields' => [
-                    ['name' => 'title', 'type' => 'translated', 'label' => 'Titre', 'required' => true, 'max' => 150],
+                    ['name' => 'title', 'type' => 'translated', 'label' => 'Titre', 'required' => true, 'max' => 150, 'text_key' => 'circuit1_title'],
                     ['name' => 'icon', 'type' => 'icon', 'label' => 'Icône du titre', 'required' => true],
-                    ['name' => 'subtitle', 'type' => 'translated', 'label' => 'Sous-titre', 'max' => 300],
-                    ['name' => 'description', 'type' => 'translated', 'label' => 'Description', 'multiline' => true, 'max' => 3000],
+                    ['name' => 'subtitle', 'type' => 'translated', 'label' => 'Sous-titre', 'max' => 300, 'text_key' => 'circuit1_sub'],
+                    ['name' => 'description', 'type' => 'translated', 'label' => 'Description', 'multiline' => true, 'max' => 3000, 'text_key' => 'circuit1_desc'],
                     ['name' => 'points', 'type' => 'repeater', 'label' => 'Points pratiques', 'add' => 'Ajouter un point', 'fields' => [
                         ['name' => 'icon', 'type' => 'icon', 'label' => 'Icône', 'required' => true],
-                        ['name' => 'text', 'type' => 'translated', 'label' => 'Texte', 'required' => true, 'max' => 300],
+                        ['name' => 'text', 'type' => 'translated', 'label' => 'Texte', 'required' => true, 'max' => 300, 'text_key' => 'circuit1_li1'],
                     ]],
                     ['name' => 'slides', 'type' => 'repeater', 'label' => 'Diaporama', 'add' => 'Ajouter une image', 'min' => 1, 'fields' => [
                         ['name' => 'image_path', 'type' => 'image', 'label' => 'Image', 'original' => 'original_image', 'required' => true],
-                        ['name' => 'caption', 'type' => 'translated', 'label' => 'Légende', 'max' => 200],
+                        ['name' => 'caption', 'type' => 'translated', 'label' => 'Légende', 'max' => 200, 'text_key' => 'circuit1_cap1'],
                     ]],
                 ],
             ],
@@ -83,8 +86,8 @@ final class ListTypes
                 'description' => 'Les produits de la grille Artisanat.',
                 'title' => 'title',
                 'fields' => [
-                    ['name' => 'title', 'type' => 'translated', 'label' => 'Nom du produit', 'required' => true, 'max' => 150],
-                    ['name' => 'text', 'type' => 'translated', 'label' => 'Description', 'multiline' => true, 'max' => 1500],
+                    ['name' => 'title', 'type' => 'translated', 'label' => 'Nom du produit', 'required' => true, 'max' => 150, 'text_key' => 'art1_title'],
+                    ['name' => 'text', 'type' => 'translated', 'label' => 'Description', 'multiline' => true, 'max' => 1500, 'text_key' => 'art1_text'],
                     ['name' => 'image_path', 'type' => 'image', 'label' => 'Image', 'original' => 'original_image', 'required' => true],
                     ['name' => 'alt', 'type' => 'text', 'label' => 'Description de l\'image', 'max' => 200],
                 ],
@@ -120,6 +123,26 @@ final class ListTypes
     public static function forSection(string $section): array
     {
         return array_filter(self::all(), fn (array $list): bool => $list['section'] === $section);
+    }
+
+    /**
+     * Les champs d'une liste, avec la mise en forme permise de chaque texte traduit (`format`, voir TextContexts).
+     *
+     * @param  list<array<string, mixed>>  $fields
+     * @return list<array<string, mixed>>
+     */
+    public static function withFormats(array $fields): array
+    {
+        return array_map(function (array $field): array {
+            if ($field['type'] === 'translated') {
+                $field['format'] = isset($field['text_key']) ? TextContexts::format($field['text_key']) : TextContexts::PLAIN;
+            }
+            if ($field['type'] === 'repeater') {
+                $field['fields'] = self::withFormats($field['fields']);
+            }
+
+            return $field;
+        }, $fields);
     }
 
     /** Le type de liste d'un élément. */

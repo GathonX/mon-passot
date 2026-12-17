@@ -41,6 +41,9 @@ php artisan admin:create adresse@exemple.com --name="Prénom Nom"
 Les modifications restent en brouillon jusqu'à « Publier » (bouton « Aperçu » pour les vérifier avant).
 « Historique et sauvegarde » garde l'état de chaque écran avant chaque publication ou annulation (50 par écran,
 plus les points de restauration) pour revenir en arrière, et télécharge une copie du contenu (.zip).
+Les textes ont une barre de style (gras, italique, couleur, « ne pas traduire », lien, alignement) ; à l'enregistrement,
+seule cette mise en forme est gardée (`back/app/Support/Admin/RichText.php`), et seulement là où la page l'accepte
+(pas de lien dans un menu, rien dans un titre animé : `TextContexts.php`).
 Quand un texte français change, les autres langues sont traduites automatiquement (MyMemory, gratuit) ;
 réglage dans `back/.env` : `TRANSLATION_PROVIDER` (`mymemory`, `libretranslate` ou `none`) et
 `MYMEMORY_EMAIL` (facultatif, quota plus grand).

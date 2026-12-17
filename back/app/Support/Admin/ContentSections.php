@@ -150,7 +150,7 @@ final class ContentSections
         if ($item instanceof PageText) {
             $group = PageTexts::defaults($item->page)[$item->key]['group'] ?? 'Texte';
 
-            return "{$group} : « ".Str::limit(trim(strip_tags((string) $current->value)), 60).' »';
+            return "{$group} : « ".Str::limit(RichText::plain($current->value), 60).' »';
         }
 
         if ($item instanceof PageImage) {
@@ -165,6 +165,6 @@ final class ContentSections
         $title = $current->getAttribute($list['title']);
         $title = is_array($title) ? ($title['fr'] ?? '') : (string) $title;
 
-        return $list['label'].' : '.Str::limit(strip_tags($title) ?: ucfirst($list['item']), 60);
+        return $list['label'].' : '.Str::limit(RichText::plain($title) ?: ucfirst($list['item']), 60);
     }
 }

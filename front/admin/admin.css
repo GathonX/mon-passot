@@ -342,6 +342,38 @@ label.btn.is-loading > i { display: none; }
 .reader-body { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.65; font-size: 15px; }
 .reader-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); }
 
+/* ---------- Barre de style des textes (components/rich.js) ---------- */
+/* Le champ a le fond sombre du site : les couleurs choisies se voient comme sur les pages. */
+rich-text { display: block; position: relative; border: 1px solid var(--line); border-radius: 12px; background: var(--deep); transition: border-color .2s, box-shadow .2s; }
+rich-text.is-focused { border-color: var(--cyan, #4ade80); box-shadow: 0 0 0 3px rgba(74, 222, 128, .18); }
+.field.is-invalid rich-text { border-color: var(--danger); }
+.rich-toolbar { position: relative; display: flex; align-items: center; gap: 2px; flex-wrap: wrap; padding: 5px 8px; border-bottom: 1px solid rgba(255, 255, 255, .08); }
+.rich-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 30px; height: 30px; padding: 0 7px; border: 0; border-radius: 7px; background: none; color: #a7d7bf; font-size: 13px; font-weight: 600; cursor: pointer; }
+.rich-btn:hover:not(:disabled) { background: rgba(255, 255, 255, .08); color: var(--white); }
+.rich-btn.is-on { background: #2f7a4b; color: var(--white); }
+.rich-btn:disabled { opacity: .35; cursor: default; }
+.rich-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+.rich-undo span { font-size: 13px; }
+.rich-sep { width: 1px; height: 18px; margin: 0 5px; background: rgba(255, 255, 255, .14); }
+.rich-swatch { width: 15px; height: 15px; border-radius: 50%; background: var(--white); border: 2px solid rgba(255, 255, 255, .6); }
+.rich-swatch:not(.is-set) { background: transparent; border-color: #a7d7bf; }
+.rich-area { min-height: 46px; padding: 12px 14px; color: #e3efe9; line-height: 1.65; outline: 0; white-space: normal; overflow-wrap: anywhere; }
+.rich-area.is-empty::before { content: attr(data-placeholder); color: rgba(227, 239, 233, .4); pointer-events: none; }
+.rich-area a, .rich-preview a { color: #86efac; text-decoration: underline; }
+.rich-area span[translate="no"], .rich-preview span[translate="no"] { border-bottom: 2px dotted #86efac; background: rgba(134, 239, 172, .08); }
+.rich-area font[color="#d9a442"], .rich-highlight-sample, .rich-preview font[color="#d9a442"] {
+    color: #d9a441; background: rgba(217, 164, 65, .12); border: 1px solid rgba(217, 164, 65, .3); border-radius: 4px; padding: 0 6px;
+}
+.rich-palette { position: absolute; top: calc(100% + 6px); z-index: 30; width: 250px; padding: 12px; border-radius: 12px; background: var(--white); color: var(--ink); box-shadow: 0 16px 40px rgba(0, 0, 0, .25); display: flex; flex-direction: column; gap: 8px; }
+.rich-palette b { font-size: 12px; color: var(--muted); }
+.rich-colors { display: grid; grid-template-columns: repeat(9, 1fr); gap: 5px; }
+.rich-color { width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, .2); cursor: pointer; padding: 0; }
+.rich-color:hover, .rich-color.is-on { outline: 2px solid var(--ocean); outline-offset: 2px; }
+.rich-palette-row { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--white); font-weight: 600; font-size: 13px; cursor: pointer; text-align: left; }
+.rich-palette-row:hover, .rich-palette-row.is-on { border-color: var(--ocean); color: var(--ocean); }
+.rich-highlight-sample { font-size: 12px; }
+.link-dialog .field select { width: 100%; }
+
 /* ---------- Mon compte ---------- */
 .account-form { max-width: 640px; }
 .card-head h2 i { color: var(--ocean); margin-right: 4px; }

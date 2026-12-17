@@ -125,6 +125,37 @@ class AutoTranslationTest extends TestCase
         $this->assertNull($translations['error']['en']);
     }
 
+    public function test_a_passage_marked_do_not_translate_and_the_alignment_are_kept(): void
+    {
+        $sent = [];
+        $this->fakeTranslator(function (string $text, string $lang) use (&$sent): string {
+            $sent[] = $text;
+
+            return "[{$lang}] {$text}";
+        });
+
+        $translations = Translator::fromConfig()->translate(['visit' => [
+            'text' => '<span style="display:block;text-align:center">Visitez le <span translate="no"><span style="color:#d9a441">Mont Passot</span></span> demain</span>',
+            'languages' => ['en'],
+        ]]);
+
+        $this->assertSame('<span style="display:block;text-align:center">[en] Visitez le <span translate="no"><span style="color:#d9a441">Mont Passot</span></span> demain</span>', $translations['visit']['en']);
+        $this->assertSame(['Visitez le {np_a} demain'], $sent);
+    }
+
+    public function test_tags_invented_by_the_service_never_reach_the_page(): void
+    {
+        $this->fakeTranslator(fn (string $text, string $lang): string => "<a>[{$lang}] ".strip_tags($text).'</a></p>');
+        $this->signIn();
+
+        $this->putJson('/api/admin/sections/contact/texts', ['texts' => ['contact_label' => [
+            'fr' => 'Écrivez-<strong>nous</strong>', 'en' => '', 'pl' => '', 'it' => '', 'de' => '',
+        ]]])->assertOk();
+        $this->postJson('/api/admin/drafts/publish')->assertOk();
+
+        $this->assertSame('[en] Écrivez-nous', $this->contactLabel()['en']);
+    }
+
     public function test_a_long_text_is_sent_in_pieces_under_the_service_limit(): void
     {
         $this->fakeTranslator();

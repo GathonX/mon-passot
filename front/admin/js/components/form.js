@@ -5,6 +5,7 @@
  * buildForm() renvoie { element, collect(), showErrors(errors) } ; collect() donne { data, files } où files associe
  * le chemin d'un champ image (« slides.0.image_path ») au fichier choisi.
  */
+import './rich.js';
 import { el, escapeHtml, toast } from '../ui.js';
 import { prepareImage, ImageError } from '../resize.js';
 
@@ -145,9 +146,11 @@ function translatedField(def, value, path) {
                     ${LANGUAGES.map((lang, i) => `<button type="button" class="lang-tab${i === 0 ? ' active' : ''}" data-lang="${lang.code}" title="${lang.label}">${lang.code}</button>`).join('')}
                 </div>
             </div>
-            ${LANGUAGES.map((lang, i) => def.multiline
-                ? `<textarea rows="4" data-lang="${lang.code}" data-path="${escapeHtml(path)}.${lang.code}"${i ? ' hidden' : ''}></textarea>`
-                : `<input type="text" data-lang="${lang.code}" data-path="${escapeHtml(path)}.${lang.code}"${i ? ' hidden' : ''} autocomplete="off">`).join('')}
+            ${LANGUAGES.map((lang, i) => (def.format && def.format !== 'plain'
+                ? `<rich-text data-lang="${lang.code}" lang="${lang.code}" data-path="${escapeHtml(path)}.${lang.code}" data-links="${def.format === 'rich' ? 1 : 0}"${i ? ' hidden' : ''}></rich-text>`
+                : def.multiline
+                    ? `<textarea rows="4" data-lang="${lang.code}" data-path="${escapeHtml(path)}.${lang.code}"${i ? ' hidden' : ''}></textarea>`
+                    : `<input type="text" data-lang="${lang.code}" data-path="${escapeHtml(path)}.${lang.code}"${i ? ' hidden' : ''} autocomplete="off">`)).join('')}
             ${hintHtml(def)}
         </div>`);
     const inputs = [...wrapper.querySelectorAll('[data-lang]:not(.lang-tab)')];

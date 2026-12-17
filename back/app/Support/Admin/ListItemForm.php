@@ -128,7 +128,7 @@ final class ListItemForm
     private static function value(array $field, mixed $value, string $path, ?Model $item, array &$context): mixed
     {
         return match ($field['type']) {
-            'translated' => self::translations($value),
+            'translated' => self::translations($value, $field),
             'image' => self::image($field, $value, $path, $item?->getAttribute($field['original'] ?? ''), $context),
             'repeater' => array_map(fn (int $index): array => self::repeaterItem($field, $value[$index], "{$path}.{$index}", $context), array_keys($value ?? [])),
             default => self::text($value),
@@ -186,10 +186,22 @@ final class ListItemForm
     /**
      * @return array<string, string|null>
      */
-    private static function translations(mixed $value): array
+    /**
+     * Les 5 langues d'un texte traduit ; un texte mis en forme ne garde que la mise en forme permise (voir RichText).
+     *
+     * @param  array<string, mixed>  $field
+     * @return array<string, string|null>
+     */
+    private static function translations(mixed $value, array $field): array
     {
+        $format = isset($field['text_key']) ? TextContexts::format($field['text_key']) : TextContexts::PLAIN;
+
         return collect(PageTexts::LANGUAGES)
-            ->mapWithKeys(fn (string $lang): array => [$lang => self::text(is_array($value) ? ($value[$lang] ?? null) : null)])
+            ->mapWithKeys(function (string $lang) use ($value, $format): array {
+                $text = self::text(is_array($value) ? ($value[$lang] ?? null) : null);
+
+                return [$lang => $text === null || $format === TextContexts::PLAIN ? $text : (RichText::clean($text, $format === TextContexts::RICH) ?: null)];
+            })
             ->all();
     }
 

@@ -7,11 +7,13 @@ export function escapeHtml(value) {
     return String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' })[c]);
 }
 
-/** Un élément créé à partir de HTML (un seul élément racine). */
+/** Un élément créé à partir de HTML (un seul élément racine). Ses éléments personnalisés (<rich-text>) sont prêts aussitôt. */
 export function el(html) {
     const template = document.createElement('template');
     template.innerHTML = html.trim();
-    return template.content.firstElementChild;
+    const node = document.adoptNode(template.content.firstElementChild);
+    customElements.upgrade(node);
+    return node;
 }
 
 /** Une notification en bas de l'écran. */
