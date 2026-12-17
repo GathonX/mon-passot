@@ -103,7 +103,7 @@ class AdminContentTest extends TestCase
         $this->assertNull(PageText::query()->where(['page' => 'accueil', 'key' => 'numbers_altitude_count'])->value('value_en'));
     }
 
-    public function test_an_image_is_replaced_at_publication_and_the_old_upload_is_deleted(): void
+    public function test_an_image_is_replaced_at_publication_and_the_old_upload_is_deleted_with_its_history(): void
     {
         $this->signIn();
 
@@ -121,11 +121,14 @@ class AdminContentTest extends TestCase
         $secondPath = PageImage::query()->where(['page' => 'nous', 'key' => 'mission_1'])->firstOrFail()->draft['path'];
         $this->postJson('/api/admin/drafts/publish')->assertOk();
 
+        // L'historique garde l'ancienne image (pour pouvoir revenir en arrière) ; elle part avec lui.
+        Storage::disk('public')->assertExists($firstPath);
+        $this->forgetHistory();
         Storage::disk('public')->assertMissing($firstPath);
         Storage::disk('public')->assertExists($secondPath);
     }
 
-    public function test_a_discarded_image_is_deleted_and_the_original_can_be_restored(): void
+    public function test_a_discarded_image_is_deleted_with_its_history_and_the_original_can_be_restored(): void
     {
         $this->signIn();
 
@@ -134,6 +137,8 @@ class AdminContentTest extends TestCase
         $this->assertStringContainsString('<style>:root{--img-hero:url(', $this->preview('Contact'));
 
         $this->postJson('/api/admin/drafts/discard', ['section' => 'contact'])->assertOk()->assertJsonPath('count', 1);
+        Storage::disk('public')->assertExists($draftPath);
+        $this->forgetHistory();
         Storage::disk('public')->assertMissing($draftPath);
 
         $this->postJson('/api/admin/sections/contact/images/hero', ['image' => $this->jpeg()])->assertOk();

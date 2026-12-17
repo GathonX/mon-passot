@@ -98,7 +98,7 @@ class AdminListsTest extends TestCase
         Storage::disk('public')->assertMissing($item['values']['image_path']);
     }
 
-    public function test_a_replaced_image_is_deleted_at_publication(): void
+    public function test_a_replaced_image_is_deleted_with_its_history_after_publication(): void
     {
         $item = $this->send('/api/admin/lists/gallery', ['image_path' => null, 'alt' => 'Baobab'], ['image_path' => $this->jpeg()])->json('item');
         $this->postJson('/api/admin/drafts/publish')->assertOk();
@@ -107,6 +107,8 @@ class AdminListsTest extends TestCase
         Storage::disk('public')->assertExists($item['values']['image_path']);
         $this->postJson('/api/admin/drafts/publish')->assertOk();
 
+        Storage::disk('public')->assertExists($item['values']['image_path']);
+        $this->forgetHistory();
         Storage::disk('public')->assertMissing($item['values']['image_path']);
     }
 

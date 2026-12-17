@@ -30,7 +30,8 @@ Ensuite, depuis la racine :
 
 ## Administration
 
-L'admin est sur `/admin` (http://127.0.0.1:8000/admin en local). Créer un compte, ou changer son mot de passe :
+L'admin est sur `/admin` (http://127.0.0.1:8000/admin en local). Créer un compte, ou changer son mot de passe
+(une fois connecté, « Mon compte » permet aussi de changer son nom, son adresse e-mail et son mot de passe) :
 
 ```bash
 cd back
@@ -38,6 +39,8 @@ php artisan admin:create adresse@exemple.com --name="Prénom Nom"
 ```
 
 Les modifications restent en brouillon jusqu'à « Publier » (bouton « Aperçu » pour les vérifier avant).
+« Historique et sauvegarde » garde l'état de chaque écran avant chaque publication ou annulation (50 par écran,
+plus les points de restauration) pour revenir en arrière, et télécharge une copie du contenu (.zip).
 Quand un texte français change, les autres langues sont traduites automatiquement (MyMemory, gratuit) ;
 réglage dans `back/.env` : `TRANSLATION_PROVIDER` (`mymemory`, `libretranslate` ou `none`) et
 `MYMEMORY_EMAIL` (facultatif, quota plus grand).

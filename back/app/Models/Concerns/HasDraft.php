@@ -2,10 +2,10 @@
 
 namespace App\Models\Concerns;
 
+use App\Support\Admin\ContentFiles;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Arr;
-use Illuminate\Support\Facades\Storage;
 
 /**
  * Brouillon → aperçu → publication, pour le contenu modifié depuis l'admin.
@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Storage;
  *  - les contenus d'une ligne (textes, images, coordonnées) : seulement `draft` (isListItem() renvoie false).
  *
  * Les images envoyées (disque « public ») suivent : un fichier remplacé n'est supprimé qu'à la publication, et
- * celui d'un brouillon annulé est supprimé aussitôt.
+ * celui d'un brouillon annulé est supprimé aussitôt, sauf si l'historique en a encore besoin (voir ContentFiles).
  */
 trait HasDraft
 {
@@ -252,9 +252,7 @@ trait HasDraft
      */
     private function deleteFiles(array $files): void
     {
-        if ($files !== []) {
-            Storage::disk('public')->delete(array_values($files));
-        }
+        ContentFiles::delete($files);
     }
 
     /** Deux valeurs identiques pour le public (une chaîne vide vaut « rien »). */

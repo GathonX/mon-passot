@@ -93,16 +93,43 @@ final class ContentSections
         return $summary;
     }
 
-    /** Publie les modifications d'un écran (ou de tous). */
+    /** Publie les modifications d'un écran (ou de tous). L'état d'avant est gardé dans l'historique. */
     public static function publish(?string $section = null): int
     {
-        return DB::transaction(fn (): int => self::pendingItems($section)->each->publishDraft()->count());
+        return self::apply($section, 'publish', fn (Model $item) => $item->publishDraft());
     }
 
-    /** Annule les modifications d'un écran (ou de tous). */
+    /** Annule les modifications d'un écran (ou de tous). L'état d'avant est gardé dans l'historique. */
     public static function discard(?string $section = null): int
     {
-        return DB::transaction(fn (): int => self::pendingItems($section)->each->discardDraft()->count());
+        return self::apply($section, 'discard', fn (Model $item) => $item->discardDraft());
+    }
+
+    /**
+     * Publie ou annule ce qui attend sur un écran (ou sur tous), après avoir mis de côté l'état de chaque écran touché.
+     *
+     * @param  callable(Model): void  $action
+     */
+    private static function apply(?string $section, string $kind, callable $action): int
+    {
+        $touched = [];
+
+        $count = DB::transaction(function () use ($section, $kind, $action, &$touched): int {
+            $items = self::pendingItems($section);
+            $touched = $items->map(fn (Model $item): string => self::sectionOf($item))->unique()->values()->all();
+
+            foreach ($touched as $key) {
+                ContentHistory::capture($key, $kind);
+            }
+
+            return $items->each($action)->count();
+        });
+
+        foreach ($touched as $key) {
+            ContentHistory::prune($key);
+        }
+
+        return $count;
     }
 
     /** L'écran d'un contenu. */

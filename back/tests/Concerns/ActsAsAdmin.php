@@ -3,12 +3,13 @@
 namespace Tests\Concerns;
 
 use App\Models\Admin;
+use App\Models\ContentVersion;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\URL;
 use Laravel\Sanctum\Sanctum;
 
 /**
- * Pour les tests de l'administration : être connecté, envoyer une vraie petite image, ouvrir l'aperçu.
+ * Pour les tests de l'administration : être connecté, envoyer une vraie petite image, ouvrir l'aperçu, vider l'historique.
  */
 trait ActsAsAdmin
 {
@@ -35,5 +36,13 @@ trait ActsAsAdmin
         $url = URL::temporarySignedRoute('page', now()->addMinutes(30), ['page' => $page, 'apercu' => 1], absolute: false);
 
         return $this->get($url)->assertOk()->getContent();
+    }
+
+    /** Supprime toutes les versions de l'historique, comme depuis l'admin (les images dont plus rien n'a besoin partent avec). */
+    protected function forgetHistory(): void
+    {
+        foreach (ContentVersion::query()->pluck('id') as $id) {
+            $this->deleteJson("/api/admin/history/{$id}")->assertOk();
+        }
     }
 }

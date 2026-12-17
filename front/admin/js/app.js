@@ -21,6 +21,10 @@ const INBOX_ROUTES = [
     { section: 'Messagerie', path: '/messages', title: 'Messages', icon: 'fa-inbox', view: 'messages', badge: 'messages', description: 'Les messages du formulaire de contact' },
     { path: '/messages/:id', title: 'Messages', view: 'messages', hidden: true },
 ];
+const SETTINGS_ROUTES = [
+    { section: 'Réglages', path: '/historique', title: 'Historique et sauvegarde', icon: 'fa-clock-rotate-left', view: 'history', description: 'Revenir en arrière après une erreur, télécharger une copie du site' },
+    { section: 'Réglages', path: '/compte', title: 'Mon compte', icon: 'fa-user-gear', view: 'account', description: 'Votre nom, votre adresse e-mail, votre mot de passe' },
+];
 
 const $ = (id) => document.getElementById(id);
 const state = { account: null, idleMinutes: 40, lastActivity: Date.now(), lastPing: Date.now(), lastUnread: Date.now(), cleanup: null };
@@ -66,7 +70,7 @@ async function loadSections() {
         key: section.key,
         page: section.page,
         pending: section.pending,
-    })), ...INBOX_ROUTES);
+    })), ...INBOX_ROUTES, ...SETTINGS_ROUTES);
 }
 
 $('loginForm').addEventListener('submit', async (event) => {

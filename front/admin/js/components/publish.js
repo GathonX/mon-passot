@@ -142,7 +142,7 @@ export async function openPublish() {
         } else {
             run(button, '/drafts/discard', section.dataset.section, {
                 title: `Annuler les modifications de « ${label} » ?`,
-                message: 'Le contenu publié reste tel quel ; les modifications en attente de cet écran sont perdues.',
+                message: 'Le contenu publié reste tel quel ; les modifications en attente de cet écran sont retirées. Vous pourrez les récupérer dans « Historique et sauvegarde ».',
                 confirm: 'Annuler les modifications',
                 danger: true,
             });

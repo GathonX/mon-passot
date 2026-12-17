@@ -1,7 +1,10 @@
 <?php
 
+use App\Http\Controllers\Admin\AccountController;
 use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\BackupController;
 use App\Http\Controllers\Admin\DraftController;
+use App\Http\Controllers\Admin\HistoryController;
 use App\Http\Controllers\Admin\ListController;
 use App\Http\Controllers\Admin\MessageController;
 use App\Http\Controllers\Admin\PreviewController;
@@ -22,9 +25,13 @@ Route::post('/contact', [ContactMessageController::class, 'store'])
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:admin-login')->name('login');
 
+    // Le téléchargement de la sauvegarde : un lien temporaire signé (voir BackupController::link), ouvert par le navigateur lui-même.
+    Route::get('/backup/download', [BackupController::class, 'download'])->middleware(['signed:relative', 'throttle:12,1'])->name('backup.download');
+
     Route::middleware('auth:sanctum')->group(function () {
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
         Route::get('/me', [AuthController::class, 'me'])->name('me');
+        Route::put('/account', [AccountController::class, 'update'])->name('account.update');
 
         Route::get('/sections', [SectionController::class, 'index'])->name('sections.index');
         Route::get('/sections/{section}', [SectionController::class, 'show'])->name('sections.show');
@@ -43,6 +50,14 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('/drafts/publish', [DraftController::class, 'publish'])->name('drafts.publish');
         Route::post('/drafts/discard', [DraftController::class, 'discard'])->name('drafts.discard');
         Route::get('/preview', [PreviewController::class, 'index'])->name('preview');
+
+        Route::get('/history', [HistoryController::class, 'index'])->name('history.index');
+        Route::post('/history/points', [HistoryController::class, 'createPoint'])->name('history.points');
+        Route::post('/history/{version}/restore', [HistoryController::class, 'restore'])->whereNumber('version')->name('history.restore');
+        Route::patch('/history/{version}', [HistoryController::class, 'update'])->whereNumber('version')->name('history.update');
+        Route::delete('/history/{version}', [HistoryController::class, 'destroy'])->whereNumber('version')->name('history.destroy');
+        Route::get('/backup/info', [BackupController::class, 'info'])->name('backup.info');
+        Route::post('/backup/link', [BackupController::class, 'link'])->name('backup.link');
 
         Route::get('/messages', [MessageController::class, 'index'])->name('messages.index');
         Route::get('/messages/non-lus', [MessageController::class, 'unread'])->name('messages.unread');
