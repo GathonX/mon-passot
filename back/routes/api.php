@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\ListController;
 use App\Http\Controllers\Admin\MessageController;
 use App\Http\Controllers\Admin\PreviewController;
 use App\Http\Controllers\Admin\SectionController;
+use App\Http\Controllers\Admin\TranslationController;
 use App\Http\Controllers\Admin\VisitStatsController;
 use App\Http\Controllers\Api\ContactMessageController;
 use App\Http\Controllers\Api\VisitController;
@@ -73,5 +74,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::delete('/messages/{id}', [MessageController::class, 'destroy'])->whereNumber('id')->name('messages.destroy');
 
         Route::get('/visits', [VisitStatsController::class, 'index'])->name('visits.index');
+
+        Route::get('/translations', [TranslationController::class, 'index'])->name('translations.index');
+        Route::put('/translations', [TranslationController::class, 'update'])->name('translations.update');
+        Route::post('/translations/machine', [TranslationController::class, 'machine'])->middleware('throttle:120,1')->name('translations.machine');
+        Route::post('/translations/kept-words', [TranslationController::class, 'storeKeptWord'])->name('translations.kept-words.store');
+        Route::delete('/translations/kept-words/{keptWord}', [TranslationController::class, 'destroyKeptWord'])->name('translations.kept-words.destroy');
     });
 });

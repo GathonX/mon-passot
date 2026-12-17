@@ -23,6 +23,7 @@ const INBOX_ROUTES = [
     { section: 'Échanges', path: '/visites', title: 'Visites du site', icon: 'fa-chart-line', view: 'visits', description: 'Combien de personnes viennent, quelles pages, de quels pays' },
 ];
 const SETTINGS_ROUTES = [
+    { section: 'Réglages', path: '/traductions', title: 'Traductions', icon: 'fa-language', view: 'translations', description: 'Relire et corriger les traductions, mots jamais traduits' },
     { section: 'Réglages', path: '/historique', title: 'Historique et sauvegarde', icon: 'fa-clock-rotate-left', view: 'history', description: 'Revenir en arrière après une erreur, télécharger une copie du site' },
     { section: 'Réglages', path: '/compte', title: 'Mon compte', icon: 'fa-user-gear', view: 'account', description: 'Votre nom, votre adresse e-mail, votre mot de passe' },
 ];

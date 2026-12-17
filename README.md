@@ -49,6 +49,8 @@ ajouté avant `</body>` des pages publiées ; le pays vient du fuseau horaire de
 Quand un texte français change, les autres langues sont traduites automatiquement (MyMemory, gratuit) ;
 réglage dans `back/.env` : `TRANSLATION_PROVIDER` (`mymemory`, `libretranslate` ou `none`) et
 `MYMEMORY_EMAIL` (facultatif, quota plus grand).
+L'écran « Traductions » montre toutes les traductions (textes des pages, circuits, produits) pour les corriger ou les
+faire traduire, et la liste des mots jamais traduits (`back/app/Support/Admin/TranslationEntries.php`).
 
 ## Envoyer les changements
 

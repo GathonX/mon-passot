@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Testing\TestResponse;
 use Tests\Concerns\ActsAsAdmin;
+use Tests\Concerns\FakesTranslation;
 use Tests\TestCase;
 
 /**
@@ -18,7 +19,7 @@ use Tests\TestCase;
  */
 class AutoTranslationTest extends TestCase
 {
-    use ActsAsAdmin, RefreshDatabase;
+    use ActsAsAdmin, FakesTranslation, RefreshDatabase;
 
     protected function setUp(): void
     {
@@ -211,35 +212,6 @@ class AutoTranslationTest extends TestCase
         $this->assertSame(array_reverse($item['values']['points'])[1]['text'], $points[1]['text']);
         $this->assertSame('[en] '.$values['points'][0]['text']['fr'], $points[0]['text']['en']);
         Http::assertSentCount(4);
-    }
-
-    /**
-     * Simule MyMemory. Par défaut, la traduction est « [langue] texte » ; un traducteur qui renvoie null échoue.
-     *
-     * @param  (callable(string, string): ?string)|null  $translate
-     */
-    private function fakeTranslator(?callable $translate = null): void
-    {
-        $translate ??= fn (string $text, string $lang): string => "[{$lang}] {$text}";
-
-        Http::fake(['api.mymemory.translated.net/*' => function (Request $request) use ($translate) {
-            $query = $this->queryOf($request);
-            $text = $translate($query['q'], explode('|', $query['langpair'])[1]);
-
-            return $text === null
-                ? Http::response(['responseStatus' => 429, 'responseDetails' => 'MYMEMORY WARNING: YOU USED ALL AVAILABLE FREE TRANSLATIONS FOR TODAY', 'quotaFinished' => true], 429)
-                : Http::response(['responseStatus' => 200, 'responseData' => ['translatedText' => $text]]);
-        }]);
-    }
-
-    /**
-     * @return array<string, string>
-     */
-    private function queryOf(Request $request): array
-    {
-        parse_str((string) parse_url($request->url(), PHP_URL_QUERY), $query);
-
-        return $query;
     }
 
     /**

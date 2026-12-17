@@ -2,6 +2,7 @@
 
 namespace App\Support\Translation;
 
+use App\Models\KeptWord;
 use App\Support\Admin\RichText;
 
 /**
@@ -17,7 +18,8 @@ use App\Support\Admin\RichText;
  *
  * La mise en forme de la barre de style (voir App\Support\Admin\RichText) suit : l'alignement de tout le texte est
  * retiré avant l'envoi et remis après, et un passage « ne pas traduire » (<span translate="no">) est remplacé par un
- * repère ({np_a}) que le service garde tel quel, puis remis à sa place.
+ * repère ({np_a}) que le service garde tel quel, puis remis à sa place. Les mots jamais traduits (écran « Traductions »,
+ * voir KeptWord) sont gardés de la même façon, partout.
  */
 final class Translator
 {
@@ -30,17 +32,22 @@ final class Translator
 
     private const string PLACEHOLDER = '/\{[a-z_0-9]+\}/';
 
-    public function __construct(private readonly ?TranslationProvider $provider) {}
+    /**
+     * @param  list<string>  $keptWords  les mots gardés tels quels, les plus longs d'abord
+     */
+    public function __construct(private readonly ?TranslationProvider $provider, private readonly array $keptWords = []) {}
 
     public static function fromConfig(): self
     {
-        return new self(match (config('services.translation.provider')) {
+        $provider = match (config('services.translation.provider')) {
             'mymemory' => new MyMemoryProvider(config('services.mymemory.email') ?: null),
             'libretranslate' => filled(config('services.libretranslate.url'))
                 ? new LibreTranslateProvider(config('services.libretranslate.url'), config('services.libretranslate.key') ?: null)
                 : null,
             default => null,
-        });
+        };
+
+        return new self($provider, $provider === null ? [] : KeptWord::words());
     }
 
     public function isEnabled(): bool
@@ -62,11 +69,12 @@ final class Translator
             @set_time_limit(180);
         }
 
-        // Ce qui ne passe pas par le service : l'alignement de tout le texte, les passages à ne pas traduire.
+        // Ce qui ne passe pas par le service : l'alignement de tout le texte, les passages et les mots à ne pas traduire.
         $kept = [];
         foreach ($texts as $id => $text) {
             $kept[$id] = ['alignment' => RichText::alignment($text['text']), 'passages' => []];
-            $texts[$id]['text'] = self::protect((string) RichText::withoutAlignment($text['text']), $kept[$id]['passages']);
+            $protected = self::protect((string) RichText::withoutAlignment($text['text']), $kept[$id]['passages']);
+            $texts[$id]['text'] = self::protectWords($protected, $this->keptWords, $kept[$id]['passages']);
         }
 
         $parts = array_map(fn (array $text): array => self::parts($text['text']), $texts);
@@ -164,13 +172,48 @@ final class Translator
                 break;
             }
 
-            $token = '{np_'.chr(97 + count($passages) % 26).(count($passages) >= 26 ? intdiv(count($passages), 26) : '').'}';
+            $token = self::token(count($passages));
             $passages[$token] = substr($text, $start, $end - $start);
             $result .= substr($text, $offset, $start - $offset).$token;
             $offset = $end;
         }
 
         return $result.substr($text, $offset);
+    }
+
+    /**
+     * Remplace chaque mot jamais traduit (mot entier, avec ses majuscules) par un repère, hors des balises et des repères.
+     *
+     * @param  list<string>  $words
+     * @param  array<string, string>  $passages  repère => mot d'origine
+     */
+    private static function protectWords(string $text, array $words, array &$passages): string
+    {
+        if ($words === []) {
+            return $text;
+        }
+
+        $pattern = '/(?<![\p{L}\p{N}_{])(?:'.implode('|', array_map(fn (string $word): string => preg_quote($word, '/'), $words)).')(?![\p{L}\p{N}_}])/u';
+        $pieces = preg_split('/(<[^>]*>|\{[a-z_0-9]+\})/', $text, -1, PREG_SPLIT_DELIM_CAPTURE) ?: [$text];
+
+        foreach ($pieces as $index => $piece) {
+            if ($index % 2 === 0) {
+                $pieces[$index] = preg_replace_callback($pattern, function (array $match) use (&$passages): string {
+                    $token = self::token(count($passages));
+                    $passages[$token] = $match[0];
+
+                    return $token;
+                }, $piece) ?? $piece;
+            }
+        }
+
+        return implode('', $pieces);
+    }
+
+    /** Le repère n° `$number` : {np_a}, {np_b}... {np_z}, {np_a1}... */
+    private static function token(int $number): string
+    {
+        return '{np_'.chr(97 + $number % 26).($number >= 26 ? intdiv($number, 26) : '').'}';
     }
 
     /**
