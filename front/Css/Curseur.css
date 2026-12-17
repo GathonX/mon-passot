@@ -1,0 +1,47 @@
+/* =========================================================
+   CURSEUR — réglage ajouté le 17/12/2026, par-dessus le style d'origine
+   (les feuilles de style de chaque page ne changent pas).
+
+   La vraie flèche de la souris reste visible (la main sur les liens et les boutons) ;
+   un cercle vert léger la suit, sans retard, en décoration. L'ancien grand cercle, qui
+   suivait avec du retard et grossissait au survol, n'est plus affiché.
+   Les sélecteurs commencent par « html » pour passer avant les règles de chaque page.
+   Sur téléphone et tablette, rien ne change : le curseur décoratif y est déjà masqué.
+========================================================= */
+
+/* La flèche de la souris, cachée par chaque page (« cursor: none »), revient. */
+html body { cursor: auto; }
+html a,
+html button,
+html .back-hand-btn,
+html .circuit-header,
+html .carousel-btn,
+html .dot,
+html .form-submit-btn,
+html .hero-arrow,
+html .hero-dot,
+html .exp-tab { cursor: pointer; }
+
+/* Le grand cercle en retard n'est plus affiché. */
+html .cursor-ring { display: none; }
+
+/* Le point, qui suit la souris exactement, devient un petit cercle vert autour de la flèche.
+   Il n'apparaît que quand la souris est sur la page. */
+html .cursor-dot {
+    width: 26px;
+    height: 26px;
+    background: transparent;
+    border: 1.5px solid rgba(74, 222, 128, .8);
+    box-shadow: 0 0 10px rgba(74, 222, 128, .35);
+    opacity: 0;
+    transition: width .25s ease, height .25s ease, background .25s ease, opacity .2s ease;
+}
+html:hover .cursor-dot,
+html:hover .cursor-dot.hover { opacity: 1; }
+
+/* Au survol d'un lien ou d'une carte : un peu plus grand, sans cacher ce qu'on vise. */
+html .cursor-dot.hover {
+    width: 40px;
+    height: 40px;
+    background: rgba(74, 222, 128, .1);
+}

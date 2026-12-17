@@ -5,6 +5,7 @@ namespace App\Support;
 /**
  * Les balises ajoutées sous la ligne du <title> de chaque page (rien ne change à l'affichage) :
  * - l'icône du site (favicon, logo Mont Passot) ;
+ * - sur les pages au curseur décoratif, le réglage du curseur (front/Css/Curseur.css) ;
  * - celles lues par Facebook, WhatsApp, LinkedIn ou X quand on partage une page : titre, description,
  *   adresse et image d'aperçu. Le titre et la description sont repris de la page elle-même (<title> et
  *   <meta name="description">) ; l'image est celle du haut de la page, y compris quand l'admin l'a changée.
@@ -17,6 +18,12 @@ class HeadTags
      */
     public const string ICONS = '<link rel="icon" href="/favicon.ico?v=2" sizes="any">'."\n"
         .'<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">'."\n";
+
+    /**
+     * Le réglage du curseur (flèche de la souris visible, petit cercle vert sans retard), pour les pages
+     * qui ont le curseur décoratif. « ?v= » à augmenter quand le fichier change (les CSS sont gardés un mois).
+     */
+    public const string CURSOR = '<link rel="stylesheet" href="Css/Curseur.css?v=1">'."\n";
 
     /**
      * L'image d'aperçu de chaque page : [page des images, clé de l'image], une grande photo (Facebook refuse les
@@ -48,7 +55,9 @@ class HeadTags
             return $html;
         }
 
-        return substr_replace($html, self::ICONS.self::tags($html, $pageUrl, $imageUrl), $lineEnd + 1, 0);
+        $cursor = str_contains($html, 'id="cursorDot"') ? self::CURSOR : '';
+
+        return substr_replace($html, self::ICONS.$cursor.self::tags($html, $pageUrl, $imageUrl), $lineEnd + 1, 0);
     }
 
     /**

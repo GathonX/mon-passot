@@ -318,6 +318,52 @@ class PagesTest extends TestCase
         $this->assertSame([180, 180], array_slice(getimagesize(public_path('apple-touch-icon.png')), 0, 2));
     }
 
+    public function test_pages_with_the_decorative_cursor_keep_the_mouse_arrow_visible(): void
+    {
+        foreach (PageController::PAGES as $file) {
+            $html = $this->get($this->urlOf($file))->assertOk()->getContent();
+            $head = substr($html, 0, (int) strpos($html, '</head>'));
+
+            if ($file === 'index') {
+                $this->assertStringNotContainsString(HeadTags::CURSOR, $html, 'la page carte n\'a pas de curseur décoratif');
+
+                continue;
+            }
+
+            $this->assertStringContainsString('id="cursorDot"', $html, $file);
+            $this->assertSame(1, substr_count($head, HeadTags::CURSOR), $file);
+            $this->assertGreaterThan(
+                strpos($head, '</title>'),
+                strpos($head, HeadTags::CURSOR),
+                "{$file} : le réglage du curseur doit être dans <head>",
+            );
+        }
+
+        $css = file_get_contents(base_path('../front/Css/Curseur.css'));
+        $this->assertStringContainsString('html body { cursor: auto; }', $css);
+        $this->assertStringContainsString('html .cursor-ring { display: none; }', $css);
+    }
+
+    public function test_every_element_whose_page_hides_the_mouse_arrow_gets_it_back(): void
+    {
+        $restored = file_get_contents(base_path('../front/Css/Curseur.css'));
+
+        foreach (['Accueil', 'Nous', 'Circuits', 'Produits', 'Capitaine', 'Contact'] as $page) {
+            $css = preg_replace('~/\*.*?\*/~s', '', file_get_contents(base_path("../front/Css/{$page}.css")));
+            preg_match_all('~([^{}]+)\{[^{}]*cursor:\s*none~', $css, $rules);
+
+            foreach ($rules[1] as $selectors) {
+                foreach (array_map('trim', explode(',', $selectors)) as $selector) {
+                    $this->assertMatchesRegularExpression(
+                        '~html '.preg_quote($selector, '~').'\b~',
+                        $restored,
+                        "{$page} : « {$selector} » cache la flèche de la souris et n'est pas rétabli dans Curseur.css",
+                    );
+                }
+            }
+        }
+    }
+
     public function test_the_share_image_follows_the_image_sent_from_the_admin(): void
     {
         PageImage::query()->where(['page' => 'circuits', 'key' => 'hero'])->update(['path' => 'page-images/nouvelle.jpg']);
@@ -362,12 +408,12 @@ class PagesTest extends TestCase
     }
 
     /**
-     * Ajouts invisibles au HTML d'origine : l'icône et les balises de partage sous le <title> (voir HeadTags)
+     * Ajouts au HTML d'origine : l'icône, le réglage du curseur et les balises de partage sous le <title> (voir HeadTags)
      * et le chargement différé des photos (loading="lazy").
      */
     private function withoutHeadTagsAndLazyLoading(string $html): string
     {
-        $html = str_replace(HeadTags::ICONS, '', $html);
+        $html = str_replace([HeadTags::ICONS, HeadTags::CURSOR], '', $html);
         $html = preg_replace('~<meta (?:property="og:|name="twitter:)[^>]*>\n~', '', $html) ?? '';
 
         return str_replace('<img loading="lazy" ', '<img ', $html);
