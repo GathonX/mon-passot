@@ -46,6 +46,8 @@ seule cette mise en forme est gardée (`back/app/Support/Admin/RichText.php`), e
 (pas de lien dans un menu, rien dans un titre animé : `TextContexts.php`).
 « Visites du site » compte les pages vues, sans cookie ni adresse IP (`back/app/Support/Visits.php` : un petit script
 ajouté avant `</body>` des pages publiées ; le pays vient du fuseau horaire de l'appareil). 2 ans sont gardés.
+« Notifications » : la cloche de l'admin (nouveau message, e-mail qui n'a pas pu partir) et les adresses qui reçoivent
+un e-mail à chaque message (1 à 5, choisies dans l'admin ; aucune : `MAIL_TO_ADDRESS`), avec un e-mail d'essai.
 Quand un texte français change, les autres langues sont traduites automatiquement (MyMemory, gratuit) ;
 réglage dans `back/.env` : `TRANSLATION_PROVIDER` (`mymemory`, `libretranslate` ou `none`) et
 `MYMEMORY_EMAIL` (facultatif, quota plus grand).

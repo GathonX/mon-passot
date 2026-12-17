@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\DraftController;
 use App\Http\Controllers\Admin\HistoryController;
 use App\Http\Controllers\Admin\ListController;
 use App\Http\Controllers\Admin\MessageController;
+use App\Http\Controllers\Admin\NotificationController;
 use App\Http\Controllers\Admin\PreviewController;
 use App\Http\Controllers\Admin\SectionController;
 use App\Http\Controllers\Admin\TranslationController;
@@ -72,6 +73,15 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/messages/{id}', [MessageController::class, 'show'])->whereNumber('id')->name('messages.show');
         Route::patch('/messages/{id}', [MessageController::class, 'update'])->whereNumber('id')->name('messages.update');
         Route::delete('/messages/{id}', [MessageController::class, 'destroy'])->whereNumber('id')->name('messages.destroy');
+
+        Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+        Route::post('/notifications/read-all', [NotificationController::class, 'readAll'])->name('notifications.read-all');
+        Route::post('/notifications/{notification}/read', [NotificationController::class, 'read'])->name('notifications.read');
+        Route::delete('/notifications', [NotificationController::class, 'destroyAll'])->name('notifications.destroy-all');
+        Route::delete('/notifications/{notification}', [NotificationController::class, 'destroy'])->name('notifications.destroy');
+        Route::get('/notifications/recipients', [NotificationController::class, 'recipients'])->name('notifications.recipients');
+        Route::put('/notifications/recipients', [NotificationController::class, 'updateRecipients'])->name('notifications.recipients.update');
+        Route::post('/notifications/recipients/test', [NotificationController::class, 'test'])->middleware('throttle:5,1')->name('notifications.recipients.test');
 
         Route::get('/visits', [VisitStatsController::class, 'index'])->name('visits.index');
 

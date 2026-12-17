@@ -16,11 +16,12 @@ export async function refreshPending() {
     }
 }
 
-/** Recharge le nombre de messages non lus (pastille « Messages »). */
+/** Recharge le nombre de messages non lus (pastille « Messages ») et de notifications non lues (cloche). */
 export async function refreshUnread() {
     try {
-        const { unread } = await api('/messages/non-lus');
+        const { unread, notifications } = await api('/messages/non-lus');
         events.dispatchEvent(new CustomEvent('unread', { detail: unread }));
+        events.dispatchEvent(new CustomEvent('notifications', { detail: notifications }));
         return unread;
     } catch {
         return null;

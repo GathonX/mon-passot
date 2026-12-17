@@ -63,6 +63,14 @@
                 <button type="button" class="btn btn-ghost btn-small" id="previewButton" title="Voir le site avec les modifications pas encore publiées"><i class="fas fa-eye"></i> <span>Aperçu</span></button>
                 <button type="button" class="btn btn-gold btn-small" id="publishButton"><i class="fas fa-cloud-arrow-up"></i> <span>Publier</span> <b class="publish-count" id="publishCount" hidden></b></button>
             </div>
+            <div class="bell" id="bell">
+                <button type="button" class="icon-btn bell-btn" id="bellButton" aria-label="Notifications" aria-expanded="false" aria-controls="bellPanel" title="Notifications"><i class="fas fa-bell"></i><b class="bell-count" id="bellCount" hidden></b></button>
+                <div class="bell-panel" id="bellPanel" hidden>
+                    <div class="bell-head"><b>Notifications</b><button type="button" class="link-btn" id="bellReadAll" hidden>Tout marquer comme lu</button></div>
+                    <ul class="bell-items" id="bellItems"></ul>
+                    <a href="#/notifications" class="bell-all">Voir toutes les notifications</a>
+                </div>
+            </div>
             <div class="account">
                 <a href="#/compte" class="account-name" id="accountName" title="Mon compte"></a>
                 <button type="button" class="icon-btn" id="logoutButton" title="Se déconnecter" aria-label="Se déconnecter"><i class="fas fa-sign-out-alt"></i></button>

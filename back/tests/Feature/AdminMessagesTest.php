@@ -41,7 +41,7 @@ class AdminMessagesTest extends TestCase
             ->assertJsonMissingPath('messages.0.body');
 
         $this->assertLessThanOrEqual(143, mb_strlen($this->getJson('/api/admin/messages')->json('messages.0.excerpt')));
-        $this->getJson('/api/admin/messages/non-lus')->assertOk()->assertExactJson(['unread' => 1]);
+        $this->getJson('/api/admin/messages/non-lus')->assertOk()->assertExactJson(['unread' => 1, 'notifications' => 0]);
     }
 
     public function test_the_inbox_can_show_only_unread_messages_or_search(): void

@@ -6,6 +6,7 @@ import { api, session, whenSessionExpires, ApiError } from './api.js';
 import { toast, withLoading, escapeHtml, confirmDialog } from './ui.js';
 import { events, refreshPending, refreshUnread, hasUnsaved, clearUnsaved } from './store.js';
 import { openPreview, openPublish } from './components/publish.js';
+import { setupBell } from './components/bell.js';
 
 /**
  * Les écrans : chemin (après #), titre, icône, module de views/. Les écrans de modification du site sont ajoutés
@@ -20,6 +21,7 @@ const BASE_ROUTES = [...ROUTES];
 const INBOX_ROUTES = [
     { section: 'Échanges', path: '/messages', title: 'Messages', icon: 'fa-inbox', view: 'messages', badge: 'messages', description: 'Les messages du formulaire de contact' },
     { path: '/messages/:id', title: 'Messages', view: 'messages', hidden: true },
+    { section: 'Échanges', path: '/notifications', title: 'Notifications', icon: 'fa-bell', view: 'notifications', badge: 'notifications', description: 'Ce qui est arrivé sur le site, et qui reçoit les e-mails' },
     { section: 'Échanges', path: '/visites', title: 'Visites du site', icon: 'fa-chart-line', view: 'visits', description: 'Combien de personnes viennent, quelles pages, de quels pays' },
 ];
 const SETTINGS_ROUTES = [
@@ -35,6 +37,7 @@ const state = { account: null, idleMinutes: 40, lastActivity: Date.now(), lastPi
 
 function showLogin(message) {
     state.account = null;
+    bell.reset();
     $('app').hidden = true;
     $('login').hidden = false;
     $('idleModal').hidden = true;
@@ -225,6 +228,9 @@ function currentPage() {
 }
 
 events.addEventListener('unread', ({ detail }) => setBadge('messages', detail));
+events.addEventListener('notifications', ({ detail }) => setBadge('notifications', detail));
+
+const bell = setupBell();
 
 events.addEventListener('pending', ({ detail }) => {
     $('publishCount').textContent = detail.total;

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\AdminNotification;
 use App\Models\ContactMessage;
 use App\Support\Admin\ValidationMessages;
 use Illuminate\Database\Eloquent\Builder;
@@ -53,11 +54,14 @@ class MessageController extends Controller
     }
 
     /**
-     * Le nombre de messages non lus (pastille du menu).
+     * Le nombre de messages non lus (pastille du menu) et de notifications non lues (cloche).
      */
     public function unread(): JsonResponse
     {
-        return response()->json(['unread' => $this->unreadCount()]);
+        return response()->json([
+            'unread' => $this->unreadCount(),
+            'notifications' => AdminNotification::query()->whereNull('read_at')->count(),
+        ]);
     }
 
     /**
@@ -69,6 +73,7 @@ class MessageController extends Controller
         if ($message->read_at === null) {
             $message->forceFill(['read_at' => now()])->save();
         }
+        AdminNotification::readFor($message);
 
         return response()->json(['message' => [...$this->summary($message), 'body' => $message->message], 'unread' => $this->unreadCount()]);
     }
@@ -81,6 +86,9 @@ class MessageController extends Controller
         $message = $this->find($id);
         $read = $request->validate(['read' => ['required', 'boolean']], ValidationMessages::FRENCH)['read'];
         $message->forceFill(['read_at' => $read ? ($message->read_at ?? now()) : null])->save();
+        if ($read) {
+            AdminNotification::readFor($message);
+        }
 
         return response()->json([
             'notice' => $read ? 'Message marqué comme lu.' : 'Message marqué comme non lu.',
