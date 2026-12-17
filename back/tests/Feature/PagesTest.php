@@ -8,6 +8,7 @@ use App\Models\PageText;
 use App\Models\Setting;
 use App\Support\HeadTags;
 use App\Support\PageTexts;
+use App\Support\Visits;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -408,12 +409,12 @@ class PagesTest extends TestCase
     }
 
     /**
-     * Ajouts au HTML d'origine : l'icône, le réglage du curseur et les balises de partage sous le <title> (voir HeadTags)
-     * et le chargement différé des photos (loading="lazy").
+     * Ajouts au HTML d'origine : l'icône, le réglage du curseur et les balises de partage sous le <title> (voir HeadTags),
+     * le comptage des visites avant </body> (voir Visits) et le chargement différé des photos (loading="lazy").
      */
     private function withoutHeadTagsAndLazyLoading(string $html): string
     {
-        $html = str_replace([HeadTags::ICONS, HeadTags::CURSOR], '', $html);
+        $html = str_replace([HeadTags::ICONS, HeadTags::CURSOR, ...array_map(Visits::script(...), array_keys(PageController::PAGES))], '', $html);
         $html = preg_replace('~<meta (?:property="og:|name="twitter:)[^>]*>\n~', '', $html) ?? '';
 
         return str_replace('<img loading="lazy" ', '<img ', $html);

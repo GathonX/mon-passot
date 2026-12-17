@@ -18,8 +18,9 @@ const ROUTES = [
 ];
 const BASE_ROUTES = [...ROUTES];
 const INBOX_ROUTES = [
-    { section: 'Messagerie', path: '/messages', title: 'Messages', icon: 'fa-inbox', view: 'messages', badge: 'messages', description: 'Les messages du formulaire de contact' },
+    { section: 'Échanges', path: '/messages', title: 'Messages', icon: 'fa-inbox', view: 'messages', badge: 'messages', description: 'Les messages du formulaire de contact' },
     { path: '/messages/:id', title: 'Messages', view: 'messages', hidden: true },
+    { section: 'Échanges', path: '/visites', title: 'Visites du site', icon: 'fa-chart-line', view: 'visits', description: 'Combien de personnes viennent, quelles pages, de quels pays' },
 ];
 const SETTINGS_ROUTES = [
     { section: 'Réglages', path: '/historique', title: 'Historique et sauvegarde', icon: 'fa-clock-rotate-left', view: 'history', description: 'Revenir en arrière après une erreur, télécharger une copie du site' },

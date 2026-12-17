@@ -7,6 +7,7 @@ use App\Support\HeadTags;
 use App\Support\PageImages;
 use App\Support\PageLists;
 use App\Support\PageTexts;
+use App\Support\Visits;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
@@ -75,7 +76,7 @@ class PageController extends Controller
         $html = HeadTags::insert($html, $this->pageUrl($file), HeadTags::absoluteUrl($shareImages->src($shareKey)));
 
         if (! $preview) {
-            return response($html);
+            return response(str_replace('</body>', Visits::script((string) array_search($file, self::PAGES, true)).'</body>', $html));
         }
 
         return response(str_replace('</body>', self::PREVIEW_BANNER.'</body>', $html))

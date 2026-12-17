@@ -9,7 +9,9 @@ use App\Http\Controllers\Admin\ListController;
 use App\Http\Controllers\Admin\MessageController;
 use App\Http\Controllers\Admin\PreviewController;
 use App\Http\Controllers\Admin\SectionController;
+use App\Http\Controllers\Admin\VisitStatsController;
 use App\Http\Controllers\Api\ContactMessageController;
+use App\Http\Controllers\Api\VisitController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -20,6 +22,11 @@ use Illuminate\Support\Facades\Route;
 Route::post('/contact', [ContactMessageController::class, 'store'])
     ->middleware('throttle:contact-form')
     ->name('contact.store');
+
+// Une page vue du site (sans donnée personnelle : voir VisitController).
+Route::post('/visits', [VisitController::class, 'store'])
+    ->middleware('throttle:120,1')
+    ->name('visits.store');
 
 // --- Administration (pages de front/admin/) ---
 Route::prefix('admin')->name('admin.')->group(function () {
@@ -64,5 +71,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/messages/{id}', [MessageController::class, 'show'])->whereNumber('id')->name('messages.show');
         Route::patch('/messages/{id}', [MessageController::class, 'update'])->whereNumber('id')->name('messages.update');
         Route::delete('/messages/{id}', [MessageController::class, 'destroy'])->whereNumber('id')->name('messages.destroy');
+
+        Route::get('/visits', [VisitStatsController::class, 'index'])->name('visits.index');
     });
 });
