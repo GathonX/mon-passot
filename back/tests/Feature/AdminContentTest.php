@@ -32,6 +32,13 @@ class AdminContentTest extends TestCase
         $this->putJson('/api/admin/sections/contact/texts', ['texts' => ['contact_label' => ['fr' => 'x']]])->assertUnauthorized();
     }
 
+    public function test_an_admin_address_opened_in_the_browser_without_a_session_says_so(): void
+    {
+        $this->get('/api/admin/sections')
+            ->assertUnauthorized()
+            ->assertJsonPath('message', 'Unauthenticated.');
+    }
+
     public function test_a_section_lists_its_texts_images_lists_and_settings(): void
     {
         $this->signIn();
