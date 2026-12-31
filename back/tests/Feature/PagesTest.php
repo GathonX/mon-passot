@@ -70,6 +70,18 @@ class PagesTest extends TestCase
 
     private const INDEX_DESCRIPTION = '<meta name="description" content="Carte interactive de Nosy Be : les itinéraires vers le Mont Passot depuis l\'aéroport, le port de Hell-Ville, les hôtels et le centre-ville.">'."\r\n";
 
+    /**
+     * Accueil : le bouton des langues annonçait l'anglais (drapeau, « EN », choix coché) alors que la page s'ouvre
+     * en français. Il annonce le français, comme sur les autres pages.
+     */
+    private const LANGUAGE_FIXES = [
+        'id="currentLangText">EN</span>' => 'id="currentLangText">FR</span>',
+        '<button class="lang-option" data-lang="fr" data-cursor>' => '<button class="lang-option active" data-lang="fr" data-cursor>',
+        '<button class="lang-option active" data-lang="en" data-cursor>' => '<button class="lang-option" data-lang="en" data-cursor>',
+    ];
+
+    private const CURRENT_FLAG = '~<img id="currentFlagImg" src="[^"]*" alt="[A-Z]{2}" class="current-flag">~';
+
     /** Fin du pied de page d'origine, sous laquelle le lien vers l'administration a été ajouté. */
     private const FOOTER_END = "        </div>\n    </div>\n</footer>";
 
@@ -104,12 +116,29 @@ class PagesTest extends TestCase
             $original = str_replace(self::INDEX_VIEWPORT, self::INDEX_VIEWPORT.self::INDEX_DESCRIPTION, $original);
         }
 
+        if ($file === 'Accueil') {
+            $original = strtr($original, self::LANGUAGE_FIXES);
+            $original = preg_replace(self::CURRENT_FLAG, $this->currentFlag(file_get_contents(base_path('tests/Fixtures/original-pages/Nous.html'))), $original);
+        }
+
         $rendered = $this->withoutHeadTagsAndLazyLoading($this->get($this->urlOf($file))->assertOk()->getContent());
 
         $this->assertSame(
             $this->withSameEntities($this->withoutOriginalDictionary($original)),
             $this->withSameEntities($this->withoutRenderedDictionary($rendered)),
         );
+    }
+
+    public function test_the_language_button_announces_the_language_the_page_opens_in(): void
+    {
+        foreach (array_diff(PageController::PAGES, ['index']) as $file) {
+            $html = $this->get($this->urlOf($file))->assertOk()->assertSee('<html lang="fr">', false)->getContent();
+
+            $this->assertStringContainsString('alt="FR"', $this->currentFlag($html), $file);
+            $this->assertStringContainsString('id="currentLangText">FR</span>', $html, $file);
+            $this->assertSame(1, preg_match_all('~class="lang-option active" data-lang="([a-z]+)"~', $html, $active), $file);
+            $this->assertSame(['fr'], $active[1], $file);
+        }
     }
 
     #[DataProvider('pages')]
@@ -463,6 +492,14 @@ class PagesTest extends TestCase
     private function urlOf(string $file): string
     {
         return '/'.array_search($file, PageController::PAGES, true).'.html';
+    }
+
+    /** Le drapeau affiché dans le bouton des langues. */
+    private function currentFlag(string $html): string
+    {
+        $this->assertSame(1, preg_match(self::CURRENT_FLAG, $html, $match), 'drapeau du bouton des langues');
+
+        return $match[0];
     }
 
     /**
