@@ -9,6 +9,7 @@ import { renderTexts } from '../components/texts.js';
 import { renderImages } from '../components/images.js';
 import { renderList } from '../components/list.js';
 import { openPreview } from '../components/publish.js';
+import { sectionTabs } from '../components/tabs.js';
 import { refreshPending, setUnsaved } from '../store.js';
 
 const PAGE_DESCRIPTIONS = {
@@ -19,11 +20,7 @@ export async function render(container, params, { setTitle, setActions }) {
     const section = await api(`/sections/${encodeURIComponent(params.key)}`);
     setTitle(section.label);
 
-    const tabs = [];
-    if (section.texts.length) tabs.push({ id: 'textes', label: 'Textes', icon: 'fa-font' });
-    if (section.images.length) tabs.push({ id: 'images', label: 'Images', icon: 'fa-image' });
-    section.lists.forEach((list) => tabs.push({ id: list.type, label: list.label, icon: 'fa-list-ul', list }));
-    if (section.settings) tabs.push({ id: 'coordonnees', label: 'Coordonnées', icon: 'fa-address-card' });
+    const tabs = sectionTabs(section);
     const current = tabs.find((tab) => tab.id === params.tab) || tabs[0];
 
     const previewButton = el(`<button type="button" class="btn btn-ghost btn-small"><i class="fas fa-eye"></i> Aperçu de cette page</button>`);

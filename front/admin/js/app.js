@@ -2,7 +2,7 @@
  * Administration du site Mont Passot : connexion, navigation entre les écrans, déconnexion après inactivité.
  * Chaque écran est un module de views/ qui exporte render(container, params, context).
  */
-import { api, session, whenSessionExpires, ApiError } from './api.js';
+import { api, session, sharedActivity, whenSessionExpires, ApiError } from './api.js';
 import { toast, withLoading, escapeHtml, confirmDialog } from './ui.js';
 import { events, refreshPending, refreshUnread, hasUnsaved, clearUnsaved } from './store.js';
 import { openPreview, openPublish } from './components/publish.js';
@@ -265,6 +265,7 @@ $('stayButton').addEventListener('click', async (event) => {
 setInterval(async () => {
     if (!state.account) return;
     const now = Date.now();
+    state.lastActivity = Math.max(state.lastActivity, sharedActivity());
     const idle = now - state.lastActivity;
     const limit = state.idleMinutes * 60000;
     if (idle >= limit) {

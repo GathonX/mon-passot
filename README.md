@@ -39,6 +39,8 @@ php artisan admin:create adresse@exemple.com --name="Prénom Nom"
 ```
 
 Les modifications restent en brouillon jusqu'à « Publier » (bouton « Aperçu » pour les vérifier avant).
+Sur le site public, l'administrateur connecté voit un bouton « Modifier » qui mène à l'écran de la page regardée
+(`front/admin/js/site.js`) ; un visiteur ne télécharge que la vérification (`back/app/Support/AdminButton.php`).
 « Historique et sauvegarde » garde l'état de chaque écran avant chaque publication ou annulation (50 par écran,
 plus les points de restauration) pour revenir en arrière, et télécharge une copie du contenu (.zip).
 Les textes ont une barre de style (gras, italique, couleur, « ne pas traduire », lien, alignement) ; à l'enregistrement,

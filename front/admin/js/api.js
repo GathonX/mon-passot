@@ -9,6 +9,18 @@ export const session = {
     clear: () => localStorage.removeItem(TOKEN_KEY),
 };
 
+const ACTIVITY_KEY = 'passot-admin-activity';
+let lastShared = 0;
+
+/** L'administrateur vient d'agir sur le site public (site.js) : l'admin ouvert dans un autre onglet le sait. */
+export function shareActivity() {
+    if (Date.now() - lastShared < 3000) return;
+    lastShared = Date.now();
+    try { localStorage.setItem(ACTIVITY_KEY, String(lastShared)); } catch { /* pas de stockage : chaque onglet compte seul */ }
+}
+
+export const sharedActivity = () => Number(localStorage.getItem(ACTIVITY_KEY)) || 0;
+
 /** Erreur d'un appel : `status` (0 si le serveur n'a pas répondu), `message` lisible, `errors` par champ. */
 export class ApiError extends Error {
     constructor(status, data = {}) {

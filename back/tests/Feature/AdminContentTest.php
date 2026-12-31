@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\PageImage;
 use App\Models\PageText;
 use App\Models\Setting;
+use App\Support\AdminButton;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -198,5 +199,28 @@ class AdminContentTest extends TestCase
         $this->get(str_replace('apercu=1', 'apercu=2', $links[1]['url']))->assertForbidden();
         $this->travel(31)->minutes();
         $this->get($links[1]['url'])->assertForbidden();
+    }
+
+    public function test_following_a_link_of_the_preview_opens_the_preview_of_the_other_page_until_the_same_time(): void
+    {
+        $this->signIn();
+        $links = collect($this->getJson('/api/admin/preview')->assertOk()->json('pages'))->pluck('url', 'page');
+        $this->travel(20)->minutes();
+
+        $html = $this->get($links['Accueil'])->assertOk()->getContent();
+        $this->assertSame(1, preg_match('~var links=(\{[^}]*\});~', $html, $match), 'liens d\'aperçu introuvables');
+        $followed = json_decode($match[1], true);
+
+        $this->assertSame($links->all(), $followed);
+        $this->get($followed['Contact'])->assertOk()->assertSee('Aperçu — modifications pas encore publiées');
+        $this->travel(11)->minutes();
+        $this->get($followed['Contact'])->assertForbidden();
+    }
+
+    public function test_the_admin_button_is_not_added_to_the_preview(): void
+    {
+        $this->signIn();
+
+        $this->assertStringNotContainsString(AdminButton::script('Accueil'), $this->preview('Accueil'));
     }
 }

@@ -58,13 +58,22 @@ export async function openPreview(page = null) {
     modal.querySelector('.preview-note').textContent = `Seul l'administrateur voit cet aperçu (lien valable ${data.minutes} minutes). Les visiteurs voient le site publié.`;
     tabs.innerHTML = data.pages.map((entry) => `<button type="button" class="tab" data-page="${escapeHtml(entry.page)}">${escapeHtml(entry.label)}</button>`).join('');
 
-    function show(pageName) {
-        const entry = data.pages.find((p) => p.page === pageName) || data.pages[0];
+    function select(entry) {
         tabs.querySelectorAll('.tab').forEach((tab) => tab.classList.toggle('active', tab.dataset.page === entry.page));
         openLink.href = entry.url;
+    }
+
+    function show(pageName) {
+        const entry = data.pages.find((p) => p.page === pageName) || data.pages[0];
+        select(entry);
         frame.innerHTML = '<div class="loading">Chargement…</div>';
         const iframe = el(`<iframe title="Aperçu : ${escapeHtml(entry.label)}"></iframe>`);
-        iframe.addEventListener('load', () => frame.querySelector('.loading')?.remove());
+        iframe.addEventListener('load', () => {
+            frame.querySelector('.loading')?.remove();
+            // Une autre page ouverte par un lien de l'aperçu : l'onglet suit.
+            const opened = data.pages.find((p) => iframe.contentWindow.location.pathname === `/${p.page}.html`);
+            if (opened) select(opened);
+        });
         iframe.src = entry.url;
         frame.append(iframe);
     }

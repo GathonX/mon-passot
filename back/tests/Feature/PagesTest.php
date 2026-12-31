@@ -6,6 +6,7 @@ use App\Http\Controllers\PageController;
 use App\Models\PageImage;
 use App\Models\PageText;
 use App\Models\Setting;
+use App\Support\AdminButton;
 use App\Support\HeadTags;
 use App\Support\PageTexts;
 use App\Support\Visits;
@@ -342,6 +343,17 @@ class PagesTest extends TestCase
         $this->assertSame($import[1], html_entity_decode($preload[1]), "{$file} : adresse différente, les polices seraient chargées deux fois");
     }
 
+    #[DataProvider('pages')]
+    public function test_a_visitor_only_gets_the_check_for_the_admin_button(string $file): void
+    {
+        $address = (string) array_search($file, PageController::PAGES, true);
+        $html = $this->get($this->urlOf($file))->assertOk()->getContent();
+
+        $this->assertSame(1, substr_count($html, AdminButton::script($address)), $file);
+        $this->assertStringNotContainsString('<script type="module"', $html, "{$file} : le bouton de l'admin serait téléchargé par tout le monde");
+        $this->assertFileExists(base_path('../front/admin/js/site.js'));
+    }
+
     public function test_every_page_points_to_the_site_icon_with_a_fresh_address(): void
     {
         foreach (PageController::PAGES as $file) {
@@ -443,15 +455,16 @@ class PagesTest extends TestCase
 
     /**
      * Ajouts au HTML d'origine : l'icône, les polices, le réglage du curseur, les photos d'après l'ouverture et les balises
-     * de partage sous le <title> (voir HeadTags), le comptage des visites avant </body> (voir Visits) et le chargement
-     * différé des photos et de la vidéo (loading="lazy"). L'écran de chargement a gardé sa durée d'origine, comptée depuis
-     * l'ouverture de la page et non plus ajoutée une fois tout chargé.
+     * de partage sous le <title> (voir HeadTags), le comptage des visites et le bouton de l'administrateur connecté avant
+     * </body> (voir Visits et AdminButton) et le chargement différé des photos et de la vidéo (loading="lazy"). L'écran de
+     * chargement a gardé sa durée d'origine, comptée depuis l'ouverture de la page et non plus ajoutée une fois tout chargé.
      */
     private function withoutHeadTagsAndLazyLoading(string $html): string
     {
         $html = str_replace([
             HeadTags::ICONS, HeadTags::fonts(), HeadTags::CURSOR, HeadTags::LATER,
             ...array_map(Visits::script(...), array_keys(PageController::PAGES)),
+            ...array_map(AdminButton::script(...), array_keys(PageController::PAGES)),
         ], '', $html);
         $html = preg_replace('~<meta (?:property="og:|name="twitter:)[^>]*>\n~', '', $html) ?? '';
         $html = preg_replace('~Math\.max\(0, (\d+) - performance\.now\(\)\)~', '$1', $html) ?? '';
