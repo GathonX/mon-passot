@@ -309,6 +309,34 @@ class PagesTest extends TestCase
         }
     }
 
+    #[DataProvider('pages')]
+    public function test_the_loading_screen_does_not_wait_for_what_is_not_visible_yet(string $file): void
+    {
+        $html = $this->get($this->urlOf($file))->assertOk()->getContent();
+        $head = substr($html, 0, (int) strpos($html, '</head>'));
+
+        preg_match_all('~<iframe [^>]*>~', $html, $frames);
+        foreach ($frames[0] as $frame) {
+            $this->assertStringContainsString('loading="lazy"', $frame, "{$file} : une vidéo ou une carte retarde l'ouverture");
+        }
+
+        $hasLoadingScreen = str_contains($html, 'id="loader"');
+        $this->assertSame($file !== 'index', $hasLoadingScreen, $file);
+        $this->assertSame($hasLoadingScreen ? 1 : 0, substr_count($head, HeadTags::LATER), $file);
+    }
+
+    #[DataProvider('pages')]
+    public function test_the_fonts_requested_early_are_those_of_the_style_sheet(string $file): void
+    {
+        $html = $this->get($this->urlOf($file))->assertOk()->getContent();
+        $this->assertSame(1, preg_match('~<link rel="preload" as="style" href="([^"]+)">~', $html, $preload), $file);
+
+        $css = file_get_contents(base_path('../front/Css/'.ucfirst($file).'.css'));
+        $this->assertSame(1, preg_match("~^@import url\('([^']+)'\)~", $css, $import), $file);
+
+        $this->assertSame($import[1], html_entity_decode($preload[1]), "{$file} : adresse différente, les polices seraient chargées deux fois");
+    }
+
     public function test_every_page_points_to_the_site_icon_with_a_fresh_address(): void
     {
         foreach (PageController::PAGES as $file) {
@@ -409,15 +437,19 @@ class PagesTest extends TestCase
     }
 
     /**
-     * Ajouts au HTML d'origine : l'icône, le réglage du curseur et les balises de partage sous le <title> (voir HeadTags),
-     * le comptage des visites avant </body> (voir Visits) et le chargement différé des photos (loading="lazy").
+     * Ajouts au HTML d'origine : l'icône, les polices, le réglage du curseur, les photos d'après l'ouverture et les balises
+     * de partage sous le <title> (voir HeadTags), le comptage des visites avant </body> (voir Visits) et le chargement
+     * différé des photos et de la vidéo (loading="lazy").
      */
     private function withoutHeadTagsAndLazyLoading(string $html): string
     {
-        $html = str_replace([HeadTags::ICONS, HeadTags::CURSOR, ...array_map(Visits::script(...), array_keys(PageController::PAGES))], '', $html);
+        $html = str_replace([
+            HeadTags::ICONS, HeadTags::fonts(), HeadTags::CURSOR, HeadTags::LATER,
+            ...array_map(Visits::script(...), array_keys(PageController::PAGES)),
+        ], '', $html);
         $html = preg_replace('~<meta (?:property="og:|name="twitter:)[^>]*>\n~', '', $html) ?? '';
 
-        return str_replace('<img loading="lazy" ', '<img ', $html);
+        return str_replace(['<img loading="lazy" ', '<iframe loading="lazy" '], ['<img ', '<iframe '], $html);
     }
 
     private function shareTag(string $html, string $property): string
