@@ -7,6 +7,7 @@ pour modifier les contenus sans changer le design.
 
 - `front/` : le site public en HTML (pages, `Css/`, `Follio/`). Le design d'origine ne change pas ;
   les réglages ajoutés sont dans des fichiers à part (`Css/Curseur.css`, `Css/Telephone.css`, voir `HeadTags`).
+  La langue choisie par le visiteur est gardée sur son appareil pour toutes les pages (`LanguageMemory`).
 - `back/` : Laravel (pages, API, e-mails, base de données).
 
 Laravel lit les pages de `front/` comme des vues : `front/Accueil.html` est servie à l'adresse `/Accueil.html`.

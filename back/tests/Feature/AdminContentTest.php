@@ -6,6 +6,7 @@ use App\Models\PageImage;
 use App\Models\PageText;
 use App\Models\Setting;
 use App\Support\AdminButton;
+use App\Support\LanguageMemory;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -212,7 +213,8 @@ class AdminContentTest extends TestCase
         $followed = json_decode($match[1], true);
 
         $this->assertSame($links->all(), $followed);
-        $this->get($followed['Contact'])->assertOk()->assertSee('Aperçu — modifications pas encore publiées');
+        $this->get($followed['Contact'])->assertOk()->assertSee('Aperçu — modifications pas encore publiées')
+            ->assertSee(LanguageMemory::SCRIPT, false);
         $this->travel(11)->minutes();
         $this->get($followed['Contact'])->assertForbidden();
     }

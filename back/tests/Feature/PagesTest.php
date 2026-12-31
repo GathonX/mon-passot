@@ -8,6 +8,7 @@ use App\Models\PageText;
 use App\Models\Setting;
 use App\Support\AdminButton;
 use App\Support\HeadTags;
+use App\Support\LanguageMemory;
 use App\Support\PageTexts;
 use App\Support\Visits;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -139,6 +140,19 @@ class PagesTest extends TestCase
             $this->assertSame(1, preg_match_all('~class="lang-option active" data-lang="([a-z]+)"~', $html, $active), $file);
             $this->assertSame(['fr'], $active[1], $file);
         }
+    }
+
+    #[DataProvider('pages')]
+    public function test_each_page_remembers_the_language_chosen_by_the_visitor(string $file): void
+    {
+        $html = $this->get($this->urlOf($file))->assertOk()->getContent();
+
+        $this->assertSame(1, substr_count($html, LanguageMemory::SCRIPT), $file);
+        $this->assertGreaterThan(
+            strpos($html, 'const translations = '),
+            strpos($html, LanguageMemory::SCRIPT),
+            "{$file} : le menu des langues doit être prêt quand le choix du visiteur est refait",
+        );
     }
 
     #[DataProvider('pages')]
@@ -503,15 +517,16 @@ class PagesTest extends TestCase
     }
 
     /**
-     * Ajouts au HTML d'origine : l'icône, les polices, les réglages du curseur et du téléphone, les photos d'après l'ouverture et les
-     * balises de partage sous le <title> (voir HeadTags), le comptage des visites et le bouton de l'administrateur connecté avant
-     * </body> (voir Visits et AdminButton) et le chargement différé des photos et de la vidéo (loading="lazy"). L'écran de
-     * chargement a gardé sa durée d'origine, comptée depuis l'ouverture de la page et non plus ajoutée une fois tout chargé.
+     * Ajouts au HTML d'origine : l'icône, les polices, les réglages du curseur et du téléphone, les photos d'après
+     * l'ouverture et les balises de partage sous le <title> (voir HeadTags) ; la langue choisie, le comptage des visites et
+     * le bouton de l'administrateur connecté avant </body> (voir LanguageMemory, Visits et AdminButton) ; le chargement
+     * différé des photos et de la vidéo (loading="lazy"). L'écran de chargement a gardé sa durée d'origine, comptée depuis
+     * l'ouverture de la page et non plus ajoutée une fois tout chargé.
      */
     private function withoutHeadTagsAndLazyLoading(string $html): string
     {
         $html = str_replace([
-            HeadTags::ICONS, HeadTags::fonts(), HeadTags::CURSOR, HeadTags::PHONE, HeadTags::LATER,
+            HeadTags::ICONS, HeadTags::fonts(), HeadTags::CURSOR, HeadTags::PHONE, HeadTags::LATER, LanguageMemory::SCRIPT,
             ...array_map(Visits::script(...), array_keys(PageController::PAGES)),
             ...array_map(AdminButton::script(...), array_keys(PageController::PAGES)),
         ], '', $html);

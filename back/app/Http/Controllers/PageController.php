@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Setting;
 use App\Support\AdminButton;
 use App\Support\HeadTags;
+use App\Support\LanguageMemory;
 use App\Support\PageImages;
 use App\Support\PageLists;
 use App\Support\PageTexts;
@@ -76,6 +77,7 @@ class PageController extends Controller
         [$sharePage, $shareKey] = HeadTags::IMAGES[$page];
         $shareImages = $sharePage === $page ? $images : PageImages::forPage($sharePage, $preview);
         $html = HeadTags::insert($html, $this->pageUrl($file), HeadTags::absoluteUrl($shareImages->src($shareKey)));
+        $html = str_replace('</body>', LanguageMemory::SCRIPT.'</body>', $html);
 
         if (! $preview) {
             $address = (string) array_search($file, self::PAGES, true);
