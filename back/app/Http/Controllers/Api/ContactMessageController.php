@@ -8,6 +8,7 @@ use App\Mail\ContactMessageReceived;
 use App\Models\AdminNotification;
 use App\Models\ContactMessage;
 use App\Models\NotificationRecipient;
+use App\Support\SpamFilter;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -17,19 +18,21 @@ class ContactMessageController extends Controller
 {
     /**
      * Enregistre un message du formulaire de la page Contact, le signale dans la cloche de l'admin, puis l'envoie par
-     * e-mail aux adresses choisies dans l'admin (« Notifications »), sinon à celle de MAIL_TO_ADDRESS.
+     * e-mail aux adresses choisies dans l'admin (« Notifications »), sinon à celle de MAIL_TO_ADDRESS. Un message suspect
+     * est seulement gardé dans le dossier « Indésirables ».
      */
     public function store(StoreContactMessageRequest $request): JsonResponse
     {
-        if ($request->isFromRobot()) {
-            // On répond comme si tout allait bien, pour ne pas renseigner le robot.
-            return $this->sent();
-        }
-
         $contactMessage = ContactMessage::create([
             ...$request->safe()->only(['name', 'email', 'subject', 'message']),
             'lang' => $request->visitorLanguage(),
+            'spam_reason' => SpamFilter::reason($request),
         ]);
+
+        if ($contactMessage->isSpam()) {
+            // On répond comme si tout allait bien, pour ne pas renseigner le robot.
+            return $this->sent();
+        }
 
         AdminNotification::notifyNewMessage($contactMessage);
 

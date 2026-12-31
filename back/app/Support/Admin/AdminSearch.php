@@ -37,6 +37,7 @@ final class AdminSearch
     private const array SCREENS = [
         '/' => ['label' => 'Tableau de bord', 'place' => 'Administration', 'icon' => 'fa-gauge-high', 'keywords' => 'accueil de l\'administration, début, résumé'],
         '/messages' => ['label' => 'Messages', 'place' => 'Échanges', 'icon' => 'fa-inbox', 'keywords' => 'courrier, boîte de réception, formulaire de contact, clients, visiteurs, réservation'],
+        '/messages/indesirables' => ['label' => 'Indésirables', 'place' => 'Messages', 'icon' => 'fa-ban', 'keywords' => 'spam, publicité, pub, robot, message suspect, courrier indésirable'],
         '/notifications' => ['label' => 'Notifications', 'place' => 'Échanges', 'icon' => 'fa-bell', 'keywords' => 'cloche, alertes'],
         '/notifications/adresses' => ['label' => 'Qui reçoit les e-mails', 'place' => 'Notifications', 'icon' => 'fa-envelope-open-text', 'keywords' => 'adresse de réception, destinataires, recevoir les messages, e-mail d\'essai, mail'],
         '/visites' => ['label' => 'Visites du site', 'place' => 'Échanges', 'icon' => 'fa-chart-line', 'keywords' => 'statistiques, visiteurs, pays, pages vues, audience, trafic'],
@@ -535,7 +536,7 @@ final class AdminSearch
     private function addMessages(): void
     {
         $messages = ContactMessage::query()
-            ->select(['id', 'name', 'email', 'subject', 'message', 'created_at'])
+            ->select(['id', 'name', 'email', 'subject', 'message', 'spam_reason', 'created_at'])
             ->latest()
             ->orderByDesc('id')
             ->limit(self::MESSAGES_SEARCHED)
@@ -550,7 +551,10 @@ final class AdminSearch
                 $this->containsWords(self::normalize("{$message->name} {$message->email} {$message->subject} {$message->message}")) ? 45 : 0,
             );
 
-            $this->add('messages', $score, "{$message->name} : {$message->subject}", $message->email.' · '.$message->created_at->format('d/m/Y'), 'fa-envelope', "/messages/{$message->id}", $this->excerpt(RichText::plain($message->message)));
+            // Un indésirable reste trouvable (« je vous ai écrit »), après les vrais messages.
+            $score -= $message->isSpam() && $score > 0 ? 30 : 0;
+
+            $this->add('messages', $score, "{$message->name} : {$message->subject}", $message->email.' · '.$message->created_at->format('d/m/Y').($message->isSpam() ? ' · Indésirables' : ''), 'fa-envelope', "/messages/{$message->id}", $this->excerpt(RichText::plain($message->message)));
         }
     }
 

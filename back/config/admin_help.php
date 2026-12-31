@@ -158,6 +158,22 @@ return [
             'screens' => ['/messages'],
         ],
         [
+            'id' => 'indesirables',
+            'icon' => 'fa-ban',
+            'title' => 'Je reçois des publicités : que faire ?',
+            'intro' => 'Des robots écrivent sur tous les sites. Leurs messages sont rangés à part, sans vous déranger.',
+            'steps' => [
+                'Les messages suspects vont tout seuls dans « Indésirables », en haut de l\'écran « Messages » : pas d\'e-mail, pas de chiffre sur la cloche.',
+                'Une publicité est quand même arrivée avec les autres ? Ouvrez-la, puis cliquez sur « Indésirable ». Les prochains messages de cette adresse iront dans le même dossier.',
+                'Regardez ce dossier de temps en temps : si un vrai client s\'y trouve, ouvrez son message et cliquez sur « Ce n\'est pas un indésirable ».',
+                '« Vider le dossier » supprime tous les indésirables d\'un coup. Rien n\'est supprimé automatiquement.',
+                'Ne répondez jamais à une publicité et n\'ouvrez pas ses liens.',
+            ],
+            'links' => [['label' => 'Indésirables', 'path' => '/messages/indesirables']],
+            'keywords' => ['spam', 'publicité', 'pub', 'robot', 'indésirable', 'message suspect', 'arnaque', 'courrier indésirable'],
+            'screens' => ['/messages'],
+        ],
+        [
             'id' => 'notifications',
             'icon' => 'fa-bell',
             'title' => 'Comment être prévenu quand un visiteur écrit ?',

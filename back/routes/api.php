@@ -72,6 +72,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('/messages', [MessageController::class, 'index'])->name('messages.index');
         Route::get('/messages/non-lus', [MessageController::class, 'unread'])->name('messages.unread');
+        Route::delete('/messages/indesirables', [MessageController::class, 'destroySpam'])->name('messages.destroy-spam');
         Route::get('/messages/{id}', [MessageController::class, 'show'])->whereNumber('id')->name('messages.show');
         Route::patch('/messages/{id}', [MessageController::class, 'update'])->whereNumber('id')->name('messages.update');
         Route::delete('/messages/{id}', [MessageController::class, 'destroy'])->whereNumber('id')->name('messages.destroy');

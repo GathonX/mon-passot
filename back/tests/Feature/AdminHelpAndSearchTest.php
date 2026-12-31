@@ -70,6 +70,7 @@ class AdminHelpAndSearchTest extends TestCase
             'une action au féminin' => ['ajouter une image', '/s/accueil/gallery/nouveau'],
             'un synonyme' => ['statistiques', '/visites'],
             'une langue' => ['anglais', '/traductions'],
+            'les publicités' => ['spam', '/messages/indesirables'],
             'un écran et une partie' => ['images contact', '/s/contact/images'],
             'le mot de passe' => ['mot de passe', '/compte/mot-de-passe'],
             'la sauvegarde' => ['sauvegarde', '/historique/sauvegarde'],
@@ -153,6 +154,18 @@ class AdminHelpAndSearchTest extends TestCase
             $this->assertSame("/messages/{$message->id}", $this->resultsIn($query, 'messages')->sole()['path'], $query);
         }
         $this->assertNull($message->fresh()->read_at, 'Chercher ne marque pas un message comme lu.');
+    }
+
+    public function test_a_spam_message_is_found_after_the_normal_ones(): void
+    {
+        $normal = ContactMessage::factory()->create(['name' => 'Zébulon', 'created_at' => now()->subDay()]);
+        $spam = ContactMessage::factory()->spam()->create(['name' => 'Zébulon']);
+
+        $results = $this->resultsIn('zebulon', 'messages');
+
+        $this->assertSame(["/messages/{$normal->id}", "/messages/{$spam->id}"], $results->pluck('path')->all());
+        $this->assertStringNotContainsString('Indésirables', $results[0]['place']);
+        $this->assertStringContainsString('Indésirables', $results[1]['place']);
     }
 
     public function test_a_never_translated_word_and_the_contact_details_are_found_by_their_value(): void
@@ -307,6 +320,8 @@ class AdminHelpAndSearchTest extends TestCase
             $this->assertArrayHasKey($parts[0], self::VIEWS, $path);
             if ($parts[0] === 'aide' && isset($parts[1])) {
                 $this->assertContains($parts[1], array_column(config('admin_help.topics'), 'id'), $path);
+            } elseif ($path === '/messages/indesirables') {
+                $this->assertStringContainsString("const SPAM = 'indesirables';", File::get(base_path('../front/admin/js/views/messages.js')));
             } elseif ($parts[0] === 'messages' && isset($parts[1])) {
                 $this->assertModelExists(ContactMessage::query()->findOrFail((int) $parts[1]));
             } elseif (isset($parts[1])) {

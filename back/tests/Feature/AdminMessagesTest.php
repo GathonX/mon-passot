@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\AdminNotification;
 use App\Models\ContactMessage;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Concerns\ActsAsAdmin;
@@ -21,6 +22,7 @@ class AdminMessagesTest extends TestCase
         $this->getJson('/api/admin/messages')->assertUnauthorized();
         $this->getJson("/api/admin/messages/{$message->id}")->assertUnauthorized();
         $this->deleteJson("/api/admin/messages/{$message->id}")->assertUnauthorized();
+        $this->deleteJson('/api/admin/messages/indesirables')->assertUnauthorized();
         $this->assertNull($message->fresh()->read_at);
     }
 
@@ -86,5 +88,66 @@ class AdminMessagesTest extends TestCase
         $this->getJson("/api/admin/messages/{$message->id}")
             ->assertNotFound()
             ->assertJsonPath('message', 'Ce message n\'existe plus : il a peut-être été supprimé.');
+    }
+
+    public function test_the_spam_folder_is_apart_and_never_counts_as_unread(): void
+    {
+        $this->signIn();
+        ContactMessage::factory()->create(['subject' => 'Vraie demande']);
+        $spam = ContactMessage::factory()->spam('links')->create(['subject' => 'Publicité']);
+
+        foreach (['', '?filtre=tous', '?filtre=non-lus'] as $query) {
+            $this->getJson("/api/admin/messages{$query}")
+                ->assertOk()
+                ->assertJsonPath('total', 1)
+                ->assertJsonPath('messages.0.subject', 'Vraie demande')
+                ->assertJsonPath('messages.0.spam', null)
+                ->assertJsonPath('unread', 1)
+                ->assertJsonPath('spam_unread', 1);
+        }
+        $this->getJson('/api/admin/messages?filtre=indesirables')
+            ->assertOk()
+            ->assertJsonPath('total', 1)
+            ->assertJsonPath('messages.0.subject', 'Publicité')
+            ->assertJsonPath('messages.0.spam', 'Il contient beaucoup de liens, ou des liens cachés dans du code.');
+        $this->getJson('/api/admin/messages/non-lus')->assertExactJson(['unread' => 1, 'notifications' => 0]);
+
+        $this->getJson("/api/admin/messages/{$spam->id}")->assertOk()->assertJsonPath('unread', 1)->assertJsonPath('spam_unread', 0);
+    }
+
+    public function test_a_message_can_be_put_in_the_spam_folder_and_back(): void
+    {
+        $this->signIn();
+        $message = ContactMessage::factory()->create();
+        AdminNotification::notifyNewMessage($message);
+
+        $this->patchJson("/api/admin/messages/{$message->id}", ['spam' => true])
+            ->assertOk()
+            ->assertJsonPath('notice', 'Message rangé dans « Indésirables ».')
+            ->assertJsonPath('message.spam', 'Vous l\'avez rangé ici.')
+            ->assertJsonPath('unread', 0);
+        $this->getJson('/api/admin/messages/non-lus')->assertExactJson(['unread' => 0, 'notifications' => 0]);
+
+        $this->patchJson("/api/admin/messages/{$message->id}", ['spam' => false])
+            ->assertOk()
+            ->assertJsonPath('notice', 'Message remis avec les autres.')
+            ->assertJsonPath('message.spam', null)
+            ->assertJsonPath('unread', 1);
+
+        $this->patchJson("/api/admin/messages/{$message->id}", [])->assertUnprocessable();
+    }
+
+    public function test_emptying_the_spam_folder_keeps_the_other_messages(): void
+    {
+        $this->signIn();
+        $message = ContactMessage::factory()->create();
+        ContactMessage::factory()->spam()->count(2)->create();
+
+        $this->deleteJson('/api/admin/messages/indesirables')
+            ->assertOk()
+            ->assertJsonPath('notice', '2 messages supprimés.')
+            ->assertJsonPath('spam_unread', 0);
+
+        $this->assertSame([$message->id], ContactMessage::query()->pluck('id')->all());
     }
 }

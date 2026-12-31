@@ -3,9 +3,12 @@
 namespace Tests\Feature;
 
 use App\Mail\ContactMessageReceived;
+use App\Models\AdminNotification;
 use App\Models\ContactMessage;
+use App\Support\SpamFilter;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class ContactMessageTest extends TestCase
@@ -113,16 +116,84 @@ class ContactMessageTest extends TestCase
     {
         $this->postJson('/api/contact', [...$this->validMessage(), 'lang' => 'xx'])->assertCreated();
 
-        $this->assertDatabaseHas('contact_messages', ['email' => 'giulia@example.com', 'lang' => null]);
+        $this->assertDatabaseHas('contact_messages', ['email' => 'giulia@example.com', 'lang' => null, 'spam_reason' => null]);
     }
 
-    public function test_a_robot_filling_the_hidden_field_gets_a_success_but_nothing_is_saved_or_sent(): void
+    /**
+     * @param  array<string, string|null>  $changes
+     */
+    #[DataProvider('suspectMessages')]
+    public function test_a_suspect_message_is_kept_in_the_spam_folder_without_email_or_notification(array $changes, string $reason): void
     {
-        $response = $this->postJson('/api/contact', [...$this->validMessage(), 'website' => 'http://spam.example']);
+        $this->postJson('/api/contact', [...$this->validMessage(), ...$changes])
+            ->assertCreated()
+            ->assertExactJson(['success' => true, 'code' => 'sent', 'message' => 'Message envoyé avec succès.']);
 
-        $response->assertCreated()->assertJsonPath('code', 'sent');
-        $this->assertDatabaseCount('contact_messages', 0);
+        $this->assertSame($reason, ContactMessage::query()->sole()->spam_reason);
+        $this->assertSame(0, AdminNotification::query()->count());
         Mail::assertNothingSent();
+    }
+
+    /**
+     * @return array<string, array{array<string, string|null>, string}>
+     */
+    public static function suspectMessages(): array
+    {
+        return [
+            'champ invisible rempli' => [['website' => 'http://spam.example'], 'hidden_field'],
+            'langue absente : pas envoyé par la page' => [['lang' => null], 'no_page'],
+            'trois liens' => [['message' => 'Voyez https://a.example, http://b.example et www.c.example !'], 'links'],
+            'lien en HTML' => [['message' => 'Cliquez <a href="//a.example">ici</a> maintenant.'], 'links'],
+            'lien de forum' => [['message' => 'Cliquez [url=//a.example]ici[/url] maintenant.'], 'links'],
+            'lien dans le nom' => [['name' => 'Gagnez www.a.example'], 'links'],
+        ];
+    }
+
+    /**
+     * @param  array<string, string>  $changes
+     */
+    #[DataProvider('normalMessages')]
+    public function test_an_unusual_but_normal_message_is_emailed(array $changes): void
+    {
+        $this->postJson('/api/contact', [...$this->validMessage(), ...$changes])->assertCreated();
+
+        $this->assertNull(ContactMessage::query()->sole()->spam_reason);
+        Mail::assertSentCount(1);
+    }
+
+    /**
+     * @return array<string, array{array<string, string>}>
+     */
+    public static function normalMessages(): array
+    {
+        return [
+            'deux liens' => [['message' => 'Notre agence : https://a.example et notre page www.b.example, merci.']],
+            'page traduite par le navigateur' => [['lang' => 'zh-Hant']],
+            'texte avec des signes' => [['message' => 'Nous sommes < 10 personnes [linkedin possible], prix a > b ?']],
+        ];
+    }
+
+    public function test_an_address_or_a_text_put_in_the_spam_folder_by_the_admin_goes_there_again(): void
+    {
+        ContactMessage::factory()->spam(SpamFilter::MANUAL)->create(['email' => 'pub@example.com', 'message' => 'Achetez nos services dès maintenant.']);
+
+        $this->postJson('/api/contact', [...$this->validMessage(), 'email' => 'pub@example.com'])->assertCreated();
+        $this->postJson('/api/contact', [...$this->validMessage(), 'email' => 'autre@example.com', 'message' => 'Achetez nos services dès maintenant.'])->assertCreated();
+        $this->postJson('/api/contact', $this->validMessage())->assertCreated();
+
+        $this->assertSame(['known', 'known', null], ContactMessage::query()->orderBy('id')->skip(1)->take(3)->pluck('spam_reason')->all());
+        Mail::assertSentCount(1);
+    }
+
+    public function test_an_address_put_back_with_the_others_is_trusted_again(): void
+    {
+        ContactMessage::factory()->spam(SpamFilter::MANUAL)->create(['email' => 'giulia@example.com']);
+        ContactMessage::factory()->create(['email' => 'giulia@example.com']);
+
+        $this->postJson('/api/contact', $this->validMessage())->assertCreated();
+
+        $this->assertNull(ContactMessage::query()->latest('id')->first()->spam_reason);
+        Mail::assertSentCount(1);
     }
 
     public function test_more_than_five_messages_per_minute_are_refused(): void

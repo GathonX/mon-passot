@@ -55,6 +55,8 @@ chaque écran. Les explications sont dans `back/config/admin_help.php` (un test 
 l'écran) ; la recherche est dans `back/app/Support/Admin/AdminSearch.php` et mène au champ (`#/s/accueil/textes/clé:en`).
 « Notifications » : la cloche de l'admin (nouveau message, e-mail qui n'a pas pu partir) et les adresses qui reçoivent
 un e-mail à chaque message (1 à 5, choisies dans l'admin ; aucune : `MAIL_TO_ADDRESS`), avec un e-mail d'essai.
+« Messages » a un dossier « Indésirables » : les messages suspects (`back/app/Support/SpamFilter.php`) y sont gardés, sans
+e-mail ni notification, et l'admin peut les remettre avec les autres. Le visiteur ne voit aucune différence.
 Quand un texte français change, les autres langues sont traduites automatiquement (MyMemory, gratuit) ;
 réglage dans `back/.env` : `TRANSLATION_PROVIDER` (`mymemory`, `libretranslate` ou `none`) et
 `MYMEMORY_EMAIL` (facultatif, quota plus grand). Seule la vraie traduction automatique est gardée, jamais les phrases

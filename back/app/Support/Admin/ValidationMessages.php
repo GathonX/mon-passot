@@ -10,6 +10,7 @@ final class ValidationMessages
     /** @var array<string, string|array<string, string>> */
     public const array FRENCH = [
         'required' => 'Ce champ est obligatoire.',
+        'required_without' => 'Ce champ est obligatoire.',
         'string' => 'Ce champ doit être un texte.',
         'array' => 'Format invalide.',
         'integer' => 'Indiquez un nombre entier (sans lettres ni espaces).',

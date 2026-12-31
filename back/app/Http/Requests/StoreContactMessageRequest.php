@@ -42,7 +42,8 @@ class StoreContactMessageRequest extends FormRequest
             'email' => ['required', 'string', 'email:filter', 'max:150'],
             'subject' => ['required', 'string', 'min:2', 'max:150'],
             'message' => ['required', 'string', 'min:10', 'max:5000'],
-            'lang' => ['nullable', 'string', 'max:5'],
+            // Celle de la page : un navigateur qui la traduit y met la sienne (« zh-Hant »).
+            'lang' => ['nullable', 'string', 'max:35'],
             'website' => ['nullable'],
         ];
     }

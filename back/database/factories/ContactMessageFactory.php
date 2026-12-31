@@ -31,4 +31,10 @@ class ContactMessageFactory extends Factory
     {
         return $this->state(fn (): array => ['read_at' => now()]);
     }
+
+    /** Un message rangé dans « Indésirables ». */
+    public function spam(string $reason = 'no_page'): static
+    {
+        return $this->state(fn (): array => ['spam_reason' => $reason]);
+    }
 }
