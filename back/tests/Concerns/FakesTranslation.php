@@ -2,6 +2,7 @@
 
 namespace Tests\Concerns;
 
+use GuzzleHttp\Promise\PromiseInterface;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
 
@@ -12,21 +13,37 @@ trait FakesTranslation
 {
     /**
      * Simule MyMemory. Par défaut, la traduction est « [langue] texte » ; un traducteur qui renvoie null échoue.
+     * Les phrases de `$memory` sont dans sa mémoire publique : comme le vrai service, il renvoie alors cette phrase-là
+     * sans calculer de traduction automatique.
      *
      * @param  (callable(string, string): ?string)|null  $translate
+     * @param  array<string, string>  $memory  phrase française => phrase enregistrée par quelqu'un d'autre
      */
-    protected function fakeTranslator(?callable $translate = null): void
+    protected function fakeTranslator(?callable $translate = null, array $memory = []): void
     {
         $translate ??= fn (string $text, string $lang): string => "[{$lang}] {$text}";
 
-        Http::fake(['api.mymemory.translated.net/*' => function (Request $request) use ($translate) {
+        Http::fake(['api.mymemory.translated.net/*' => function (Request $request) use ($translate, $memory) {
             $query = $this->queryOf($request);
+            if (isset($memory[$query['q']])) {
+                return $this->myMemoryAnswer($memory[$query['q']], 'Public_Corpora');
+            }
+
             $text = $translate($query['q'], explode('|', $query['langpair'])[1]);
 
             return $text === null
                 ? Http::response(['responseStatus' => 429, 'responseDetails' => 'MYMEMORY WARNING: YOU USED ALL AVAILABLE FREE TRANSLATIONS FOR TODAY', 'quotaFinished' => true], 429)
-                : Http::response(['responseStatus' => 200, 'responseData' => ['translatedText' => $text]]);
+                : $this->myMemoryAnswer($text, 'MT!');
         }]);
+    }
+
+    private function myMemoryAnswer(string $text, string $author): PromiseInterface
+    {
+        return Http::response([
+            'responseStatus' => 200,
+            'responseData' => ['translatedText' => $text],
+            'matches' => [['translation' => $text, 'created-by' => $author]],
+        ]);
     }
 
     /**

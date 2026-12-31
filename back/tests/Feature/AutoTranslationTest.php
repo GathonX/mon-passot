@@ -79,6 +79,59 @@ class AutoTranslationTest extends TestCase
         $this->assertSame($old['en'], $row->value_en);
     }
 
+    public function test_a_sentence_from_the_public_memory_of_the_service_is_never_used(): void
+    {
+        $sentence = 'Le coucher de soleil est magnifique.';
+        $this->fakeTranslator(memory: [$sentence => 'E\' uno splendido tramonto, Kenny.']);
+
+        $translations = Translator::fromConfig()->translate([
+            'known' => ['text' => $sentence, 'languages' => ['it', 'de']],
+            'new' => ['text' => 'Bienvenue au Mont Passot.', 'languages' => ['it']],
+        ]);
+
+        $this->assertSame(['it' => "[it] {$sentence}", 'de' => "[de] {$sentence}"], $translations['known']);
+        $this->assertSame(['it' => '[it] Bienvenue au Mont Passot.'], $translations['new']);
+        Http::assertSentCount(5);
+    }
+
+    public function test_the_machine_translation_is_preferred_to_the_sentence_put_forward_by_the_service(): void
+    {
+        Http::fake(['api.mymemory.translated.net/*' => Http::response([
+            'responseStatus' => 200,
+            'responseData' => ['translatedText' => 'Beautiful sunset'],
+            'matches' => [
+                ['translation' => 'Beautiful sunset', 'created-by' => 'MateCat'],
+                ['translation' => 'The sunset is beautiful.', 'created-by' => 'MT!'],
+            ],
+        ])]);
+
+        $translations = Translator::fromConfig()->translate(['a' => ['text' => 'Le coucher de soleil est magnifique.', 'languages' => ['en']]]);
+
+        $this->assertSame('The sunset is beautiful.', $translations['a']['en']);
+        Http::assertSentCount(1);
+    }
+
+    public function test_a_sentence_without_machine_translation_counts_as_a_failure(): void
+    {
+        $sentence = 'Le coucher de soleil est magnifique.';
+        $this->fakeTranslator(memory: [$sentence => 'Kenny', '{repere_1} '.$sentence => 'Kenny']);
+
+        $translations = Translator::fromConfig()->translate(['a' => ['text' => $sentence, 'languages' => ['it']]]);
+
+        $this->assertNull($translations['a']['it']);
+        Http::assertSentCount(2);
+    }
+
+    public function test_a_translation_that_lost_the_mark_put_before_the_sentence_is_refused(): void
+    {
+        $sentence = 'Le coucher de soleil est magnifique.';
+        $this->fakeTranslator(fn (): string => 'repere_1 Il tramonto è bellissimo.', memory: [$sentence => 'Kenny']);
+
+        $translations = Translator::fromConfig()->translate(['a' => ['text' => $sentence, 'languages' => ['it']]]);
+
+        $this->assertNull($translations['a']['it']);
+    }
+
     public function test_nothing_is_sent_when_automatic_translation_is_turned_off(): void
     {
         config(['services.translation.provider' => 'none']);

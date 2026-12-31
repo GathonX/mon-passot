@@ -50,7 +50,8 @@ ajouté avant `</body>` des pages publiées ; le pays vient du fuseau horaire de
 un e-mail à chaque message (1 à 5, choisies dans l'admin ; aucune : `MAIL_TO_ADDRESS`), avec un e-mail d'essai.
 Quand un texte français change, les autres langues sont traduites automatiquement (MyMemory, gratuit) ;
 réglage dans `back/.env` : `TRANSLATION_PROVIDER` (`mymemory`, `libretranslate` ou `none`) et
-`MYMEMORY_EMAIL` (facultatif, quota plus grand).
+`MYMEMORY_EMAIL` (facultatif, quota plus grand). Seule la vraie traduction automatique est gardée, jamais les phrases
+de la mémoire publique du service (sous-titres de films...).
 L'écran « Traductions » montre toutes les traductions (textes des pages, circuits, produits) pour les corriger ou les
 faire traduire, et la liste des mots jamais traduits (`back/app/Support/Admin/TranslationEntries.php`).
 
