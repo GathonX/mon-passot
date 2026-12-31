@@ -323,6 +323,11 @@ class PagesTest extends TestCase
         $hasLoadingScreen = str_contains($html, 'id="loader"');
         $this->assertSame($file !== 'index', $hasLoadingScreen, $file);
         $this->assertSame($hasLoadingScreen ? 1 : 0, substr_count($head, HeadTags::LATER), $file);
+        $this->assertSame(
+            $hasLoadingScreen ? 1 : 0,
+            preg_match('~classList\.add\(\'done\'\);[^}]*\}, Math\.max\(0, \d+ - performance\.now\(\)\)\);~', $html),
+            "{$file} : l'écran de chargement ajoute une attente une fois la page chargée",
+        );
     }
 
     #[DataProvider('pages')]
@@ -439,7 +444,8 @@ class PagesTest extends TestCase
     /**
      * Ajouts au HTML d'origine : l'icône, les polices, le réglage du curseur, les photos d'après l'ouverture et les balises
      * de partage sous le <title> (voir HeadTags), le comptage des visites avant </body> (voir Visits) et le chargement
-     * différé des photos et de la vidéo (loading="lazy").
+     * différé des photos et de la vidéo (loading="lazy"). L'écran de chargement a gardé sa durée d'origine, comptée depuis
+     * l'ouverture de la page et non plus ajoutée une fois tout chargé.
      */
     private function withoutHeadTagsAndLazyLoading(string $html): string
     {
@@ -448,6 +454,7 @@ class PagesTest extends TestCase
             ...array_map(Visits::script(...), array_keys(PageController::PAGES)),
         ], '', $html);
         $html = preg_replace('~<meta (?:property="og:|name="twitter:)[^>]*>\n~', '', $html) ?? '';
+        $html = preg_replace('~Math\.max\(0, (\d+) - performance\.now\(\)\)~', '$1', $html) ?? '';
 
         return str_replace(['<img loading="lazy" ', '<iframe loading="lazy" '], ['<img ', '<iframe '], $html);
     }

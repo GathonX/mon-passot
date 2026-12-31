@@ -341,7 +341,7 @@ document.addEventListener('click', () => {
         setTimeout(() => {
             loader.classList.add('done');
             document.body.style.overflow = '';
-        }, 1600);
+        }, Math.max(0, 1600 - performance.now()));
     });
     document.body.style.overflow = 'hidden';
 })();
