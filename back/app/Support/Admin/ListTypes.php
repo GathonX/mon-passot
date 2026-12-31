@@ -13,6 +13,8 @@ use Illuminate\Database\Eloquent\Model;
  * Les listes modifiables depuis l'admin : leur modèle, l'écran (section) où elles apparaissent, et leurs champs.
  * Les champs servent à la fois à valider ce qui est envoyé (ListItemForm) et à dessiner le formulaire dans l'admin.
  *
+ * `item` est le nom d'un élément (« Ajouter un circuit ») ; `feminine` : « Ajouter une image ».
+ *
  * Types de champ : text, textarea, url, email, icon (classe Font Awesome), image (chemin d'une image envoyée ;
  * « original » : la colonne de l'image d'origine), translated (5 langues ; « multiline » pour un texte long),
  * repeater (sous-liste, « fields » : ses champs).
@@ -23,7 +25,7 @@ use Illuminate\Database\Eloquent\Model;
 final class ListTypes
 {
     /**
-     * @return array<string, array{model: class-string<Model>, section: string, label: string, item: string, description: string, title: string, fields: list<array<string, mixed>>}>
+     * @return array<string, array{model: class-string<Model>, section: string, label: string, item: string, feminine?: bool, description: string, title: string, fields: list<array<string, mixed>>}>
      */
     public static function all(): array
     {
@@ -33,6 +35,7 @@ final class ListTypes
                 'section' => 'accueil',
                 'label' => 'Galerie photos',
                 'item' => 'image',
+                'feminine' => true,
                 'description' => 'Les images de la galerie, en bas de l\'Accueil.',
                 'title' => 'alt',
                 'fields' => [
@@ -108,11 +111,21 @@ final class ListTypes
     }
 
     /**
-     * @return array{model: class-string<Model>, section: string, label: string, item: string, description: string, title: string, fields: list<array<string, mixed>>}
+     * @return array{model: class-string<Model>, section: string, label: string, item: string, feminine?: bool, description: string, title: string, fields: list<array<string, mixed>>}
      */
     public static function get(string $type): array
     {
         return self::all()[$type] ?? abort(404, 'Liste inconnue.');
+    }
+
+    /**
+     * Le nom d'un élément avec son article : « un circuit », « une image ».
+     *
+     * @param  array<string, mixed>  $list
+     */
+    public static function withArticle(array $list): string
+    {
+        return (($list['feminine'] ?? false) ? 'une ' : 'un ').$list['item'];
     }
 
     /**

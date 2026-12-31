@@ -23,7 +23,7 @@ function announceUnread(count) {
     events.dispatchEvent(new CustomEvent('unread', { detail: count }));
 }
 
-export async function render(container, params) {
+export async function render(container, params, { setAddress }) {
     const state = { filter: 'tous', search: '', page: 1, data: null, openId: params.id ? Number(params.id) : null };
 
     container.append(el(`
@@ -100,7 +100,7 @@ export async function render(container, params) {
 
     async function open(id) {
         state.openId = id;
-        history.replaceState(null, '', `#/messages/${id}`);
+        setAddress(`/messages/${id}`);
         root.classList.add('is-reading');
         listEl.querySelectorAll('.inbox-item').forEach((item) => item.classList.toggle('active', Number(item.dataset.id) === id));
         reader.innerHTML = '<div class="loading">Chargement…</div>';
@@ -181,7 +181,7 @@ export async function render(container, params) {
 
     function closeReader() {
         state.openId = null;
-        history.replaceState(null, '', '#/messages');
+        setAddress('/messages');
         root.classList.remove('is-reading');
         listEl.querySelectorAll('.inbox-item.active').forEach((item) => item.classList.remove('active'));
         drawEmptyReader();

@@ -3,19 +3,25 @@
  * Chaque écran est un module de views/ qui exporte render(container, params, context).
  */
 import { api, session, sharedActivity, whenSessionExpires, ApiError } from './api.js';
-import { toast, withLoading, escapeHtml, confirmDialog } from './ui.js';
+import { toast, withLoading, escapeHtml, confirmDialog, reveal } from './ui.js';
 import { events, refreshPending, refreshUnread, hasUnsaved, clearUnsaved } from './store.js';
 import { openPreview, openPublish } from './components/publish.js';
 import { setupBell } from './components/bell.js';
+import { setupHelp } from './components/help.js';
+import { closeSearch, rememberScreen, setupSearch } from './components/search.js';
 
 /**
  * Les écrans : chemin (après #), titre, icône, module de views/. Les écrans de modification du site sont ajoutés
  * à la connexion, d'après la liste de l'API (un par page, plus « Tout le site »).
+ *
+ * Certaines adresses montrent un endroit précis d'un écran (recherche, aide) : « :target », géré par l'écran, ou
+ * « :anchor », la partie marquée data-anchor. L'écran ouvert, l'adresse redevient celle de l'écran (voir route()).
  */
 const ROUTES = [
     { section: null, path: '/', title: 'Tableau de bord', icon: 'fa-gauge-high', view: 'dashboard' },
     { path: '/s/:key', title: 'Modifier', view: 'section', hidden: true },
     { path: '/s/:key/:tab', title: 'Modifier', view: 'section', hidden: true },
+    { path: '/s/:key/:tab/:target', title: 'Modifier', view: 'section', hidden: true },
 ];
 const BASE_ROUTES = [...ROUTES];
 const INBOX_ROUTES = [
@@ -28,16 +34,23 @@ const SETTINGS_ROUTES = [
     { section: 'Réglages', path: '/traductions', title: 'Traductions', icon: 'fa-language', view: 'translations', description: 'Relire et corriger les traductions, mots jamais traduits' },
     { section: 'Réglages', path: '/historique', title: 'Historique et sauvegarde', icon: 'fa-clock-rotate-left', view: 'history', description: 'Revenir en arrière après une erreur, télécharger une copie du site' },
     { section: 'Réglages', path: '/compte', title: 'Mon compte', icon: 'fa-user-gear', view: 'account', description: 'Votre nom, votre adresse e-mail, votre mot de passe' },
+    { section: 'Réglages', path: '/aide', title: 'Aide', icon: 'fa-circle-question', view: 'help', description: 'Comment faire, pas à pas' },
 ];
+/** Les parties d'un écran : #/historique/sauvegarde. */
+const ANCHOR_ROUTES = [...INBOX_ROUTES, ...SETTINGS_ROUTES]
+    .filter((item) => !item.hidden && item.path !== '/messages')
+    .map(({ path, title, view }) => ({ path: `${path}/:anchor`, title, view, hidden: true }));
 
 const $ = (id) => document.getElementById(id);
-const state = { account: null, idleMinutes: 40, lastActivity: Date.now(), lastPing: Date.now(), lastUnread: Date.now(), cleanup: null };
+const state = { account: null, idleMinutes: 40, lastActivity: Date.now(), lastPing: Date.now(), lastUnread: Date.now(), cleanup: null, visit: 0 };
 
 // ---------- Connexion ----------
 
 function showLogin(message) {
     state.account = null;
     bell.reset();
+    help.reset();
+    closeSearch();
     $('app').hidden = true;
     $('login').hidden = false;
     $('idleModal').hidden = true;
@@ -75,7 +88,7 @@ async function loadSections() {
         key: section.key,
         page: section.page,
         pending: section.pending,
-    })), ...INBOX_ROUTES, ...SETTINGS_ROUTES);
+    })), ...INBOX_ROUTES, ...SETTINGS_ROUTES, ...ANCHOR_ROUTES);
 }
 
 $('loginForm').addEventListener('submit', async (event) => {
@@ -157,8 +170,24 @@ function match(path) {
     return null;
 }
 
+/** Change l'adresse sans recharger l'écran (il est déjà ouvert). */
+function setAddress(path) {
+    history.replaceState(null, '', `#${path}`);
+    currentHash = location.hash;
+}
+
+/** Retient l'écran ouvert, proposé ensuite par la recherche. */
+function remember(path) {
+    const [, tabPath] = path.match(/^(\/s\/[^/]+\/[^/]+)/) || [];
+    const screen = ROUTES.filter((item) => !item.hidden && item.path !== '/').find((item) => path === item.path || path.startsWith(`${item.path}/`));
+    if (!screen) return;
+    const tab = tabPath && document.querySelector('.view .section-head .tab.active')?.textContent.trim();
+    rememberScreen({ path: tab ? tabPath : screen.path, title: tab ? `${screen.title} · ${tab}` : screen.title, icon: screen.icon });
+}
+
 async function route() {
     if (!state.account) return;
+    const visit = ++state.visit;
     const path = location.hash.replace(/^#/, '') || '/';
     const found = match(path) || match('/');
     state.cleanup?.();
@@ -177,8 +206,18 @@ async function route() {
         state.cleanup = await module.render(view, found.params, {
             setTitle: (title) => { $('pageTitle').textContent = title; },
             setActions: (...nodes) => $('topbarActions').replaceChildren(...nodes),
+            setAddress,
             routes: ROUTES,
         }) || null;
+        if (visit !== state.visit) return;
+        remember(path);
+        const { anchor, target } = found.params;
+        if (anchor) {
+            const part = view.querySelector(`[data-anchor="${CSS.escape(anchor)}"]`);
+            reveal(part, part?.querySelector('input'));
+        }
+        // Une fois l'endroit montré, l'adresse redevient celle de l'écran : il n'est pas montré de nouveau après « Publier ».
+        if (anchor || target) setAddress(path.slice(0, path.lastIndexOf('/')));
     } catch (e) {
         if (e instanceof ApiError && e.status === 401) return;
         view.innerHTML = `<div class="card empty"><i class="fas fa-exclamation-triangle"></i>${escapeHtml(e.message || 'Cet écran n\'a pas pu être chargé.')}<p><button type="button" class="btn btn-ghost" id="retry">Réessayer</button></p></div>`;
@@ -231,6 +270,8 @@ events.addEventListener('unread', ({ detail }) => setBadge('messages', detail));
 events.addEventListener('notifications', ({ detail }) => setBadge('notifications', detail));
 
 const bell = setupBell();
+const help = setupHelp();
+setupSearch(() => !!state.account);
 
 events.addEventListener('pending', ({ detail }) => {
     $('publishCount').textContent = detail.total;

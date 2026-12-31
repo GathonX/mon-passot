@@ -20,7 +20,7 @@ export async function render(container) {
                     <small class="field-hint">C'est l'adresse à taper pour vous connecter.</small></label>
             </section>
 
-            <section class="card">
+            <section class="card" data-anchor="mot-de-passe">
                 <div class="card-head"><div><h2><i class="fas fa-key"></i> Mot de passe</h2><p>Laissez vide pour garder votre mot de passe actuel.</p></div></div>
                 <label class="field"><span>Nouveau mot de passe</span><span class="password"><input type="password" name="password" minlength="10" autocomplete="new-password">${PASSWORD_TOGGLE}</span>
                     <small class="field-hint">10 caractères au moins. Les autres sessions ouvertes (autre ordinateur, téléphone) seront fermées.</small></label>

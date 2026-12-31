@@ -36,6 +36,7 @@ class ListController extends Controller
             'type' => $type,
             'label' => $list['label'],
             'item' => $list['item'],
+            'item_with_article' => ListTypes::withArticle($list),
             'description' => $list['description'],
             'fields' => ListTypes::withFormats($list['fields']),
             'items' => $items->map(fn (Model $item): array => $this->item($type, $item)),
@@ -57,7 +58,7 @@ class ListController extends Controller
         ])->save();
 
         return response()->json([
-            'message' => ucfirst($list['item']).' ajouté : il apparaîtra sur le site à la publication.'.($translation['translated'] > 0 ? ' Textes traduits automatiquement.' : ''),
+            'message' => ucfirst($list['item']).(($list['feminine'] ?? false) ? ' ajoutée : elle' : ' ajouté : il').' apparaîtra sur le site à la publication.'.($translation['translated'] > 0 ? ' Textes traduits automatiquement.' : ''),
             'warning' => AutoTranslation::warning($translation['failed']),
             'item' => $this->item($type, $item),
         ], 201);

@@ -4,7 +4,7 @@
  * l'est encore (et la suppression peut être annulée).
  */
 import { api, ApiError } from '../api.js';
-import { el, escapeHtml, toast, withLoading, confirmDialog } from '../ui.js';
+import { el, escapeHtml, reveal, toast, withLoading, confirmDialog } from '../ui.js';
 import { buildForm, toFormData } from './form.js';
 import { refreshPending, setUnsaved } from '../store.js';
 
@@ -17,8 +17,10 @@ const STATUS = {
 /**
  * @param {HTMLElement} container
  * @param {string} type
+ * @param {string} [target]  ce qu'il faut ouvrir : « nouveau », « 3 » (un élément), « 3:points.1.text » (un de ses champs),
+ *                           « 3:title:en » (dans une langue)
  */
-export async function renderList(container, type) {
+export async function renderList(container, type, target = '') {
     let list = await api(`/lists/${type}`);
     const root = el(`
         <section class="card list-editor">
@@ -27,16 +29,17 @@ export async function renderList(container, type) {
                     <h3>${escapeHtml(list.label)}</h3>
                     <p class="card-sub">${escapeHtml(list.description)}</p>
                 </div>
-                <button type="button" class="btn btn-gold btn-small" data-action="add"><i class="fas fa-plus"></i> Ajouter un ${escapeHtml(list.item)}</button>
+                <button type="button" class="btn btn-gold btn-small" data-action="add"><i class="fas fa-plus"></i> Ajouter ${escapeHtml(list.item_with_article)}</button>
             </div>
             <ol class="list-items"></ol>
         </section>`);
     container.append(root);
     const itemsEl = root.querySelector('.list-items');
+    let closeEditor = () => {};
 
     function draw() {
         itemsEl.replaceChildren(...list.items.map(row));
-        if (!list.items.length) itemsEl.append(el(`<li class="empty"><i class="fas fa-inbox"></i>Aucun élément. Ajoutez le premier avec « Ajouter un ${escapeHtml(list.item)} ».</li>`));
+        if (!list.items.length) itemsEl.append(el(`<li class="empty"><i class="fas fa-inbox"></i>Aucun élément. Utilisez « Ajouter ${escapeHtml(list.item_with_article)} ».</li>`));
     }
 
     function row(item) {
@@ -113,7 +116,7 @@ export async function renderList(container, type) {
         itemsEl.querySelectorAll('.list-item')[index]?.querySelector(`[data-move="${direction}"]:not([disabled])`)?.focus();
     }
 
-    function openEditor(item = null) {
+    function openEditor(item = null, path = '', lang = '') {
         const form = buildForm(list.fields, item?.values || {}, item?.media || {});
         const unsavedId = `list:${type}`;
         const modal = el(`
@@ -128,7 +131,7 @@ export async function renderList(container, type) {
                     </div>
                 </form>
             </div>`);
-        modal.querySelector('h2 span').textContent = item ? `Modifier « ${item.title || list.item} »` : `Ajouter un ${list.item}`;
+        modal.querySelector('h2 span').textContent = item ? `Modifier « ${item.title || list.item} »` : `Ajouter ${list.item_with_article}`;
         modal.querySelector('.modal-body').append(form.element);
         const card = modal.querySelector('form');
         let changed = false;
@@ -144,6 +147,7 @@ export async function renderList(container, type) {
             document.removeEventListener('keydown', onKey);
             modal.remove();
         };
+        closeEditor = () => close(true);
         const onKey = (event) => {
             if (event.key === 'Escape' && document.body.lastElementChild === modal) close();
         };
@@ -179,9 +183,30 @@ export async function renderList(container, type) {
         });
 
         document.body.append(modal);
-        card.querySelector('input:not([type=file]), textarea')?.focus();
+        const field = path && [...card.querySelectorAll('.field[data-path]')].find((node) => node.dataset.path === path);
+        if (field) {
+            if (lang) field.showLang?.(lang);
+            reveal(field, field.querySelector('input:not([type=file]):not([hidden]), textarea:not([hidden]), rich-text:not([hidden])'));
+        } else if (matchMedia('(hover: hover)').matches) {
+            // Pas sur téléphone : le clavier cacherait la moitié du formulaire.
+            card.querySelector('input:not([type=file]), textarea, rich-text')?.focus();
+        }
+    }
+
+    function openTarget() {
+        const [id, path, lang] = target.split(':');
+        if (id === 'nouveau') return openEditor();
+        const index = list.items.findIndex((item) => String(item.id) === id);
+        if (index < 0) return toast('Cet élément n\'existe plus.', 'info');
+        // Un élément supprimé (pas encore publié) ne s'ouvre pas : on montre sa ligne, avec « Annuler la suppression ».
+        reveal(itemsEl.children[index]);
+        if (list.items[index].status !== 'deleted') openEditor(list.items[index], path, lang);
     }
 
     root.querySelector('[data-action="add"]').addEventListener('click', () => openEditor());
     draw();
+    if (target) openTarget();
+
+    // Un autre écran s'ouvre (bouton « précédent » du navigateur) : le formulaire ouvert ne reste pas au-dessus.
+    return () => closeEditor();
 }

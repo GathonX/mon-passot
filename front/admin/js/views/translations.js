@@ -22,7 +22,7 @@ export async function render(container) {
         <div class="translations">
             <p class="intro">Quand un texte français change, les autres langues sont traduites automatiquement. Ici, vous voyez toutes les traductions du site au même endroit : relisez-les, corrigez-les, ou faites traduire ce qui manque. Rien ne change sur le site avant « Publier ».</p>
 
-            <section class="card">
+            <section class="card" data-anchor="mots">
                 <div class="card-head"><div><h2><i class="fas fa-shield-halved"></i> Mots jamais traduits</h2><p>Ces mots restent tels quels dans toutes les langues, partout sur le site : noms de lieux, de personnes, de marques.</p></div></div>
                 <ul class="kept-words"></ul>
                 <form class="kept-form" novalidate>

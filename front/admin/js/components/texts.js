@@ -3,7 +3,7 @@
  * chaque bloc s'enregistre avec son bouton. Rien n'est public avant « Publier ».
  */
 import { api, ApiError } from '../api.js';
-import { el, escapeHtml, toast, withLoading } from '../ui.js';
+import { el, escapeHtml, reveal, toast, withLoading } from '../ui.js';
 import { LANGUAGES, showFieldErrors } from './form.js';
 import { refreshPending, setUnsaved } from '../store.js';
 import { plainText, renderRich } from './rich.js';
@@ -11,8 +11,9 @@ import { plainText, renderRich } from './rich.js';
 /**
  * @param {HTMLElement} container
  * @param {{key: string, texts: Array<object>}} section
+ * @param {string} [target]  le texte à montrer (« hero_title », « hero_title:en » pour l'anglais)
  */
-export function renderTexts(container, section) {
+export function renderTexts(container, section, target = '') {
     let lang = 'fr';
     let texts = section.texts;
     const dirty = new Set();
@@ -185,7 +186,13 @@ export function renderTexts(container, section) {
         if (event.target.tagName === 'TEXTAREA') autosize(event.target);
     });
 
+    const [targetKey, targetLang] = target.split(':');
+    if (LANGUAGES.some((l) => l.code === targetLang)) lang = targetLang;
     draw();
+    if (targetKey) {
+        const field = [...root.querySelectorAll('.text-field')].find((node) => node.dataset.path === targetKey);
+        reveal(field, field?.querySelector('[data-key]:not([hidden])'));
+    }
 
     return () => dirty.forEach((id) => setUnsaved(id, false));
 }

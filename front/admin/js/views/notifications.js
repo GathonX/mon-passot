@@ -25,7 +25,7 @@ export async function render(container) {
                 <ul class="notif-items"></ul>
             </section>
 
-            <form class="card notif-recipients" novalidate>
+            <form class="card notif-recipients" data-anchor="adresses" novalidate>
                 <div class="card-head"><div><h2><i class="fas fa-envelope-open-text"></i> Qui reçoit les e-mails</h2><p>À chaque nouveau message envoyé depuis la page Contact, un e-mail part vers ces adresses (5 au maximum).</p></div></div>
                 <div class="recipient-list"></div>
                 <button type="button" class="btn btn-ghost" data-action="add"><i class="fas fa-plus"></i> Ajouter une adresse</button>

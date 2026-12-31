@@ -4,11 +4,13 @@ use App\Http\Controllers\Admin\AccountController;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\BackupController;
 use App\Http\Controllers\Admin\DraftController;
+use App\Http\Controllers\Admin\HelpController;
 use App\Http\Controllers\Admin\HistoryController;
 use App\Http\Controllers\Admin\ListController;
 use App\Http\Controllers\Admin\MessageController;
 use App\Http\Controllers\Admin\NotificationController;
 use App\Http\Controllers\Admin\PreviewController;
+use App\Http\Controllers\Admin\SearchController;
 use App\Http\Controllers\Admin\SectionController;
 use App\Http\Controllers\Admin\TranslationController;
 use App\Http\Controllers\Admin\VisitStatsController;
@@ -82,6 +84,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/notifications/recipients', [NotificationController::class, 'recipients'])->name('notifications.recipients');
         Route::put('/notifications/recipients', [NotificationController::class, 'updateRecipients'])->name('notifications.recipients.update');
         Route::post('/notifications/recipients/test', [NotificationController::class, 'test'])->middleware('throttle:5,1')->name('notifications.recipients.test');
+
+        Route::get('/search', SearchController::class)->name('search');
+        Route::get('/help', HelpController::class)->name('help');
 
         Route::get('/visits', [VisitStatsController::class, 'index'])->name('visits.index');
 

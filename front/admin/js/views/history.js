@@ -25,7 +25,7 @@ export async function render(container, params, { routes }) {
             <p class="intro">Avant chaque publication ou annulation, l'état de l'écran est gardé ici. Après une erreur, revenez en arrière en un clic : le retour en arrière s'annule de la même façon. Les ${first.keep} dernières actions de chaque écran sont gardées.</p>
 
             <div class="history-tools">
-                <section class="card">
+                <section class="card" data-anchor="sauvegarde">
                     <div class="card-head"><div><h2><i class="fas fa-download"></i> Sauvegarde</h2><p>Une copie de tout le contenu du site, à garder sur votre ordinateur.</p></div></div>
                     <div class="backup-buttons">
                         <button type="button" class="btn btn-primary" data-backup="1"><i class="fas fa-file-zipper"></i> Sauvegarde complète <span class="backup-size" data-size="full"></span></button>
@@ -34,7 +34,7 @@ export async function render(container, params, { routes }) {
                     <p class="field-hint backup-note">Complète : les textes et les images envoyées depuis l'administration. Les messages des visiteurs et les mots de passe n'y sont jamais mis.</p>
                 </section>
 
-                <form class="card point-form" novalidate>
+                <form class="card point-form" data-anchor="point" novalidate>
                     <div class="card-head"><div><h2><i class="fas fa-bookmark"></i> Point de restauration</h2><p>Avant de gros changements, gardez l'état actuel sous un nom. Il n'est jamais effacé automatiquement.</p></div></div>
                     <label class="field"><span>Nom du point</span><input type="text" name="label" maxlength="120" placeholder="Par exemple : Avant les changements de janvier"></label>
                     <div class="point-row">

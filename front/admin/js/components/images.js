@@ -3,15 +3,16 @@
  * description, revenir à l'image d'origine. Rien n'est public avant « Publier ».
  */
 import { api, ApiError } from '../api.js';
-import { el, escapeHtml, toast, withLoading, confirmDialog } from '../ui.js';
+import { el, escapeHtml, reveal, toast, withLoading, confirmDialog } from '../ui.js';
 import { prepareImage, ImageError } from '../resize.js';
 import { refreshPending, setUnsaved } from '../store.js';
 
 /**
  * @param {HTMLElement} container
  * @param {{key: string, images: Array<object>}} section
+ * @param {string} [target]  l'image à montrer
  */
-export function renderImages(container, section) {
+export function renderImages(container, section, target = '') {
     const groups = new Map();
     section.images.forEach((image) => {
         if (!groups.has(image.group)) groups.set(image.group, []);
@@ -27,12 +28,14 @@ export function renderImages(container, section) {
     }
     if (!groups.size) root.append(el('<div class="card empty"><i class="fas fa-image"></i>Cet écran n\'a pas d\'image à modifier.</div>'));
     container.append(root);
+    if (target) reveal([...root.querySelectorAll('.image-tile')].find((tile) => tile.dataset.key === target));
 
     return () => section.images.forEach((image) => setUnsaved(`image:${section.key}:${image.key}`, false));
 }
 
 function imageTile(sectionKey, image) {
     const tile = el('<article class="image-tile"></article>');
+    tile.dataset.key = image.key;
     const unsavedId = `image:${sectionKey}:${image.key}`;
 
     function draw() {

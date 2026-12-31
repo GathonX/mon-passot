@@ -3,27 +3,10 @@
  * écran, à mettre en ligne ou à annuler.
  */
 import { api, ApiError } from '../api.js';
-import { el, escapeHtml, toast, withLoading, confirmDialog } from '../ui.js';
+import { el, escapeHtml, openModal, toast, withLoading, confirmDialog } from '../ui.js';
 import { refreshPending } from '../store.js';
 
 const STATUS_LABELS = { new: 'Ajouté', modified: 'Modifié', deleted: 'Supprimé' };
-
-function openModal(html, { onClose } = {}) {
-    const modal = el(`<div class="modal" role="dialog" aria-modal="true">${html}</div>`);
-    const close = () => {
-        modal.remove();
-        document.removeEventListener('keydown', onKey);
-        onClose?.();
-    };
-    const onKey = (event) => {
-        if (event.key === 'Escape' && document.body.lastElementChild === modal) close();
-    };
-    modal.addEventListener('mousedown', (event) => { if (event.target === modal) close(); });
-    modal.addEventListener('click', (event) => { if (event.target.closest('[data-close]')) close(); });
-    document.addEventListener('keydown', onKey);
-    document.body.append(modal);
-    return { modal, close };
-}
 
 /**
  * L'aperçu : la page choisie dans un cadre, avec les brouillons appliqués.

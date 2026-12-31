@@ -59,9 +59,18 @@
             <button type="button" class="icon-btn menu-btn" id="menuButton" aria-label="Menu"><i class="fas fa-bars"></i></button>
             <h1 class="topbar-title" id="pageTitle">Tableau de bord</h1>
             <div class="topbar-actions" id="topbarActions"></div>
+            <button type="button" class="btn btn-ghost btn-small search-btn" id="searchButton" aria-label="Rechercher" title="Rechercher dans l'administration (Ctrl+K)"><i class="fas fa-search"></i> <span>Rechercher</span></button>
             <div class="topbar-publish">
-                <button type="button" class="btn btn-ghost btn-small" id="previewButton" title="Voir le site avec les modifications pas encore publiées"><i class="fas fa-eye"></i> <span>Aperçu</span></button>
+                <button type="button" class="btn btn-ghost btn-small" id="previewButton" aria-label="Aperçu" title="Voir le site avec les modifications pas encore publiées"><i class="fas fa-eye"></i> <span>Aperçu</span></button>
                 <button type="button" class="btn btn-gold btn-small" id="publishButton"><i class="fas fa-cloud-arrow-up"></i> <span>Publier</span> <b class="publish-count" id="publishCount" hidden></b></button>
+            </div>
+            <div class="bell" id="helper">
+                <button type="button" class="icon-btn" id="helpButton" aria-label="Aide sur cet écran" aria-expanded="false" aria-controls="helpPanel" title="Aide sur cet écran"><i class="fas fa-circle-question"></i></button>
+                <div class="bell-panel help-panel" id="helpPanel" role="dialog" aria-label="Aide sur cet écran" hidden>
+                    <div class="bell-head"><b>Aide sur cet écran</b></div>
+                    <div class="help-items" id="helpItems"></div>
+                    <a href="#/aide" class="bell-all">Voir toute l'aide</a>
+                </div>
             </div>
             <div class="bell" id="bell">
                 <button type="button" class="icon-btn bell-btn" id="bellButton" aria-label="Notifications" aria-expanded="false" aria-controls="bellPanel" title="Notifications"><i class="fas fa-bell"></i><b class="bell-count" id="bellCount" hidden></b></button>

@@ -1,9 +1,10 @@
 /**
  * Un écran de modification (une page du site, ou « Tout le site ») : onglets Textes, Images, ses listes, et pour
- * « Tout le site » les coordonnées. L'onglet ouvert est dans l'adresse : #/s/accueil/images.
+ * « Tout le site » les coordonnées. L'onglet ouvert est dans l'adresse (#/s/accueil/images) ; la recherche ajoute ce qu'il
+ * faut montrer dans cet onglet (#/s/accueil/images/hero_1).
  */
 import { api, ApiError } from '../api.js';
-import { el, escapeHtml, toast, withLoading } from '../ui.js';
+import { el, escapeHtml, reveal, toast, withLoading } from '../ui.js';
 import { showFieldErrors } from '../components/form.js';
 import { renderTexts } from '../components/texts.js';
 import { renderImages } from '../components/images.js';
@@ -41,21 +42,20 @@ export async function render(container, params, { setTitle, setActions }) {
         body.append(el('<div class="card empty"><i class="fas fa-check"></i>Rien à modifier sur cet écran.</div>'));
         return null;
     }
-    if (current.id === 'textes') return renderTexts(body, section);
-    if (current.id === 'images') return renderImages(body, section);
-    if (current.id === 'coordonnees') return renderSettings(body, section.settings);
-    await renderList(body, current.list.type);
-    return () => setUnsaved(`list:${current.list.type}`, false);
+    if (current.id === 'textes') return renderTexts(body, section, params.target);
+    if (current.id === 'images') return renderImages(body, section, params.target);
+    if (current.id === 'coordonnees') return renderSettings(body, section.settings, params.target);
+    return renderList(body, current.list.type, params.target);
 }
 
 const SETTINGS_FIELDS = [
     { name: 'phone', label: 'Téléphone', type: 'tel', icon: 'fa-phone', hint: 'Affiché tel quel, et utilisé pour le lien d\'appel.' },
-    { name: 'email', label: 'Adresse e-mail', type: 'email', icon: 'fa-envelope', hint: 'Affichée sur le site. Les messages du formulaire de contact sont envoyés à l\'adresse réglée sur le serveur.' },
+    { name: 'email', label: 'Adresse e-mail', type: 'email', icon: 'fa-envelope', hint: 'Affichée sur le site. Pour choisir qui reçoit les messages du formulaire : écran « Notifications ».' },
     { name: 'facebook_url', label: 'Page Facebook', type: 'url', icon: 'fa-facebook-f', brand: true, hint: 'Vide : l\'icône ne mène nulle part.' },
     { name: 'instagram_url', label: 'Compte Instagram', type: 'url', icon: 'fa-instagram', brand: true, hint: 'Vide : l\'icône ne mène nulle part.' },
 ];
 
-function renderSettings(container, settings) {
+function renderSettings(container, settings, target = '') {
     const form = el(`
         <form class="card settings-form" novalidate>
             <div class="card-head">
@@ -101,6 +101,7 @@ function renderSettings(container, settings) {
         }
     });
     container.append(form);
+    if (target) reveal([...form.querySelectorAll('.field')].find((field) => field.dataset.path === target), form.elements[target]);
 
     return () => setUnsaved('settings', false);
 }

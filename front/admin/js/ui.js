@@ -78,6 +78,44 @@ export function confirmDialog({ title, message, confirm = 'Confirmer', danger = 
     });
 }
 
+/**
+ * Une fenêtre au-dessus de l'écran : se ferme avec Échap, un clic à côté ou un bouton [data-close].
+ * @returns {{modal: HTMLElement, close: () => void}}
+ */
+export function openModal(html, { onClose } = {}) {
+    const modal = el(`<div class="modal" role="dialog" aria-modal="true">${html}</div>`);
+    const close = () => {
+        modal.remove();
+        document.removeEventListener('keydown', onKey);
+        onClose?.();
+    };
+    const onKey = (event) => {
+        if (event.key === 'Escape' && document.body.lastElementChild === modal) close();
+    };
+    modal.addEventListener('mousedown', (event) => { if (event.target === modal) close(); });
+    modal.addEventListener('click', (event) => { if (event.target.closest('[data-close]')) close(); });
+    document.addEventListener('keydown', onKey);
+    document.body.append(modal);
+    return { modal, close };
+}
+
+/**
+ * Montre un endroit de l'écran, demandé depuis la recherche ou l'aide : il vient au milieu et reste entouré un instant.
+ * Le curseur va dans son champ, sauf sur téléphone (le clavier cacherait la moitié de l'écran).
+ */
+export function reveal(node, input = null) {
+    if (!node) return;
+    if (node.tagName === 'DETAILS') node.open = true;
+    const show = () => {
+        node.scrollIntoView({ block: node.offsetHeight > window.innerHeight * 0.6 ? 'start' : 'center' });
+        if (matchMedia('(hover: hover)').matches) input?.focus({ preventScroll: true });
+    };
+    // Après la mise à la bonne hauteur des champs (voir autosize), qui déplace la suite de l'écran.
+    requestAnimationFrame(() => requestAnimationFrame(show));
+    node.classList.add('is-found');
+    setTimeout(() => node.classList.remove('is-found'), 3500);
+}
+
 /** Affiche les erreurs d'un formulaire renvoyées par l'API (erreurs par champ, sinon un message général). */
 export function showErrors(form, error) {
     form.querySelectorAll('.is-invalid').forEach((node) => node.classList.remove('is-invalid'));
