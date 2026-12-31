@@ -1,0 +1,32 @@
+/* =========================================================
+   PAGE D'ACCUEIL SUR TÉLÉPHONE ET TABLETTE — réglage ajouté le 31/12/2026, par-dessus le style d'origine
+   (Accueil.css ne change pas).
+
+   La page était plus large que l'écran : le bouton du menu (☰) et celui du retour en haut étaient hors de l'écran.
+   Les sélecteurs commencent par « html » pour passer avant les règles de la page.
+   Sur ordinateur, rien ne change.
+========================================================= */
+
+/* Les photos suivantes des deux carrousels, rangées à droite de l'écran, n'élargissent plus la page.
+   (« hidden » pour les téléphones anciens, qui ne connaissent pas « clip ».) */
+@media (max-width: 900px), (pointer: coarse) {
+    html .musee,
+    html .stations { overflow-x: hidden; overflow-x: clip; }
+}
+
+/* Le bouton vert ne tient pas dans la barre du haut : masqué, comme sur les autres pages.
+   Le menu mène à la même page (Circuits). */
+@media (max-width: 768px) {
+    html .nav-button { display: none; }
+    html .lang-dropdown { margin-left: auto; }
+}
+
+/* Téléphone tourné : le menu complet est affiché, le bouton vert ne tient pas non plus. */
+@media (pointer: coarse) and (min-width: 901px) and (max-width: 1023px) {
+    html .nav-button { display: none; }
+}
+
+/* Très petits téléphones : en allemand, un mot du titre « Ein geschichtsträchtiger Ort » dépassait de 5 px (34 px → 32 px). */
+@media (max-width: 340px) {
+    html .section-title { font-size: 32px; }
+}

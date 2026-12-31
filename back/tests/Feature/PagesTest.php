@@ -390,6 +390,18 @@ class PagesTest extends TestCase
         $this->assertStringContainsString('html .cursor-ring { display: none; }', $css);
     }
 
+    public function test_only_the_home_page_gets_the_phone_adjustment(): void
+    {
+        foreach (PageController::PAGES as $file) {
+            $html = $this->get($this->urlOf($file))->assertOk()->getContent();
+            $head = substr($html, 0, (int) strpos($html, '</head>'));
+
+            $this->assertSame($file === 'Accueil' ? 1 : 0, substr_count($head, HeadTags::PHONE), $file);
+        }
+
+        $this->assertFileExists(base_path('../front/Css/Telephone.css'));
+    }
+
     public function test_every_element_whose_page_hides_the_mouse_arrow_gets_it_back(): void
     {
         $restored = file_get_contents(base_path('../front/Css/Curseur.css'));
@@ -454,15 +466,15 @@ class PagesTest extends TestCase
     }
 
     /**
-     * Ajouts au HTML d'origine : l'icône, les polices, le réglage du curseur, les photos d'après l'ouverture et les balises
-     * de partage sous le <title> (voir HeadTags), le comptage des visites et le bouton de l'administrateur connecté avant
+     * Ajouts au HTML d'origine : l'icône, les polices, les réglages du curseur et du téléphone, les photos d'après l'ouverture et les
+     * balises de partage sous le <title> (voir HeadTags), le comptage des visites et le bouton de l'administrateur connecté avant
      * </body> (voir Visits et AdminButton) et le chargement différé des photos et de la vidéo (loading="lazy"). L'écran de
      * chargement a gardé sa durée d'origine, comptée depuis l'ouverture de la page et non plus ajoutée une fois tout chargé.
      */
     private function withoutHeadTagsAndLazyLoading(string $html): string
     {
         $html = str_replace([
-            HeadTags::ICONS, HeadTags::fonts(), HeadTags::CURSOR, HeadTags::LATER,
+            HeadTags::ICONS, HeadTags::fonts(), HeadTags::CURSOR, HeadTags::PHONE, HeadTags::LATER,
             ...array_map(Visits::script(...), array_keys(PageController::PAGES)),
             ...array_map(AdminButton::script(...), array_keys(PageController::PAGES)),
         ], '', $html);
