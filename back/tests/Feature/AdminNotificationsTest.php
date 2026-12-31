@@ -24,7 +24,7 @@ class AdminNotificationsTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        config(['mail.to.address' => 'serveur@montpassot.test']);
+        config(['mail.to.address' => 'officiel@montpassot.test']);
         Mail::fake();
     }
 
@@ -51,17 +51,17 @@ class AdminNotificationsTest extends TestCase
         $this->assertSame("/messages/{$message->id}", $notification->link);
         Mail::assertSent(ContactMessageReceived::class, 2);
         Mail::assertSent(ContactMessageReceived::class, fn (ContactMessageReceived $mail): bool => $mail->hasTo('guide@montpassot.test'));
-        Mail::assertNotSent(ContactMessageReceived::class, fn (ContactMessageReceived $mail): bool => $mail->hasTo('serveur@montpassot.test'));
+        Mail::assertNotSent(ContactMessageReceived::class, fn (ContactMessageReceived $mail): bool => $mail->hasTo('officiel@montpassot.test'));
 
         $this->signIn();
         $this->getJson('/api/admin/messages/non-lus')->assertExactJson(['unread' => 1, 'notifications' => 1]);
     }
 
-    public function test_without_chosen_addresses_the_server_address_gets_the_email(): void
+    public function test_without_chosen_addresses_the_official_address_gets_the_email(): void
     {
         $this->sendMessage()->assertCreated();
 
-        Mail::assertSent(ContactMessageReceived::class, fn (ContactMessageReceived $mail): bool => $mail->hasTo('serveur@montpassot.test'));
+        Mail::assertSent(ContactMessageReceived::class, fn (ContactMessageReceived $mail): bool => $mail->hasTo('officiel@montpassot.test'));
     }
 
     public function test_an_address_that_refuses_the_email_is_reported_and_the_others_still_receive_it(): void
@@ -141,12 +141,12 @@ class AdminNotificationsTest extends TestCase
         $this->assertSame(AdminNotification::KEEP, AdminNotification::query()->count());
     }
 
-    public function test_the_addresses_are_chosen_checked_and_can_go_back_to_the_server_address(): void
+    public function test_the_addresses_are_chosen_checked_and_can_go_back_to_the_official_address(): void
     {
         $this->signIn();
 
         $this->getJson('/api/admin/notifications/recipients')->assertOk()
-            ->assertExactJson(['emails' => [], 'server_address' => 'serveur@montpassot.test', 'max' => 5]);
+            ->assertExactJson(['emails' => [], 'default_address' => 'officiel@montpassot.test', 'max' => 5]);
 
         $this->putJson('/api/admin/notifications/recipients', ['emails' => [' Equipe@MontPassot.test ', '', 'guide@montpassot.test']])
             ->assertOk()
@@ -158,7 +158,7 @@ class AdminNotificationsTest extends TestCase
         $this->assertSame(2, NotificationRecipient::query()->count(), 'Une liste refusée ne change rien.');
 
         $this->putJson('/api/admin/notifications/recipients', ['emails' => []])->assertOk()->assertJsonPath('emails', []);
-        $this->assertSame(['serveur@montpassot.test'], NotificationRecipient::addresses());
+        $this->assertSame(['officiel@montpassot.test'], NotificationRecipient::addresses());
     }
 
     public function test_a_test_email_goes_to_every_address(): void
@@ -170,6 +170,19 @@ class AdminNotificationsTest extends TestCase
         $this->postJson('/api/admin/notifications/recipients/test')->assertOk()->assertJsonPath('message', fn (string $message): bool => str_contains($message, '2 adresses'));
 
         Mail::assertSent(NotificationTestMail::class, 2);
+    }
+
+    public function test_the_technical_sending_address_is_never_shown_in_the_admin(): void
+    {
+        config(['mail.from.address' => 'technique@montpassot.test', 'mail.mailers.smtp.username' => 'technique@montpassot.test']);
+        Mail::shouldReceive('to')->andThrow(new RuntimeException('Refusé pour technique@montpassot.test'));
+        $this->signIn();
+        $this->sendMessage()->assertCreated()->assertDontSee('technique@');
+
+        $this->postJson('/api/admin/notifications/recipients/test')->assertStatus(422)->assertDontSee('technique@');
+        foreach (['notifications', 'notifications/recipients', 'messages', 'help', 'search?q=technique'] as $screen) {
+            $this->getJson("/api/admin/{$screen}")->assertOk()->assertDontSee('technique@');
+        }
     }
 
     public function test_without_any_address_no_test_email_can_be_sent(): void

@@ -119,14 +119,15 @@ class NotificationController extends Controller
     }
 
     /**
-     * @return array{emails: list<string>, server_address: string|null, max: int}
+     * @return array{emails: list<string>, default_address: string|null, max: int}
      */
     private function recipientList(): array
     {
         return [
             'emails' => NotificationRecipient::query()->orderBy('id')->pluck('email')->all(),
-            // L'adresse utilisée quand aucune n'est choisie (réglée sur le serveur : MAIL_TO_ADDRESS).
-            'server_address' => config('mail.to.address') ?: null,
+            // L'adresse officielle, utilisée quand aucune n'est choisie (MAIL_TO_ADDRESS). Celle qui envoie les e-mails
+            // (MAIL_FROM_ADDRESS) est technique : l'admin ne la montre jamais.
+            'default_address' => config('mail.to.address') ?: null,
             'max' => NotificationRecipient::MAX,
         ];
     }

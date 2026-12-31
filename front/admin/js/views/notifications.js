@@ -121,8 +121,8 @@ export async function render(container) {
     function drawFallback() {
         const note = form.querySelector('.recipient-fallback');
         note.hidden = current().length > 0;
-        note.innerHTML = recipients.server_address
-            ? `<i class="fas fa-circle-info"></i> Aucune adresse ici : les e-mails partent vers l'adresse réglée sur le serveur, <b>${escapeHtml(recipients.server_address)}</b>.`
+        note.innerHTML = recipients.default_address
+            ? `<i class="fas fa-circle-info"></i> Aucune adresse ajoutée : les e-mails arrivent à l'adresse officielle du Mont Passot, <b>${escapeHtml(recipients.default_address)}</b>.`
             : '<i class="fas fa-triangle-exclamation"></i> Aucune adresse : les messages arrivent seulement dans « Messages », sans e-mail.';
     }
 
