@@ -63,11 +63,19 @@ jobs:
           mkdir -p ~/.ssh
           echo "${{ secrets.HOSTINGER_SSH_KEY }}" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
-          ssh-keyscan -p "${{ vars.HOSTINGER_PORT }}" "${{ vars.HOSTINGER_HOST }}" >> ~/.ssh/known_hosts
+          # Le serveur ne répond pas toujours du premier coup : 5 essais, 20 secondes entre deux
+          for essai in 1 2 3 4 5; do
+            if ssh-keyscan -T 20 -p "${{ vars.HOSTINGER_PORT }}" "${{ vars.HOSTINGER_HOST }}" > ~/.ssh/known_hosts && test -s ~/.ssh/known_hosts; then
+              exit 0
+            fi
+            echo "Essai $essai : le serveur ne répond pas"
+            sleep 20
+          done
+          exit 1
 
       - name: Mettre à jour le site sur le serveur
         run: |
-          ssh -i ~/.ssh/deploy_key -p "${{ vars.HOSTINGER_PORT }}" "${{ vars.HOSTINGER_USER }}@${{ vars.HOSTINGER_HOST }}" "
+          ssh -i ~/.ssh/deploy_key -o ConnectTimeout=20 -o ConnectionAttempts=5 -p "${{ vars.HOSTINGER_PORT }}" "${{ vars.HOSTINGER_USER }}@${{ vars.HOSTINGER_HOST }}" "
             set -e
             cd '${{ vars.HOSTINGER_PATH }}'
             git fetch origin develop
